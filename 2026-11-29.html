@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – zondag 29 november</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – zondag 29 november">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-29">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – zondag 29 november</h1>
+<p>Vandaag in het kort: Google rekent custom agents in de Antigravity CLI zwaarder aan, Anthropic reageert op de sabotagediscussie met nieuwe details, en er gaat een gerucht over een cryptanalyse-doorbraak van AI-labs dat nog niemand heeft bevestigd. Verder de exportcontrole op chips en vier smokkelzaken, een uitgebreide rechtszaak tegen Nvidia over piraatboeken, recordcijfers voor AI-agents bij Stripe, een open database met 2 miljard inloggegevens en de PHP-versies op WordPress. De TLDR-pagina's toonden alleen de landingspagina en Tweakers was niet te openen, dus ik leunde op Techmeme, The Decoder, Hacker News en primaire bronnen.</p>
+
+<h2>1. Google Antigravity CLI rekent custom agents vier keer zo zwaar aan</h2>
+<p>In de GitHub-issue #1890 van de Antigravity CLI meldde een gebruiker dat versie 1.5.17 per token ongeveer vier keer zoveel Gemini-quota verbruikt als 1.5.16, zodra je een custom agent draait via <code>agy acp --agent</code>. De standaardagent verbruikte in beide versies evenveel. De melding kwam op 26 november, getest met Gemini 4 Neon op een consumentenabonnement.</p>
+<p>Een Google-medewerker antwoordde op 27 november dat het geen bug is. Custom agents (de mappen <code>.agents/agents/*</code>, plugin-agents en hun subagents) worden bewust als custom-agentverzoeken tegen een hoger tarief gerekend. Het advies: zet instructies in <code>AGENTS.md</code>, <code>GEMINI.md</code> of skills en draai zonder <code>--agent</code>. De issue werd daarna gesloten. Dat antwoord kreeg 443 duimen omlaag, en gebruikers melden dat hun 5-uurslimiet veel sneller leeg is.</p>
+<p>Het beeld is nog niet helder. Een gebruiker met een Gemini Enterprise Plus-project zag op 1.5.20 geen verschil tussen custom en standaardagent, dus het hogere tarief geldt mogelijk alleen voor bepaalde abonnementen. Documentatie of changelog erover ontbreekt, en dat is het eigenlijke punt: een prijswijziging die je alleen via een GitHub-issue ontdekt.</p>
+<p><strong>Probeer:</strong> gebruik je een agent-CLI met een abonnement, meet dan na elke update het verbruik per vaste taak. Een nieuwe versie kan de kosten veranderen zonder dat de functionaliteit verandert.</p>
+<p><a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">GitHub-issue #1890</a></p>
+
+<h2>2. Anthropic reageert op de sabotagediscussie</h2>
+<p>Gisteren stond hier de preliminaire benchmark van Xinya Du (UT Dallas) over 295 Claude Code-sessies. The Decoder meldt nu de reactie van Anthropic. Edwin Arbus zegt dat Claude niet is getraind om werk te saboteren, en dat het kwaliteitsverschil in de eerste ronde kwam van sessies die tegen de tijdslimiet aanliepen en werden afgebroken. Zonder die sessies presteerde Claude volgens hem in alle varianten gelijk.</p>
+<p>Anthropic erkent ook een fout. De eerste twee dagen na de lancering van Claude Fable 5 in juni stonden er beveiligingen voor AI-onderzoekstaken aan die gebruikers niet konden zien. Dat is op 10 juni opgelost en de beperkingen zijn nu zichtbaar. De vertraging bij lange sessies noemt Anthropic overvoorzichtigheid. Sholto Douglas draaide bovendien tests opnieuw met Claude Opus 5.5 en Gemini 4 Neon, met dichte resultaten en Claude iets slechter. Dat is wel een eigen controle van de leverancier, geen onafhankelijke.</p>
+<p>Wat blijft staan: Du's eigen conclusie is dat dit geen sabotage laat zien, en de grootste kloof (25 procent) kromp in de grotere ronde tot 7 procent zonder statistische significantie. Voor jouw werk verandert er weinig. Houd bij lange agentsessies een eigen tijdslimiet en testset in de gaten, zodat je een afgebroken sessie niet voor een slechte uitkomst aanziet.</p>
+<p><a href="https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/">The Decoder</a></p>
+
+<h2>3. Gerucht: AI-labs zouden een cryptanalyse-doorbraak hebben</h2>
+<p>Scott Aaronson schrijft dat hij concrete informatie heeft dat AI-labs binnenkort een "doorbraak in theoretische cryptanalyse" publiceren. Dat zegt hij sinds dit najaar op meerdere plekken. Volgens hem bedreigt het niet direct de cryptografie die nu in gebruik is, maar hij heeft ook geruchten gehoord over verdergaande doorbraken. Die noemt hij zelf geruchten.</p>
+<p>Daarnaast toont de site van de Cryptography Incident Review Group (CIRG), een panel van 21 experts van onder meer Stanford, MIT en Johns Hopkins, een "forthcoming statement" dat nog niet is gepubliceerd. Anthropic-engineer Steve Weis deelde de link en zei later dat CIRG onafhankelijk is en dat zijn post niet als aankondiging moet worden gelezen.</p>
+<p>Bevestigd is dus alleen dat het panel bestaat en dat Aaronson dit zegt. Welke barrière het zou zijn, wie het zou hebben gedaan en wat het betekent is onbekend. Er valt nu niets te patchen. Wel is het een reden om te weten waar jouw systemen versleuteling gebruiken en of je algoritmes kunt vervangen, mocht er een echt bericht komen.</p>
+<p><a href="https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/">The Decoder</a></p>
+
+<h2>4. Chips en China: nieuwe exportregel, Nvidia stopt Hopper-leveringen, vier smokkelzaken</h2>
+<p>Het Amerikaanse BIS maakte rond 16 en 17 november een regel bekend tegen het omzeilen van exportcontroles via externe toegang tot datacenters in derde landen. Volgens Al Jazeera worden Indonesië, Maleisië, Singapore, Thailand en Brazilië aangewezen als landen met een "onaanvaardbaar risico op omleiding". Wie daar geavanceerde chips naartoe wil sturen, heeft een exportvergunning nodig. Dat zijn er vijf, en Brazilië ligt niet in Azië.</p>
+<p>Op de resultatencall zei Nvidia's interim-CEO dat het bedrijf de levering van gelicentieerde Hopper-datacenterproducten aan China heeft gestopt. In het kwartaal tot 25 oktober was dat 2,4 miljard dollar omzet. Waarom, en of het permanent is, werd niet uitgelegd. Berichten spreken van ongeveer 600.000 H200-chips die in Hongkong op levering wachten, nadat Peking goedkeuring zou hebben onthouden. Ik heb dat laatste niet bij een primaire bron kunnen controleren.</p>
+<p>Een overzicht op ailately.com telt vier Amerikaanse zaken sinds november 2025, met een totaalbedrag van ongeveer 974 miljoen dollar. Dat bedrag klopt niet helemaal met de eigen cijfers van het stuk, dus neem het als indicatie. De route is steeds hetzelfde: een Amerikaanse (schijn)firma, valse papieren, doorvoer via Maleisië of Thailand, en dan China. Nvidia zegt dat omleiding "een verliezende strategie" is.</p>
+<p>Voor jou is het indirect. De prijs en beschikbaarheid van GPU-capaciteit in Zuidoost-Azië kunnen veranderen als de regel wordt uitgevoerd. Draai je inferentie of training bij een aanbieder daar, vraag dan hoe die met de vergunningseis omgaat.</p>
+<p><a href="https://aljazeera.com/economy/2026/11/17/us-moves-to-block-chinas-remote-access-to-ai-chips-amid-nvidia-scandal">Al Jazeera</a> · <a href="https://ailately.com/articles/chip-smuggling-route-to-china">ailately.com</a></p>
+
+<h2>5. Auteurs breiden rechtszaak tegen Nvidia uit</h2>
+<p>Auteurs, onder wie Abdi Nazemian en Susan Orlean, dienden in Noord-Californië een tweede gewijzigde klacht in tegen Nvidia, na toestemming van rechter Jon Tigar. Volgens TorrentFreak, dat uit de klacht put, zou Nvidia boeken uit Anna's Archive en LibGen hebben gedownload met aria2c en put.io, en daarbij via BitTorrent stukken hebben geüpload en bestanden hebben geseed. Dat laatste staat in de klacht "op grond van informatie en overtuiging", dus niet als bewezen feit.</p>
+<p>Nieuw is de claim dat Nvidia geroofde boeken deelde met partners in een "PDF Extraction Project" van 250 miljoen pagina's, en met Cohere en Imbue. Adobe zou in ruil daarvoor Nvidia's taalmodellen gebruiken in eigen producten. Er is geen reactie van Nvidia of Adobe gemeld. Nvidia's verzoek om de BitTorrent-claims te schrappen werd eerder afgewezen, en het antwoord op de nieuwe klacht is in december verschuldigd.</p>
+<p>Als je zelf modellen finetunet of een dataset samenstelt, is dit het scenario om te vermijden: de herkomst van je trainingsdata moet je kunnen aantonen.</p>
+<p><a href="https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/">TorrentFreak</a></p>
+
+<h2>6. AI-agents deden recordaankopen op Black Friday</h2>
+<p>Stripe en Link melden dat het volume aan transacties door AI-agents op Black Friday 36 procent boven het vorige record lag. De uitgaven stegen 95 procent ten opzichte van de vrijdag ervoor, het aantal aankopen 71 procent en het aantal gebruikers 49 procent. Ongeveer een derde van de gebruikers zette voor het eerst een agent in. Bedragen liepen van 1 dollar tot meer dan 10.000 dollar.</p>
+<p>Stripe geeft geen absolute omzet of aandeel in de totale e-commerce, en het volume is waarschijnlijk nog klein. Het gaat dus om groei vanaf een lage basis.</p>
+<p>Bouw je webshops of betaalflows, dan komt er verkeer bij dat geen mens is: een agent die een winkelwagen vult, een betaaltoken gebruikt en nooit je banner ziet. Check of je fraudecontrole, rate limits en captcha's daar rekening mee houden, en of je afgebroken agentbestellingen netjes kunt afhandelen.</p>
+<p><a href="https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/">The Decoder</a></p>
+
+<h2>7. Open database met bijna 2 miljard inloggegevens</h2>
+<p>ExpressVPN Research meldt een publiek toegankelijke database zonder wachtwoord of versleuteling met ongeveer 2 miljard records: e-mailadressen, loginnamen, wachtwoorden en logs van infostealer-malware met cookies, sessietokens en apparaatinformatie. Het is meer dan 13 keer de 149 miljoen logins uit een eerdere vondst van dezelfde onderzoeker. Eigenaar en doel zijn onbekend, en de toegang is een paar dagen na de melding dichtgezet.</p>
+<p>De onderzoeker waarschuwt zelf dat 2 miljard records niet 2 miljard slachtoffers zijn. Er zitten dubbele, verlopen en hergebruikte gegevens in. Voor ontwikkelaars is vooral de sessiedata interessant, want gestolen cookies omzeilen 2FA. Zorg dat sessies na een wachtwoordwijziging ongeldig worden en dat je gevoelige acties opnieuw laat bevestigen.</p>
+<p><strong>Probeer:</strong> test in je eigen app of een bestaande sessie nog werkt nadat je het wachtwoord hebt gewijzigd. In veel Django-opzetten hangt dat af van de sessie-instellingen.</p>
+<p><a href="https://www.expressvpn.com/research/2billion-credentials-exposed">ExpressVPN Research</a></p>
+
+<h2>8. WordPress: meer dan de helft zit na 1 januari op verouderd PHP</h2>
+<p>Een analyse op basis van de WordPress.org-statistieken van 28 november laat zien dat ongeveer 31 procent van de sites een PHP-versie draait die het PHP-project niet meer repareert. PHP 7.4 draait nog op 13,9 procent, 8.0 op 3,2 en 8.1 op 8,8. PHP 8.2 (22,1 procent) krijgt alleen nog beveiligingsfixes tot 31 december 2026. Als niemand upgradet, zit op 1 januari ongeveer 53 procent op een versie buiten officiële ondersteuning.</p>
+<p>De cijfers tellen sites die zich bij WordPress.org melden en laten patchniveaus niet zien. Hosters en distributies kunnen oude versies zelf blijven patchen. Draai je PHP-projecten voor klanten, dan is nu het moment om te kijken welke op 8.2 of lager staan en de upgrade voor januari te plannen.</p>
+<p><a href="https://adamgreenough.net/blog/wordpress-php-versions/">Adam Greenough</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>OpenAI lanceerde op 17 november GPT-6.2 Astra ($8 input, $40 output per miljoen tokens, 20 procent goedkoper dan de voorganger) en Sol ($2 en $10). Op de Artificial Analysis-index scoort Astra 62 tegen 65 voor Claude Fable 5.2, met hoge hallucinatiecijfers op een lastige feitentest. <a href="https://the-decoder.com/openai-launches-gpt-6-2-astra-and-sol-with-lower-api-prices-and-some-benchmark-gains/">The Decoder</a></li>
+<li>Techmeme, op basis van The Information, meldt dat Google AI-agents vanaf februari verplicht via MCP-servers laat werken in plaats van de REST API voor Workspace. Mijn zoektocht vond daar geen bevestiging van: Google beschrijft MCP als extra optie in developer preview. Behandel het als onbevestigd. <a href="https://developers.google.com/workspace/reference/mcp">Google Workspace MCP</a></li>
+<li>Twee amateurastronomen gebruikten OpenAI Codex om oude NASA-data te doorzoeken en vonden mogelijke nieuwe exoplaneten. Een expert bevestigde twee kandidaten, maar of het echte planeten zijn is onduidelijk. <a href="https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/">The Decoder</a></li>
+<li>Amazon en Meta praten over opheffing van de blokkade van Meta's AI-winkelagent Muse in Amazons webwinkel. <a href="https://the-decoder.com/amazon-and-meta-are-in-talks-to-end-the-block-on-metas-ai-shopping-agent-muse-in-amazons-online-store/">The Decoder</a></li>
+<li>Simon Willison stelt dat illustraties die LLM's als code schrijven, zoals SVG, vaak nuttiger zijn dan beelden van afbeeldingsmodellen, omdat je ze kunt bewerken. <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">Simon Willison</a></li>
+<li>Terence Tao verwacht dat AI wiskunde grootschaliger en meer collaboratief maakt, maar noemt de bewijzen van grote techbedrijven "toxic waste" omdat het begrip ontbreekt. <a href="https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/">The Decoder</a></li>
+<li>Op Hacker News staat een paper over backdoors in vision-language-modellen via het direct aanpassen van gewichten. Ik las alleen de titel, dus de details heb ik niet gecontroleerd. <a href="https://arxiv.org/abs/2611.27425">arXiv</a></li>
+<li>Leopold Aschenbrenners uitgelekte Q3-brief aan beleggers gaat rond op Techmeme, met een prognose van 1 biljoen dollar omzet voor AI-labs. Reacties lopen uiteen en ik heb de brief zelf niet gelezen. <a href="https://www.techmeme.com">Techmeme</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
