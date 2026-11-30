@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – maandag 30 november</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – maandag 30 november">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-30">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – maandag 30 november</h1>
+<p>Vandaag in het kort: Nvidia scherpt zijn exportcontrole aan vlak voor Jensen Huangs hoorzitting in het Congres, Amazon wil Trainium-chips direct gaan verkopen en koopt Decart voor 7,5 miljard dollar, en OpenAI doet voorstellen om superintelligentie aan banden te leggen. Verder aanvallen door AI-agents op Zwitserse infrastructuur, de SAP-inbraak via GitHub-tokens, Google dat bij OpenRouter voor het eerst voorbijgaat aan de rest, en twee Anthropic-nieuwtjes: het uitstel van het volgende model en de cryptografiegeruchten. Tweakers en Reuters waren niet te openen en de TLDR-pagina van gisteren toonde alleen de landingspagina, dus ik leunde op Techmeme, The Decoder, TLDR van vandaag en primaire bronnen.</p>
+
+<h2>1. Nvidia scherpt exportcontrole aan, Huang naar het Congres</h2>
+<p>Nvidia kondigde vandaag een uitbreiding aan van zijn programma's voor nationale veiligheid en exportcontrole. Voor niet-Amerikaanse neoclouds wordt de tool Fleet Intelligence verplicht. Daarmee kunnen klanten de identiteit en locatie van hun hardware aantonen bij audits van het Amerikaanse BIS. De tool dekt volgens Nvidia al meer dan 100.000 datacenter-GPU's. Daarnaast blijft Nvidia producten bij klanten controleren na levering, en past het de nieuwe Amerikaanse regels voor toegang op afstand wereldwijd toe.</p>
+<p>Er komen drie nieuwe functies: een Chief Compliance Officer, een Chief Security Officer en een vicepresident voor nationale veiligheid. Reuters meldt dat alle drie aan Huang rapporteren. Volgens Semafor overweegt Nvidia ook wijzigingen in de raad van bestuur, en volgens de Financial Times getuigt Huang deze week achter gesloten deuren bij het Huis en openbaar bij de Senaat. Die twee punten kon ik niet bij een primaire bron controleren.</p>
+<p>Het past bij de smokkelzaken en de BIS-regel over datacenters in derde landen waar we de afgelopen dagen over schreven. Voor jou is het vooral relevant als je GPU-capaciteit huurt bij kleinere aanbieders buiten de VS. Vraag zo'n aanbieder of hij Fleet Intelligence gaat gebruiken, want dat kan beschikbaarheid en prijs beïnvloeden.</p>
+<p><a href="https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs">Nvidia Newsroom</a> · <a href="https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/">TechCrunch</a></p>
+
+<h2>2. Amazon wil Trainium-chips direct verkopen en koopt Decart</h2>
+<p>Bloomberg meldt, via The Decoder, dat Amazon vanaf eind 2027 Trainium-chips direct aan externe datacenters wil leveren. Tot nu toe verhuurt Amazon die capaciteit alleen via AWS. Jassy zegt dat de chipactiviteit een bedrijf van 50 miljard dollar zou zijn als Amazon de chips ook verkoopt, en Bloomberg rekent met mogelijk 100 miljard tegen eind 2027, omdat de groei boven de 100 procent per jaar ligt. Chipbaas Peter DeSantis noemt TSMC-capaciteit nog de grootste hindernis.</p>
+<p>Opvallend is de softwarekant. Amazon bouwde met AI-codeeragents twee tools tegen Nvidia's CUDA-voorsprong: een voor fijne hardwarebesturing en een die PyTorch-code automatisch vertaalt voor Trainium. Verder koopt Amazon de technologie en het team van Decart AI voor 7,5 miljard dollar. Anthropic en OpenAI blijven grote klanten van de chipdivisie, maar Pinterest, Uber en Nasdaq zijn ook binnengehaald.</p>
+<p>Voor ontwikkelaars is dit pas interessant als de PyTorch-vertaling echt werkt. Meer details worden verwacht op re:Invent. Tot die tijd is het een aankondiging, geen product.</p>
+<p><a href="https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/">The Decoder</a></p>
+
+<h2>3. OpenAI: liever geen superintelligentie dan een die de controle overneemt</h2>
+<p>OpenAI publiceerde een lijst voorstellen onder de titel dat mensen de controle over de toekomst moeten houden. De kern is een instelbare bovengrens op hoeveel slimmer een systeem dan mensen mag worden. Die grens gaat omhoog naarmate veiligheids- en alignmenttechnieken verbeteren. Ontwikkelaars moeten per drempel aantonen dat hun safeguards volstaan, en er moeten gedeelde standaarden komen die voor alle labs gelden, zodat voorzichtige partijen niet achterop raken.</p>
+<p>Opmerkelijk is de maatstaf: OpenAI gebruikt perplexity als "model IQ" voor die drempels, en wil de scores in de tijd publiceren, ook al is dat concurrentiegevoelig. Voorbij de eerste drempel gaat het vooral om monitorbaarheid. Alle frontierlabs zouden moeten beloven geen superintelligentie te bouwen die menselijke controle opgeeft. Het bedrijf zegt het liever nooit te bouwen dan dat te doen.</p>
+<p>Dit zijn voorstellen, geen toezeggingen met een datum of toetsing. Het komt op dezelfde dag als Amodei's essay (zie verderop), dus de twee grote labs positioneren zich tegelijk richting wetgevers. Voor je dagelijks werk verandert er niets.</p>
+<p><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">OpenAI</a> · <a href="https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/">The Decoder</a></p>
+
+<h2>4. Zwitserland: AI-agents braken in bij kritieke infrastructuur</h2>
+<p>Het Zwitserse NCSC bevestigde in een interview met SRF vijf gevallen waarin aanvallers AI-agents inzetten. In vier ervan braken die agents in. Drie zaken troffen beheerders van kritieke infrastructuur, waarvan twee geslaagd; grote verstoringen zijn niet gemeld. Slachtoffers en daders zijn niet genoemd. Het Britse NCSC meldt sinds september een duidelijke stijging van AI-ondersteunde aanvallen, en Italië noemde tools als ARTEX, CyberStrikeAI en PentAGI. Zwitserland noemt die laatste niet als gebruikt in deze vijf zaken.</p>
+<p>Het gaat niet om nieuwe zwakheden. De agents zoeken bekende, ongepatchte fouten en koppelen die aan gelekte inloggegevens in repositories, verkeerd ingestelde infrastructure-as-code, standaard of ontbrekende authenticatie en API-fouten. Elke actie lijkt op normaal verkeer, dus detectie moet op context, frequentie en volgorde letten. Het aantal vrij beschikbare AI-aanvalstools is sinds oktober bijna verdubbeld, al zegt dat getal niets over het aantal aanvallen.</p>
+<p><strong>Probeer:</strong> de adviezen van de drie diensten zijn concreet. Patch internetgerichte systemen binnen 24 uur, zet MFA of passkeys aan, en plaats honeytokens op waardevolle endpoints. Doorzoek je repositories en CI-configuratie ook op ingecheckte inloggegevens, bijvoorbeeld met gitleaks.</p>
+<p><a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html">The Hacker News</a></p>
+
+<h2>5. SAP-inbraak: GitHub-tokens, nieuwe ondertekeningssleutels</h2>
+<p>SAP bevestigde een beveiligingsincident na berichten van Der Spiegel dat aanvallers tokens van medewerkers voor SAP's GitHub-omgeving hebben gestolen. Daarmee kunnen ze broncode kopiëren en aanpassen. SAP bevestigt die details niet en zegt geen bewijs te hebben van ongeoorloofde toegang tot klantgegevens. Het bedrijf beperkte GitHub-toegang, stopte geautomatiseerde ontwikkelprocessen en verving de sleutels waarmee de echtheid van software wordt gecontroleerd. De interne operatie heet Project Granite.</p>
+<p>Wat onbekend blijft: of eigen broncode is buitgemaakt, of gewijzigde code bij klanten terechtkwam, en of het incident al is ingedamd. In april werden al eens open-sourcepakketten van SAP besmet, maar een verband is niet aangetoond. Heb je SAP-componenten of SAP-pakketten in je build, controleer dan nieuwe releases tegen de nieuwe handtekeningen en volg SAP's mededelingen.</p>
+<p>Voor je eigen organisatie geldt hetzelfde: tokens van ontwikkelaars voor GitHub zijn een directe route naar je productiepipeline. Beperk hun looptijd en rechten, en alarmeer op ongebruikelijke clone- en pushactiviteit.</p>
+<p><a href="https://therecord.media/sap-germany-cyberattack-github">The Record</a></p>
+
+<h2>6. Google haalt de rest in op OpenRouter en trekt AI-trainingsbeleid terug</h2>
+<p>OpenRouter meldt dat op 29 november de uitgaven aan Google-modellen voor het eerst dit jaar hoger lagen dan aan die van elke andere aanbieder, en dat Google ook als modelmaker in totaal het meeste omzet had. Dat is een momentopname op één dag van één doorgeefplatform, en geen marktaandeel. Het zegt vooral iets over wat ontwikkelaars die via OpenRouter bouwen kiezen.</p>
+<p>Daarnaast ruilt Google volgens TechCrunch een omstreden beleid voor AI-training in. Gebruikers krijgen fijnmazige instellingen om zoekgeschiedenis los te koppelen van AI-trainingsdata. Verder meldt Business Insider op basis van een intern plan dat Google Search vanaf 2027 een proactieve "persoonlijke kennisagent" moet worden. Dat laatste is een uitgelekt plan en geen aankondiging.</p>
+<p>Wie een model kiest, kijkt het best naar prijs per taak en niet naar de ranglijst: wissel in je eigen evals de provider en kijk of de kosten of kwaliteit verschuiven.</p>
+<p><a href="https://x.com/openrouter/status/2127441848339988867">OpenRouter</a> · <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/">TechCrunch</a></p>
+
+<h2>7. AWS Quick krijgt AI-documenten, -spreadsheets en -presentaties</h2>
+<p>AWS breidt Quick, zijn AI-assistent voor werk, uit met Docs, Sheets en Slides. GeekWire noemt Docs in preview vanaf december en Sheets en Slides vanaf januari. De nieuwe apps zitten in de bestaande prijs, die bij de start 20 dollar per gebruiker per maand was voor Professional en 40 voor Enterprise. Docs registreert bij tracked changes of een mens of een agent de wijziging maakte, en Sheets draait op een in Rust geschreven rekenmotor met meer dan 500 functies. Import en export met Word, Excel en PowerPoint zijn aanwezig.</p>
+<p>AWS stopte eerder WorkDocs en stopt Chime en WorkMail, dus dit is een tweede poging in kantoorsoftware. De klantcijfers (zoals 35.000 bespaarde uren per jaar bij GoDaddy) komen van AWS zelf. Voor jou is het vooral een signaal dat agents als gelijkwaardige bewerker in documentmodellen worden gebouwd, met herleidbaarheid van wie wat deed. Dat patroon is bruikbaar in eigen producten.</p>
+<p><a href="https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/">GeekWire</a> · <a href="https://the-decoder.com/amazon-starts-rolling-out-ai-office-tools-in-december-betting-ai-will-take-over-most-document-work/">The Decoder</a></p>
+
+<h2>8. Anthropic stelt training van het volgende model uit</h2>
+<p>Dario Amodei publiceerde het tweede deel van zijn essay over het "afremmen van de frontier". Volgens The Decoder stelt Anthropic de pretraining van de volgende modelgeneratie ten minste zes weken uit, van november naar januari, en kan het langer worden. Breed verspreiden van nieuwe frontiermodellen is gepauzeerd omdat de beveiligingen tegen misbruik nog niet toereikend zijn. Meer dan 100 extra medewerkers gaan naar veiligheidswerk. Na het trainen van een nieuw model wil Anthropic 14 dagen wachten voordat het wordt ingezet om toekomstige modellen te verbeteren. Amodei zegt dat dit voorzorg is en geen reactie op een incident.</p>
+<p>Daarnaast stelt hij vijf principes voor bindende wetgeving voor, onder meer verplichte risicobeoordelingen, overheidstests met stopbevoegdheid en een wachtperiode van 60 tot 90 dagen voor zelfverbetering. Anthropic zegt ook ruim 18.000 beveiligingsproblemen in eigen systemen met eigen modellen te hebben gevonden en verholpen. Die cijfers komen uit het essay zelf en zijn niet onafhankelijk getoetst.</p>
+<p>Praktisch: reken niet op een nieuw Claude-model voor januari. Bouw je producten op de huidige modellen, dan geeft dit eerder rust dan risico, maar de formulering "gepauzeerde releases" laat open of ook kleinere updates vertragen.</p>
+<p><a href="https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/">The Decoder</a> · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Dario Amodei</a></p>
+
+<h2>9. Cryptografiegeruchten: Duitse autoriteit kijkt mee, Schneier remt</h2>
+<p>Het gerucht van gisteren over een AI-doorbraak in cryptanalyse groeide. Volgens Reuters, via Techmeme, onderzoekt het Duitse BSI een claim dat RSA-2048 is gekraakt. Reuters en The Guardian melden op basis van bronnen dat Anthropic een aankondiging over post-quantumversleuteling plant, en The Decoder schrijft dat Claude is gebruikt om een mogelijke fout in quantumbestendige versleuteling te vinden. De Guardian-kop gaat verder dan dat: "gekraakt". Ik heb de berichten zelf niet kunnen openen.</p>
+<p>Bruce Schneier zet er een rem op. Hij heeft geen inside-informatie en merkt op dat een publiceerbare doorbraak iets anders is dan een aanval op echt verkeer. Hij citeert een bericht op X dat het resultaat echt is, door Claude gevonden, maar "niet over RSA gaat". Dat is de bewering van een derde die Schneier niet controleert. Coinbase ziet volgens The Information geen directe dreiging voor crypto.</p>
+<p>Bevestigd is dus nog niets. Het blijft een goede reden om te weten waar je RSA, ECDSA en nieuwe lattice-schema's gebruikt, en of je algoritmes kunt wisselen zonder je hele protocol om te gooien.</p>
+<p><a href="https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html">Schneier on Security</a> · <a href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/">MIT Technology Review</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Rocket, een Indiase concurrent van Lovable en Replit, stopt op 31 december. Volgens TechCrunch spelen de ziekte van de topman en een geannuleerde investeringsronde mee, en wordt gewezen op afwijkingen in de omzetcijfers. <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/">TechCrunch</a></li>
+<li>Apple toont in Siri-antwoorden nieuws van onder meer AP, BBC en CNN met bronlinks. Volgens The Information betaalt Apple uitgevers naar gebruik van hun content. <a href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/">Apple Newsroom</a></li>
+<li>Nvidia kondigt met Crusoe, Nebius en anderen een uitbouw in Israël aan, met meer dan 200.000 geavanceerde chips tegen 2030. <a href="https://apnews.com/article/nvidia-israel-blackwell-ai-eb8da43ddb57206f53777f53a6b877fe">AP</a></li>
+<li>Nvidia Nemotron-Labs-Image-30B-A3B is een open beeldmodel dat per stap 3 van de 30 miljard parameters gebruikt. <a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B">Hugging Face</a></li>
+<li>Vercel eve 1.6 laat evals starten vanaf een vaste gespreksgeschiedenis en geeft verschillende fouten voor mislukte beurten en mislukte sessies. <a href="https://github.com/vercel/eve">GitHub</a></li>
+<li>sqlguardllm is een alfa-SQL-firewall tussen LLM en database: één alleen-lezen statement op toegestane tabellen, en alles wat niet parst wordt geweigerd. Handig om te bekijken als je text-to-SQL bouwt. <a href="https://github.com/jmmana/sqlguardllm">GitHub</a></li>
+<li>Het Indiase e-governmentplatform DIGIT heeft volgens The Register een kritieke SQL-injectie (CVSS 9,3, zonder inloggen uit te buiten), opgelost in 2.9.3. Het CVE-nummer in het bericht heb ik niet gecontroleerd. <a href="https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449">The Register</a></li>
+<li>Meta past in de EU zijn meld- en beroepssystemen op Facebook en Instagram aan en ontloopt daarmee DSA-boetes. <a href="https://www.reuters.com/business/meta-makes-it-easier-report-illegal-content-avoids-eu-tech-fine-2026-11-30/">Reuters</a></li>
+<li>Nog een herinnering bij de besmette GGUF-modellen op Hugging Face van twee dagen terug: de nieuwste analyse telde vijf modellen met 2.428 downloads. Gebruik in llama.cpp een eigen, gecontroleerd <code>--chat-template-file</code>. <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">Malspark</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
