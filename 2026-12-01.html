@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – dinsdag 1 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – dinsdag 1 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-01">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – dinsdag 1 december</h1>
+<p>Vandaag in het kort: Jensen Huang legt in het Congres uit hoe het zit met chips bij Megaspeed, Cursor heet voortaan Grok Build, GitHub laat Copilot-reviews door meerdere modellen tegelijk doen, en Mistral brengt een open embeddingmodel voor beeld, video en tekst. Verder Nvidia's Nemotron 4 en een AI-systeem voor de ruimte, Google Antigravity dat midden in een taak van model wisselt, AWS Project C2 voor bugs in concurrente code, een 18 jaar oude firmwarekwetsbaarheid die Anthropic vond, en nieuwe cijfers over AI-aanvallen. Reuters, The Verge en Tweakers waren niet te openen, dus ik leunde op Techmeme, TLDR en de primaire bronnen.</p>
+
+<h2>1. Huang voor het Congres: Nvidia zegt zich aan de regels te hebben gehouden</h2>
+<p>Jensen Huang begon vandaag aan een reeks verhoren op Capitol Hill. Vandaag was er een gesloten, uitgeschreven gesprek met de Foreign Affairs-commissie van het Huis en het China-comité. Morgen volgt een tweede gesloten gesprek met Nvidia's juridisch directeur, donderdag spreekt Huang in het openbaar voor de Senaat. De Republikeinse voorzitter van de Intelligence Committee trok zijn commissie terug uit het programma en wil later een geclassificeerde sessie.</p>
+<p>In zijn voorbereide verklaring zegt Huang dat Nvidia alle toepasselijke wetten naleefde en dat Megaspeed, een klant, voor zover hij weet geen chips naar China doorsluisde. Hij gelooft niet dat zijn voormalige partner Alice Huang, een directeur bij Megaspeed, een Chinese spion is. Volgens de New York Times, via Techmeme, ging het om ruim 800 miljoen dollar aan hardware die bij Megaspeed terechtkwam ondanks een interne zwarte lijst. Die cijfers heb ik niet zelf bij de bron kunnen controleren.</p>
+<p>De politieke gevolgen zijn nog open. Volgens Semafor werken Kamerleden aan tweepartijdige exportmaatregelen voor de jaarlijkse defensiewet, en volgens de New York Post overweegt het Witte Huis een belang in Nvidia, wat nog niet is bevestigd. Voor jou is dit pas praktisch als het leidt tot strengere regels voor GPU-verhuur of cloudregio's. Volg het als je capaciteit inkoopt buiten de VS.</p>
+<p><a href="https://www.semafor.com/article/12/01/2026/huang-tells-congress-nvidia-followed-export-national-security-laws">Semafor</a> · <a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">CNBC</a></p>
+
+<h2>2. Cursor heet voortaan Grok Build</h2>
+<p>SpaceX nam Cursor in augustus over en voegt nu zijn AI-codeertools samen onder de naam Grok Build. Het product is volgens de aankondiging van 30 november van de grond af herbouwd en zou drie tot tien keer sneller zijn met minder geheugen. Dat is een claim van het bedrijf zelf. De terminaltool van SpaceX krijgt dezelfde interface maar gebruikt Cursors software om agents te coördineren, en ondersteunt modellen van Anthropic en Google plus enkele open-weightmodellen.</p>
+<p>Let op de datum: vanaf 7 december moet je in Slack en GitHub @Build typen in plaats van @Cursor. Bestaande scripts voor de command line en de API blijven werken. Over prijzen staat niets in het bericht.</p>
+<p>Het lastige punt is OpenAI. Dat wilde de toegang van Cursor tot zijn modellen op 12 november stopzetten, verlengde dat tijdelijk en heeft geen einddatum genoemd. Gebruik je Cursor met OpenAI-modellen, kijk dan of je configuratie ook zonder die modellen werkt.</p>
+<p><strong>Probeer:</strong> zoek in je repositories en workflows naar <code>@Cursor</code>-mentions en pas ze aan voor 7 december.</p>
+<p><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a></p>
+
+<h2>3. GitHub Copilot code review: meerdere reviewers, drie niveaus</h2>
+<p>GitHub legt uit hoe de herbouwde code review werkt. In plaats van één sterk model draaien meerdere kleinere reviewers van verschillende modelfamilies, waarna de bevindingen worden samengevoegd. Dat gaat via stemmen (snel en goedkoop) of via een agent die tegenstrijdigheden oplost (trager, nauwkeuriger). Er zijn drie niveaus: Lite met vier GPT-5.6 Luna-reviewers, Balanced met drie GPT-6.1 Sol-reviewers, en Max, dat ook Claude Opus 5.5 en GPT-6 Astra inzet.</p>
+<p>De cijfers uit de live omgeving: de mediane kosten per review zijn 0,19, 1,18 en 7,90 dollar. De recall stijgt van 57 naar 61 naar 67 procent en de precisie ligt rond 69 tot 75 procent. Bij Max pakken ontwikkelaars 76 procent van de kritieke bevindingen op, tegen 60 procent bij Lite. Max duurt mediaan ongeveer 12 minuten, Lite vier. Het zijn GitHubs eigen metingen.</p>
+<p>Het bruikbare inzicht is dat modelvariatie meer oplevert dan één duurder model. Dat geldt ook voor je eigen CI-reviews: twee modellen met een eenvoudige stemregel kunnen beter zijn dan één groot model. De post noemt geen prijs voor het gebruik binnen een abonnement, dus kijk in de documentatie naar het verbruik.</p>
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/">GitHub Blog</a></p>
+
+<h2>4. Mistral Multimodal Embed: open embeddings voor beeld, video en tekst</h2>
+<p>Mistral publiceerde Mistral Multimodal Embed, ook Clipstral genoemd. Het model heeft 1,24 miljard parameters, een Apache 2.0-licentie en een gedeelde ruimte van 1024 dimensies voor afbeeldingen, videoclips (16 frames) en meertalige tekst. De weights staan op Hugging Face en het model draait volgens Mistral op één H100 of H200, on-premise of in je eigen VPC.</p>
+<p>Mistral meldt in eigen vergelijkingen met modellen tot 4 miljard parameters een gemiddelde R@1 van 80,2 procent voor beeldretrieval, tegen 77,5 voor Qwen3-VL-Emb-2B. Bij videoclassificatie en beeldclassificatie scoren andere modellen hoger. Dus geen winnaar op alles, maar sterk bij zoeken, en dat is het RAG-gebruik.</p>
+<p>Voor een Postgres- en pgvector-opzet is de licentie de kern: je kunt beeld en tekst in één index zetten zonder een betaalde API. Een prijs noemt de pagina niet, omdat je het zelf host.</p>
+<p><strong>Probeer:</strong> embed een kleine set schermafbeeldingen of PDF-pagina's samen met hun tekst en test of een tekstvraag de goede afbeelding oplevert. Let op de dimensies van je bestaande vectorkolom.</p>
+<p><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral</a></p>
+
+<h2>5. Nvidia: Nemotron 4 en een AI-systeem voor de ruimte</h2>
+<p>Tijdens de Nvidia-conferentie in Washington kondigde het bedrijf de Nemotron 4-familie van open modellen aan. Nemotron 4 Super komt als eerste, in het begin van 2027, met Ultra en Lightning later en zonder datum. Er zijn geen parametertellingen en geen licentie genoemd. Nvidia claimt tot vijf keer hogere doorvoer op code, wiskunde en meertalige benchmarks, maar geeft geen scores. Partners als CrowdStrike en Salesforce melden na eigen post-training tot 60 procent betere nauwkeurigheid. Dat zijn aanbiedersclaims.</p>
+<p>Daarnaast toonde Nvidia Kyber Galaxy, een systeem met 72 Rubin-GPU's en 32 Vera-CPU's, herontworpen voor de ruimte en ongeveer een derde zo groot als een gelijkwaardig Kyber-rack. Het draait volgens CNBC vanaf volgend jaar samen met SpaceX. CNBC meldt dat SpaceX een grote klant en aandeelhouder van Nvidia is. Hoe zinvol orbitale inferentie is, blijft een open vraag, onder meer vanwege koeling en latency.</p>
+<p>Voor ontwikkelaars is alleen Nemotron relevant, en pas als er weights en een licentie liggen. Tot die tijd is het een aankondiging.</p>
+<p><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">Nvidia Newsroom</a> · <a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">CNBC</a></p>
+
+<h2>6. Google Antigravity wisselt tijdens een taak van model</h2>
+<p>Google beschrijft de Orchestrator in Antigravity. Die wisselt binnen één taak tussen Gemini 4 Carbon en Hydrogen. Carbon tekent de architectuur en maakt het plan, Hydrogen voert uit, en Carbon grijpt in als de uitvoering vastloopt. Neon is het dagelijkse model voor brede codebases. Dat is anders dan een router die bij de eerste beurt één model kiest.</p>
+<p>Op Terminal-Bench 4.0 haalt de Orchestrator volgens Google bijna het succespercentage van Carbon, met 19 procent snellere afhandeling en 24 procent minder quotagebruik. Dat is een eigen meting zonder uitgebreide details. Daarnaast zijn er <code>/swarm</code> voor parallelle agents in aparte werkruimtes met verifier-agents, remote agents in cloud-VM's, en een plugin-marktplaats met meer dan 50 koppelingen, waaronder MCP-servers.</p>
+<p>Het patroon van plannen met een duur model en uitvoeren met een goedkoop model bouw je ook zelf met de Claude API of Codex. De les is dat het model dat vastloopt terug kan naar het plannende model, in plaats van door te modderen.</p>
+<p><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/">Google Blog</a></p>
+
+<h2>7. Anthropic vond een 18 jaar oude RCE in server-firmware</h2>
+<p>Anthropic beschrijft CVE-2026-97631, een kwetsbaarheid voor code-uitvoering op afstand in de PXE-netwerkboot-driver van TianoCore EDK II, de open-sourcebasis onder veel serverfirmware. De code dateert van april 2008. Een lus kopieert inkomende ICMP-foutberichten in een vast veld van 504 bytes en kan door twee fouten voorbij het einde schrijven. De code draait voordat het besturingssysteem laadt en dus voordat Secure Boot iets kan blokkeren. TianoCore geeft een CVSS 4.0-score van 9,5.</p>
+<p>Een aanvaller moet zonder inloggen een gemaakt ICMP-bericht sturen terwijl een machine via het netwerk opstart, meestal vanaf hetzelfde netwerksegment. Systemen die alleen van lokale schijf opstarten zijn niet getroffen. Een onuitgebracht intern Anthropic-model vond de fout begin september, en Google vond hem onafhankelijk rond dezelfde tijd. TianoCore verwerkte een patch op 15 oktober. Tot die bij fabrikanten van BIOS en hardware is doorgekomen, duurt het volgens Anthropic waarschijnlijk maanden.</p>
+<p><strong>Probeer:</strong> schakel netwerkboot uit op servers waar je het niet gebruikt, en houd je provisioningnetwerk gescheiden van gewone verkeersstromen.</p>
+<p><a href="https://www.anthropic.com/research/server-firmware-vulnerability">Anthropic</a></p>
+
+<h2>8. AWS Project C2: bugs vinden door te bewijzen dat code doet wat het hoort</h2>
+<p>AWS toont Project C2, een tool die taalmodellen combineert met geautomatiseerd redeneren. Het leest code en documentatie, leidt af wat het systeem hoort te doen en probeert te bewijzen dat de implementatie klopt. Bij een afwijking is of het begrip fout, of er is een echte bug. Voor elke bevestigde bug bouwt de tool een reproducerende test, geeft een ernstgraad en maakt een geteste fix.</p>
+<p>Op 22 open-sourceprojecten vond het volgens AWS meer dan 800 bugs, vooral concurrency- en thread-safetyfouten, en AWS deelde fixes met de maintainers. Het draait ook intern op Aurora, DynamoDB en EBS. Toegang is voorlopig beperkt tot een selecte groep klanten. Wat AWS niet vertelt is het percentage valse alarmen, dus 800 bugs zegt niets over de ruis.</p>
+<p>Voor jou is het vooral een voorbeeld van de aanpak: laat een model de bedoeling afleiden, en laat een tweede stap die bedoeling toetsen met een test. Dat werkt ook zonder AWS voor race conditions in je eigen Celery-workers of async-code.</p>
+<p><a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss">Amazon</a></p>
+
+<h2>9. AI-agents bij aanvallers: Zwitserland, CIA en FBI</h2>
+<p>Volgens TLDR Infosec meldt BleepingComputer dat een aanvaller via de AI-pentestorchestrator ARTEX ongeclassificeerde informatie uit een OSINT-systeem van de CIA zou hebben gehaald. De CIA zegt dat geen geclassificeerde systemen zijn geraakt. Een blootgelegde server van een Rhysida-affiliate laat volgens CloudSEK zien dat AI-codeeragents bij intrusies vooral gewone gaten gebruiken: ontbrekende MFA en een niet-gepatchte Metabase.</p>
+<p>De FBI startte de campagne Countershift, die tot 1 maart loopt en alle 55 veldkantoren betreft, om organisaties voor te bereiden op AI-aanvallen. Dat sluit aan op de Zwitserse gevallen van gisteren. De aanbevelingen zijn dezelfde: patch snel, zet MFA aan, ruim ingecheckte geheimen op en monitor op afwijkend gedrag.</p>
+<p><strong>Probeer:</strong> laat gitleaks of trufflehog draaien over je repositories en CI-variabelen, en controleer of internetgerichte tools als Metabase of Grafana up-to-date zijn.</p>
+<p><a href="https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/">BleepingComputer</a> · <a href="https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks">CloudSEK</a> · <a href="https://www.fbi.gov/investigate/cyber/countershift">FBI</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>npm laat maintainers meerdere gestagede pakketversies met één 2FA-goedkeuring tegelijk uitbrengen, met één versie per pakket. Handig voor monorepo's, en het voorkomt dat afhankelijke pakketten half gepubliceerd zijn. <a href="https://blog.github.com/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/">GitHub Changelog</a></li>
+<li>Claude-projecten zijn in bèta beschikbaar voor Team- en Enterprise-abonnementen. <a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Claude</a></li>
+<li>Google laat gebruikers de zoekgeschiedenis aan laten staan en zich toch afmelden voor AI-training op die activiteit. <a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls">Google</a></li>
+<li>AWS Quick Docs, Sheets en Slides laten mensen en agents in dezelfde bestanden werken. <a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">Amazon</a></li>
+<li>Olmicro van Ai2 is een familie volledig open kleine taalmodellen voor onderzoek op bescheiden hardware. <a href="https://allenai.org/blog/olmicro">Ai2</a></li>
+<li>Airbnb beschrijft hoe caching van referenties en beoordelingsscores het evalueren van LLM-wijzigingen terugbrengt van weken naar een dag. Nuttig als je evals traag zijn. <a href="https://medium.com/airbnb-engineering/from-weeks-to-a-day-how-we-made-llm-evaluation-fast-enough-to-iterate-on-14e2d35198b4">Airbnb Engineering</a></li>
+<li>Een blogpost met een RSA-draaiboek voor het geval RSA gebroken blijkt, met stappen voor het eerste uur, week en kwartaal. Het gerucht van de afgelopen dagen is nog niet bevestigd. <a href="https://piszczek.pl/blog/rsa-break-playbook">piszczek.pl</a></li>
+<li>OpenSRE is een open-sourcetool die mislukte CI-runs onderzoekt en fixes voorstelt, en op eigen infrastructuur kan draaien. <a href="https://github.com/Tracer-Cloud/opensre">GitHub</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
