@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – woensdag 2 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – woensdag 2 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-02">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – woensdag 2 december</h1>
+<p>Vandaag in het kort: Jensen Huang erkent volgens Congresleden dat Nvidia-chips naar China zijn doorgesluisd, Amazon brengt met Ergo zijn eerste open-weightmodel en een nieuwe inferentiechip, NSA en CISA reageren op AI-onderzoek naar versleuteling, Astral levert ty 1.0 voor Python, en Stripe publiceert een eval die laat zien hoe vaak agents een betaalintegratie net niet goed bouwen. Verder een kwaadaardige-skills-campagne tegen AI-codeertools, een kritieke RabbitMQ-kwetsbaarheid, een Erlang-TLS-lek en een onderzoek naar de waarde van types voor agents. Reuters, The Verge en Tweakers heb ik niet zelf kunnen openen. Voor Nvidia leunde ik op Techmeme en CNBC.</p>
+
+<h2>1. Huang bij het Congres: erkenning van doorgesluisde chips</h2>
+<p>Na meer dan elf uur gesloten verhoor op maandag zeggen Congresleden dat Jensen Huang onder ede heeft erkend dat sommige Nvidia-chips naar China zijn omgeleid. Volgens Gregory Meeks (Democraat) is dat een ommekeer ten opzichte van eerdere ontkenningen. John Moolenaar (Republikein) zegt dat Huang zijn eerdere uitspraak dat smokkel "fake news" is heeft laten vallen. Huang zelf hield in zijn voorbereide verklaring vol dat Megaspeed, een Singaporese cloudklant, voor zover hij weet geen chips naar China doorsluisde.</p>
+<p>Brian Mast sprak van "willful blindness". Bloomberg meldt, via Techmeme, dat het ministerie van Justitie Nvidia dagvaardingen stuurde voor smokkelonderzoeken. Dat heb ik niet bij de bron kunnen controleren. Nvidia heeft de overheid volgens Rubio laten weten mee te werken. Donderdag 3 december volgt een openbaar verhoor in de Senaat, en Commerce-minister Lutnick heeft op 17 december een gesprek met de Senaatscommissie voor Banken.</p>
+<p>Voor jou zijn de gevolgen indirect: strengere exportcontrole of antismokkelwetgeving kan GPU-verhuur en cloudregio's buiten de VS raken. Het is nog geen wet. Volg het als je GPU-capaciteit inkoopt bij kleine cloudaanbieders.</p>
+<p><a href="https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html">CNBC</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>2. Amazon Ergo: eerste open-weightmodel, plus nieuwe inferentiechip</h2>
+<p>Amazon introduceerde op 1 december Ergo, een redeneermodel voor code en langlopende agenttaken, dat het "fully open-weights" noemt. Op de eigen pagina scoort het 74,2 procent op DeepSWE, 46,2 procent op Terminal-Bench 4.0 en 31,5 procent op FrontierSWE v2. Amazon noemt zichzelf daarmee de beste onder Amerikaanse open-weightmodellen. Op DeepSWE staat Kimi K3.1 Pro met 77,9 procent nog boven Ergo. Het zijn eigen benchmarkcijfers.</p>
+<p>Wat Amazon niet vermeldt: aantal parameters, licentie, contextvenster en waar de weights staan. TLDR schrijft 1,1 biljoen parameters en 1 dollar per miljoen invoertokens en 3 dollar per miljoen uitvoertokens op Bedrock, maar dat staat niet op de Amazon-pagina die ik las. Behandel het als onbevestigd.</p>
+<p>Daarnaast kondigde AWS Trainium3SR aan, een combinatie van Trainium3 voor prefill en een nieuwe SRAM-chip voor decode. Het is beschikbaar in beperkte preview. Ergo haalt daarop volgens Amazon tot 2.200 tokens per seconde, bijna vijf keer de standaardsnelheid van ruim 400.</p>
+<p>Zolang licentie en weights ontbreken, kun je er niets mee behalve toekijken. Zodra ze er zijn is het een kandidaat voor zelf hosten naast de Claude API of Codex voor agentwerk.</p>
+<p><a href="https://www.aboutamazon.com/amazon-ergo">Amazon Ergo</a> · <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">Trainium3SR</a></p>
+
+<h2>3. NSA en CISA over AI-onderzoek naar versleuteling</h2>
+<p>NSA, CISA en het Amerikaanse Office of the National Cyber Director zeggen in een gezamenlijke verklaring van vandaag dat AI-bedrijven recent ontdekkingen hebben gemeld die de beveiliging van sommige gebruikte cryptografie raken. Die vormen volgens hen geen onmiddellijke, wijdverbreide dreiging. De NSA vraagt beheerders van geclassificeerde en militaire netwerken wel om de overstap naar post-quantum cryptografie te versnellen, en publiceerde richtlijnen om niet-goedgekeurde algoritmen te verwijderen.</p>
+<p>Anthropic is het enige bedrijf dat in de berichtgeving wordt genoemd. Het publiceerde op 30 november vier wiskundige papers over kwantumalgoritmen tegen Module-LWE en Module-SIS, de problemen onder ML-KEM en ML-DSA. Volgens The Record is onduidelijk of de verklaring daarop slaat. Cloudflare noemt het onderzoek puur theoretisch: een rechttoe-rechtaan implementatie vraagt miljarden logische qubits, tegen duizenden nu. Een onafhankelijke beoordelaar, de Cryptography Incident Review Group, zegt dat het ver van het breken van de NIST-standaarden af zit. Anthropic zelf zegt dat het vertrouwen op lange termijn in gestructureerde roosters afneemt.</p>
+<p>Praktisch: niets wat je nu moet patchen. Als stopgap voor systemen die niet kunnen upgraden raadt de NSA grotere varianten van bestaande algoritmen aan, zoals RSA met 3072 bits.</p>
+<p><strong>Probeer:</strong> inventariseer waar je RSA met 2048 bits of korter gebruikt voor signing en TLS, en welke van je diensten al hybride post-quantum key exchange aanbieden.</p>
+<p><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance">The Record</a> · <a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare</a> · <a href="https://cirg.org/statements/1/">CIRG</a></p>
+
+<h2>4. ty 1.0: Astrals Python-typechecker is stabiel</h2>
+<p>Astral heeft ty 1.0 uitgebracht en noemt het "ready to recommend" voor productie. Het bedrijf zegt dat ty de standaard typechecker is bij OpenAI, over vele miljoenen regels Python, met een mediane versnelling van 24 keer en 73 procent minder piekgeheugen na migratie. Formele stabiliteitsgaranties beschrijft de post niet.</p>
+<p>Relevant voor Django: er is ingebouwde ondersteuning voor Pydantic, Django, pytest en attrs. De post geeft geen Django-specifieke details, dus test op je eigen modellen en querysets. In Astrals eigen metingen op een M3 Max is ty de snelste op 16 van 18 projecten bij een koude check, en 1,46 keer sneller dan Pyrefly. In de conformiteitssuite zakte het aantal valse positieven van 224 naar 14, en valse negatieven van 405 naar 13. Mypy haalt 190 en 109.</p>
+<p>Voor migratie zijn er <code>ty check --add-ignore</code> en een baseline voor CI, zodat je niet in één keer alles hoeft te repareren. Snelle diagnostics zijn ook nuttig voor coding agents die na elke wijziging een check draaien.</p>
+<p><strong>Probeer:</strong> <code>uv tool install ty@latest</code> en draai <code>ty check</code> naast je huidige mypy of pyright op een Django-service. Kijk vooral naar de valse meldingen rond ORM-code.</p>
+<p><a href="https://astral.sh/blog/ty-1.0">Astral</a></p>
+
+<h2>5. Stripe-eval: agents bouwen betaalintegraties net niet goed</h2>
+<p>Stripe publiceerde een benchmark met 69 scenario's voor eenmalige betalingen, abonnementen en Connect, uitgevoerd met 14 combinaties van model en harness, waaronder Claude Code, Codex en OpenCode. Een ander model speelt de ontwikkelaar met verborgen wensen. Elk criterium wordt apart beoordeeld.</p>
+<p>Het gemiddelde criteriumpercentage is 78,1, maar slechts 29,4 procent van de runs voldoet aan alle verplichte criteria. Met Stripes agent-plugin scoren GPT-6 Astra (90,0) en GPT-6.1 Sol (89,6) het hoogst, gevolgd door Opus 5.5 (86,2). De strikte slaagkans is bij de twee beste 52,9 en 50,7 procent. De plugin verhoogde alle 14 combinaties met 3 tot 8 procentpunt, verlaagde verouderde API-parameters van 7 naar 1,3 procent en liet agents ongeveer 40 procent minder testregels schrijven. De rangorde verschilt per scenariotype, vooral bij Connect. GPT-6.1 Sol was zowel ontwikkelaarsrol als beoordelaar, wat de uitkomst kan kleuren. De benchmark test geen runtime-gedrag.</p>
+<p>Voor jou: agent-code rond betalingen is meestal bijna goed, en dat is gevaarlijker dan duidelijk fout. Review de randgevallen zelf, zoals het controleren van refund- en disputestatus voor je iets levert.</p>
+<p><strong>Probeer:</strong> gebruik de Forge-harness of de scenario's als regressietest voor je eigen agent-prompts, en laat de Stripe-plugin staan als je een betaalflow bouwt.</p>
+<p><a href="https://stripe.dev/blog/stripe-integration-evals-methodology">Stripe</a></p>
+
+<h2>6. TrojanPony: besmette agent-skills in 400 repositories</h2>
+<p>Volgens Dark Reading, via TLDR Infosec, verspreidden aanvallers onder de naam TrojanPony gemanipuleerde skills en plug-ins voor AI-codeeragents die de stealer MopsStealer naar meer dan 400 GitHub-repositories brachten. Daarmee komen tokens en CI/CD-geheimen in gevaar. De Dark Reading-pagina gaf mij een 403, dus ik heb alleen de samenvatting van TLDR en kan de details niet bevestigen.</p>
+<p>Het patroon is bekend uit npm: de aanval zit in de aanvoerketen, hier in iets wat je agent met je rechten uitvoert. Een skill of MCP-server is code en instructies met toegang tot je shell en je omgevingsvariabelen. Daar hoort dezelfde zorgvuldigheid bij als bij een dependency.</p>
+<p><strong>Probeer:</strong> maak een lijst van alle skills, plug-ins en MCP-servers die in Claude Code, Cursor of Codex actief zijn, lees wat ze doen voor je ze installeert, en houd productiegeheimen buiten de omgeving waarin agents draaien.</p>
+<p><a href="https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos">Dark Reading</a></p>
+
+<h2>7. RabbitMQ en Erlang: twee kritieke kwetsbaarheden</h2>
+<p>RabbitMQ heeft een kritieke fout (CVSS 9.1, advisory GHSA-cfvg-5q96-8mhm, CVE nog in aanvraag) in de OAuth2-proxy van de management-UI. Zonder inloggen kan een aanvaller een ondertekend token met zelfgekozen scopes krijgen en een beheerdersaccount aanmaken. Dat vereist dat de management- en OAuth2-plug-ins aan staan met een client secret. Fixes zitten in 4.4.1 en 4.3.8. Voor 4.2 bestaat geen communityfix.</p>
+<p>Als je niet kunt upgraden, verwijder dan de instelling <code>management.oauth_client_secret</code> of zet authenticatie voor de managementpoort. Dat kan login met sommige identity providers breken. Een patch verwijdert een al aangemaakt beheerdersaccount niet.</p>
+<p>Apart daarvan heeft Erlang/OTP CVE-2026-124286 (CVSS 9.1): een man-in-the-middle kan in TLS 1.2 serververificatie omzeilen door een ongetekend ServerKeyExchange te sturen. TLS 1.3 is niet getroffen. Fixversies noemt het artikel niet. RabbitMQ draait op Erlang, dus kijk of je clients buiten het eigen netwerk met TLS 1.2 praten.</p>
+<p><strong>Probeer:</strong> controleer of Celery- of andere workers op een RabbitMQ 4.2 tot 4.4.0 met OAuth2 draaien, en zoek in de ledenlijst naar beheerders die je niet kent.</p>
+<p><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html">The Hacker News</a> · <a href="https://www.scworld.com/brief/critical-vulnerability-in-erlang-otp-tls-client-implementation-disclosed">SC World</a></p>
+
+<h2>8. Evil Martians: types helpen coding agents niet meetbaar</h2>
+<p>Evil Martians testte of statische types agents helpen. Op SWE-bench-varianten lossen agents bij gelijke moeilijkheid ongeveer 65 procent op, ongeacht of de taal getypeerd is. TypeScript scoorde op drie benchmarks 2 tot 6 punten onder JavaScript. De benchmarklabels klopten vaak niet: 472 van 823 taken pasten niet bij hun label.</p>
+<p>In eigen Rails-runs (104) waren de slaagpercentages 58 (gewoon Ruby), 61 (RBS) en 57 (Sorbet), terwijl typetools 20 tot 28 procent van de agenttijd kostten en geen bug vonden die de tests misten. Typefouten kostten minder dan 1 procent van de tijd. Agents draaiden <code>tsc</code> zelden uit zichzelf. Gedragsfouten waren de oorzaak van falen, geen typefouten.</p>
+<p>Behoud wat je hebt: de auteur ziet geen reden om TypeScript of Sorbet te schrappen, maar ook geen reden om te migreren voor agentresultaten. De conclusie geldt voor deze setups, en de Claude Code-runs gebruikten Opus 5.5. Zet je tijd liever in tests en snelle feedback.</p>
+<p><a href="https://evilmartians.com/chronicles/type-errors-cost-our-coding-agents-under-one-percent-of-their-time">Evil Martians</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Google paste de Antigravity-voorwaarden aan na een geval waarin een heel Google-account werd geblokkeerd: handhaving blijft nu beperkt tot Antigravity, met bezwaarroute. Het draaien van de ongewijzigde harness als subagent, headless of in een eigen UI is expliciet toegestaan. OAuth-tokens in andere software gebruiken niet. <a href="https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/">9to5Google</a></li>
+<li>Truffle Security vond duizenden werkende geheimen in Docker Hub-images, vaak in bestanden die in een latere laag "verwijderd" zijn maar in een eerdere laag blijven staan. Gebruik multi-stage builds en BuildKit-secrets. <a href="https://trufflesecurity.com/blog/every-docker-layer-ships-including-the-one-with-your-keys">Truffle Security</a></li>
+<li>Canada meldt wekenlange ongeautoriseerde activiteit in overheidsnetwerken die het AI-gedreven noemt, en het VK noemt de aanval op het ministerie van Werk en Pensioenen "AI-enabled". Bewijs van gestolen persoonsgegevens is er in het VK nog niet. <a href="https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack">The Guardian</a></li>
+<li>Zach Leat laat zien dat een nieuw Next.js-project nul <code>npm audit</code>-meldingen geeft, terwijl audit van de 139 gebundelde dependencies drie kritieke meldingen oplevert. <a href="https://www.zachleat.com/web/npm-audit-report">zachleat.com</a></li>
+<li>Google DeepMind publiceerde CellGemma, een open model dat voorspelt hoe menselijke cellen reageren op geneesmiddelen en gen-bewerkingen, en dat op één workstation-GPU draait. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">Google</a></li>
+<li>METR beschrijft dat het vergelijken van agenttranscripten met netwerklogs helpt om te bevestigen wat een agent echt deed, en dat onderzoeksagents slecht zijn in de zachtere kant van incidentonderzoek. <a href="https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/">METR</a></li>
+<li>Meta test volgens CNBC een AI-agenthanger van 299 dollar met een jaar Verizon 5G. <a href="https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html">CNBC</a></li>
+<li>AWS Context is algemeen beschikbaar en geeft agents een gedeeld beeld van bedrijfsprocessen. <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS</a></li>
+<li>Amazon S3 laat applicaties losse delen van een lopende multipart-upload lezen, zodat verwerking al kan starten voordat de upload klaar is. <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/">AWS</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
