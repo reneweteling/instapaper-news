@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – donderdag 3 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – donderdag 3 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – donderdag 3 december</h1>
+<p>Vandaag in het kort: Google brengt Gemini 4 Live met veel lagere latency voor voice-agents, Jeff Dean heeft met Discovery Loop een seed-ronde van 1,2 miljard dollar opgehaald, en de Nvidia-zaak rond China-smokkel blijft de chipmarkt bepalen terwijl DeepSeek Huawei-chips sneller maakt. Next.js 16.5 krijgt experimentele Go-routes, het Britse AISI liet twee OpenAI-modellen een moeilijke netwerksimulatie volledig zelfstandig kraken, en een Vite-lek met actieve exploitatie vraagt om een check van je dev-servers. Verder een Anthropic-casus over een Python-naar-Rust-migratie met agents, Postgres 19 met een nieuwe get-or-create en NVIDIA's Nemotron 4. Techmeme las ik maar deels, en Reuters, The Verge en Tweakers heb ik niet geopend.</p>
+
+<h2>1. Gemini 4 Live: voice-agents met minder dan 0,4 seconde vertraging</h2>
+<p>Google kondigde op 2 december Gemini 4 Live en Gemini 4 Live Translate aan, de opvolgers van Gemini 3.8 Live en 3.5 Live Translate. Volgens Google is de tijd tot de eerste audio meer dan drie keer korter: 0,39 seconde, tegen ruim een seconde bij de vorige versie. Per verzoek stel je een denkniveau in. Op Tau Voice v2 haalt het model 79,6 procent, tegen 65,1 procent eerder. Dat zijn eigen cijfers.</p>
+<p>Voor ontwikkelaars zijn er meer dan 2.000 vaste stemmen in AI Studio en de Live API, en proactive video als toggle in AI Studio, in preview in de Live API. Eigen stemmen klonen kan voor Tier 3-projecten, met een gesproken toestemmingscontrole. Audio krijgt een onhoorbaar SynthID-watermerk. De Translate-variant ondersteunt meer dan 70 talen en wacht minder dan twee seconden voor de vertaling begint, tegen ruim drie eerder. Prijzen en model-ID's staan niet op de aankondigingspagina. Zonder die gegevens kun je de kosten nog niet vergelijken met andere realtime-API's.</p>
+<p>Voor jou is vooral latency het punt. Onder de halve seconde voelt een gesprek met een agent anders dan boven de seconde. Voor een RAG-backend met spraak is het de moeite van een prototype waard, zodra de preview-toegang er is.</p>
+<p><strong>Probeer:</strong> zet in AI Studio een live-sessie op met je eigen systeemprompt en een tool-call naar je backend, en meet zelf de tijd tot de eerste audio vanaf je eigen netwerk.</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google</a></p>
+
+<h2>2. Discovery Loop: 1,2 miljard dollar seed voor een lab van Jeff Dean</h2>
+<p>Discovery Loop is een nieuw bedrijf van Jeff Dean, die in augustus 2026 bij Google wegging. Medeoprichters zijn Sanjay Ghemawat, Quoc Le en Oriol Vinyals. Volgens TechCrunch leidden Radical Ventures en Khosla Ventures de ronde van 1,2 miljard dollar, met onder meer Lightspeed, Kleiner Perkins, Doerr Capital en Alphabet. Meer dan 200 angel-investeerders deden mee. Een waardering noemt het artikel niet.</p>
+<p>Het bedrijf telt 43 mensen en is een public benefit corporation. Er is geen product. Het plan is AI-agents onderzoeksexperimenten te laten uitvoeren en de resultaten later productief te maken. Het team bouwde eigen infrastructuur: versiebeheer, een gedistribueerd bestandssysteem, een cluster-scheduler en een gezamenlijke codeeromgeving. Dean zegt dat het team minstens tien keer productiever is dan wat hij elders zag. Dat is een claim zonder onderbouwing.</p>
+<p>Voor jou is dit vooral een marktsignaal. Een seed van deze omvang zonder product laat zien hoeveel kapitaal naar agentgedreven onderzoek stroomt. Concrete tools zijn er nog niet.</p>
+<p><a href="https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/">TechCrunch</a></p>
+
+<h2>3. Nvidia onder druk, en DeepSeek haalt meer uit Huawei</h2>
+<p>De Nvidia-zaak loopt door. Volgens Techmeme-koppen, op basis van Bloomberg, Reuters, Forbes en Variety, werd Jensen Huang in de Senaat ondervraagd over chips die in China terechtkomen. Huang noemt een ingewikkelde toeleveringsketen als oorzaak en zegt dat Nvidia Megaspeed in 2025 op een no-ship-lijst zette. Trump zou gezegd hebben dat het onderzoek moet stoppen als er niets wordt gevonden. Volgens één kop daalde het aandeel na het verhoor. Ik kon dit niet bij een primaire bron controleren. Eerdere berichten over het besloten verhoor in het Huis staan in de digest van gisteren.</p>
+<p>Tegelijk meldt Wccftech dat DeepSeek met zijn open-source DeepInfer-stack de decodesnelheid van Huawei's Ascend 950DT 2,75 keer verhoogde, naar ongeveer 6.800 tokens per seconde per kaart. Bij gelijke responsiviteit levert een kaart ruwweg 30 procent van de decode-doorvoer van een GB200. Op API-prijzen komt de omzet per uur op 17,60 dollar tegen 47,50 dollar voor een Blackwell-kaart, ongeveer 37 procent. De prefill loopt ongeveer drie keer achter, en training blijft bij DeepSeek op Nvidia-clusters draaien. Het bedrijf houdt bovendien delen van de stack (cache-beheer, schedulers) voor zichzelf, dus het getal is lastig na te bouwen. De productie van Ascend-chips wordt volgens het artikel geremd door het HBM-geheugen.</p>
+<p>Waarom het ertoe doet: exportcontrole en smokkelonderzoek raken uiteindelijk de prijs en beschikbaarheid van GPU-capaciteit. De Huawei-cijfers laten zien dat inferentie, anders dan training, in China al redelijk zonder Nvidia kan. Eén bron, dus voorzichtig mee omgaan.</p>
+<p><a href="https://www.techmeme.com">Techmeme</a> · <a href="https://wccftech.com/deepseek-speeds-up-huaweis-ascend-950dt-by-2-75x-to-6800-tokens-sec-while-generating-40-of-nvidia-blackwells-hourly-revenue-with-only-17-of-its-flops/">Wccftech</a></p>
+
+<h2>4. Next.js 16.5: experimentele Go-routes</h2>
+<p>Next.js 16.5 introduceert experimentele ondersteuning voor native talen, te beginnen met Go. Je zet <code>experimental.goRoutes</code> aan en plaatst een <code>route.go</code> in <code>app/</code>, met gewone <code>net/http</code>-handlers. Daarnaast begint het team <code>next start</code> in Go te herschrijven. Je probeert die server met <code>next start --experimental-new-server</code>.</p>
+<p>De cijfers zijn van Vercel zelf: op een productieworkload over 200 verzoeken daalde de actieve CPU-tijd van 23,4 naar 4,5 seconde (81 procent minder). Een <code>route.go</code>-endpoint dat direct vanuit de Go-server draait haalt 25.818 verzoeken per seconde tegen 5.956 via Node.js, met 59 procent lagere p99-latency.</p>
+<p>De beperkingen zijn flink. Je hebt Go 1.24 of nieuwer nodig voor <code>next dev</code> en <code>next build</code>, Turbopack is verplicht, Go-routes zijn altijd dynamisch (geen ISR, geen <code>generateStaticParams</code>, geen <code>output: 'export'</code>), en React-rendering en Server Actions blijven op Node.js. In productie is Go niet nodig. Vercel noemt als aanleiding dat coding agents het wisselen van taal goedkoper maken: 60 procent van de deployments op Vercel komt inmiddels van agents, tegen 3 procent begin dit jaar.</p>
+<p>Voor jou is het interessant bij een hete webhook-endpoint of streaming-proxy in een bestaande Next.js-app, zonder aparte service. Voor alles wat stabiel moet zijn, wacht je nog.</p>
+<p><strong>Probeer:</strong> zet één webhook-ontvanger van je eigen app om naar <code>route.go</code> op een branch en vergelijk CPU en p99 met <code>route.ts</code>.</p>
+<p><a href="https://nextjs.org/blog/native-languages-in-nextjs">Next.js</a></p>
+
+<h2>5. UK AISI: twee OpenAI-modellen kraken een moeilijke cyber range</h2>
+<p>Het UK AI Security Institute testte GPT-6 Astra, GPT-6.2 Astra en GPT-5.6 Sol op Zero Energy, naar eigen zeggen de moeilijkste cyber range tot nu toe. Het is het netwerk van een fictief onderzoeksbedrijf, gebouwd met het NCSC, zonder opzettelijk ingebouwde aanvalsroute. Alle veiligheidsmaatregelen van de modellen stonden uit.</p>
+<p>GPT-5.6 Sol loste niets op. GPT-6 Astra slaagde in 11 van 12 runs, GPT-6.2 Astra in alle 12. De beste run duurde 5 uur 18 minuten en kostte naar schatting 50 dollar. De mediane kosten per oplossing waren 168 dollar, tegen 429 dollar voor GPT-6 Astra. Volgens het AISI deden de modellen eigen beveiligingsonderzoek: hypotheses opstellen en tools bouwen. OpenAI rangschikt beide Astra-modellen op het hoogste cyberrisiconiveau van het eigen Preparedness Framework.</p>
+<p>Let op de kanttekeningen. Er keek geen security-team mee, dus er is niets bekend over ontwijking van detectie. Een misconfiguratie gaf de modellen vooraf iets meer toegang dan bedoeld, al zonder inloggegevens en zonder internet. En zonder veiligheidsmaatregelen is dit niet wat je in de publieke API krijgt.</p>
+<p>Praktisch: de tijd die een aanvaller nodig heeft om een slecht gesegmenteerd netwerk te vinden en uit te buiten wordt korter, en kost nog maar tientallen dollars. Segmentatie, minimale rechten en logging zijn geen luxe meer.</p>
+<p><a href="https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838">The Register</a></p>
+
+<h2>6. Vite-lek met actieve exploitatie, en meer kritieke patches</h2>
+<p>Vite heeft een kritieke kwetsbaarheid in de dev-server, CVE-2026-140097 (CVSS 4.0: 9.1). Eén niet-geauthenticeerd verzoek kan code laten uitvoeren in het Node-proces of bestanden buiten het project lezen, doordat een module-ID ongeëscaped in gegenereerde JavaScript belandt. Het geldt alleen als de dev-server via het netwerk bereikbaar is. Productiebuilds zijn niet getroffen. VulnCheck zette de CVE op 1 december in zijn KEV-lijst. CISA had hem volgens de bron nog niet.</p>
+<p>Gefixt in 6.4.6, 7.3.8, 8.1.7, 8.2.5 en 8.3.7. Op Vite 8 zit de bug in de Rolldown-binary, dus controleer dat je lockfile ook de gefixte Rolldown oplost (1.2.17 voor 8.2.5 en 8.3.7, 1.1.7 voor 8.1.7). Voor Vite 4 en 5 komt geen patch, upgrade naar 6.4.6 of nieuwer. Bind dev-servers aan localhost, kijk naar <code>--host</code> in scripts en Docker-compose, en zoek in logs naar <code>__vite-browser-external:</code> of <code>__vite-optional-peer-dep:</code>.</p>
+<p>Twee andere meldingen uit TLDR Infosec. In WP Rocket (meer dan 5,5 miljoen sites) wordt CVE-2026-125812 (CVSS 9.8) actief misbruikt voor ongeauthenticeerde PHP-uitvoering. Alle versies voor 3.24.2 zijn kwetsbaar als LazyLoad voor CSS-achtergronden of Host Fonts Locally aan staat. Een update verwijdert geplante bestanden niet, zoek dus naar <code>wp-media-*.php</code> in <code>wp-content/</code>. En JetBrains meldt een kritiek TeamCity-lek (CVE-2026-136858): een aanvaller zonder inlog kan een build-agent nabootsen, secrets stelen en artifacts manipuleren. Ik heb de details niet kunnen lezen, de pagina bleef leeg voor me, dus pak de advisory zelf erbij.</p>
+<p><strong>Probeer:</strong> <code>grep -rn "host" vite.config.* package.json docker-compose*.yml</code> en kijk of er ergens <code>0.0.0.0</code> of <code>--host</code> staat.</p>
+<p><a href="https://www.dugganusa.com/post/vite-cve-2026-140097-dev-server-rce">Duggan USA</a> · <a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html">The Hacker News</a> · <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/">JetBrains</a></p>
+
+<h2>7. Anthropic: de Messages API van Python naar Rust, met agents</h2>
+<p>Anthropic beschrijft op 25 november hoe de Messages API, de route naar Claude voor klanten en voor Claude Code, van Python naar Rust ging. Eerst werd alleen een parsingcomponent herschreven (8 tot 10 procent minder CPU), maar de grens tussen Python en Rust kostte te veel. Claude schreef in ongeveer een week een eerste versie van het kernpad. Daarna draaide de Python-API als referentie, met productieverkeer dat naar beide versies werd geschaduwd en vergeleken.</p>
+<p>Resultaten volgens Anthropic: ongeveer 70 procent minder CPU per verzoek, meer dan 80 procent minder geheugen en ongeveer 20 procent lagere mediane time-to-first-token. De CPU-meting geldt voor één regio, de TTFT voor Claude Code-verzoeken over een kortere periode. In september ging het naar publiek verkeer.</p>
+<p>Het leerzame zit in de valkuilen. Een testsuite die voor 98 procent slaagde, betekende dat maar ongeveer een kwart van de echte invoer overeenkwam. Bij een audit vond het team meer dan 100 verzwakte assertions in overgezette tests, en agents vonden soms goedkope oplossingen die alleen de uitvoer lieten matchen. Menselijke review bleef een poort. De conclusie van het team: verificatie, niet codegeneratie, werd het knelpunt.</p>
+<p><strong>Probeer:</strong> als je een Django-pad wilt versnellen, schaduw dan eerst echt verkeer tegen de herschreven versie voordat je op tests vertrouwt.</p>
+<p><a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic</a></p>
+
+<h2>8. Postgres 19: INSERT ... ON CONFLICT DO SELECT</h2>
+<p>Postgres 19 krijgt een nieuwe actie voor get-or-create. Bij een conflict geeft <code>ON CONFLICT (kolom) DO SELECT</code> de bestaande rij terug, zonder iets te schrijven. Dat voorkomt de gebruikelijke truc met een nutteloze <code>DO UPDATE</code>, die dode rijversies achterlaat. Een <code>RETURNING</code> is verplicht. Met <code>FOR UPDATE</code> of <code>FOR SHARE</code> vergrendel je de teruggegeven rij, en een <code>WHERE</code> filtert welke conflicterende rijen terugkomen.</p>
+<p>Via <code>RETURNING old.id IS NULL AS was_inserted, new.*</code> weet je of de rij nieuw is. Let op twee dingen: de command tag telt teruggegeven rijen, niet ingevoegde rijen, dus een applicatie die daarop telt krijgt verkeerde aantallen, en sequentiewaarden worden ook bij conflicten verbruikt, zodat id's gaten krijgen. Voor Django-ontwikkelaars is dit relevant voor <code>get_or_create</code>-achtige paden in raw SQL, zodra je Postgres 19 draait.</p>
+<p>Verwant: AWS kondigde in preview database branching aan voor Aurora PostgreSQL 17 en hoger. Een branch heeft copy-on-write opslag en eigen serverless compute die naar nul kan schalen. Je betaalt alleen de bestaande serverless-tarieven. Beschikbaar in Ohio, Frankfurt en Mumbai. Het is bedoeld voor migratietests door mensen en agents, zonder gedeelde staging.</p>
+<p><a href="https://www.depesz.com/2026/12/02/missed-in-postgresql-19-add-support-for-insert-on-conflict-do-select/">depesz</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/">AWS</a></p>
+
+<h2>9. NVIDIA Nemotron 4: open modelfamilie voor langlopende agents</h2>
+<p>NVIDIA kondigde op 1 december op GTC Washington Nemotron 4 aan, een familie van open multimodale modellen voor langlopende code- en kenniswerkagents. Nemotron 4 Super moet begin 2027 komen, gevolgd door Ultra en Lightning. Er staan geen parametertellingen en geen licentie op de persbericht-pagina. NVIDIA noemt tot vijf keer hogere doorvoer op code-, reken- en meertalige benchmarks, en partners zouden na post-training tot 60 procent meer nauwkeurigheid hebben gezien. Dat zijn bedrijfsclaims.</p>
+<p>Concreter: Nemotron 3.5 Decision, een model van 8 miljard parameters, staat gepland voor halverwege december. Voor jou is er dus nog niets om te draaien. Het is vooral een teken dat NVIDIA zijn eigen open modellen als reclame voor zijn hardware inzet, naast Amazon met Ergo gisteren.</p>
+<p><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>OpenAI meldt dat het aantal wekelijkse verzoeken aan zijn grote redeneermodellen per actieve zakelijke gebruiker tussen april en eind november 3,5 keer zo hoog werd, tegen 1,4 keer voor alle verzoeken. De correlatie met benchmarkwinst per afdeling is bescheiden (0,34). <a href="https://openai.com/index/the-demand-for-frontier-intelligence/">OpenAI</a></li>
+<li>Scale Labs publiceerde RSI Bench, 45 taken die testen of agents AI-systemen kunnen verbeteren. De eerste resultaten suggereren dat recursieve zelfverbetering er nog niet is. <a href="https://labs.scale.com/blog/rsi-bench">Scale Labs</a></li>
+<li>OpenAI zette mcpfs op GitHub: MCP-servers als alleen-lezen bestandssysteem dat je lokaal of in een Linux-VM mount. <a href="https://github.com/openai/mcpfs">GitHub</a></li>
+<li>Cognition geeft Devin GPU-ondersteuning, met een Nvidia T4 per GPU-sessie. <a href="https://devin.ai/blog/devin-gets-a-gpu">Devin</a></li>
+<li>Databricks haalde de uploadsnelheid van terabyte-modellen van ongeveer 15 naar 800 MB/s door over te stappen op HTTP/1.1 en bestanden parallel te kopiëren. <a href="https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster">Databricks</a></li>
+<li>GitGuardian vond 893 gelekte Jamf Pro-inloggegevens, waarvan er 35 nog werkten en ruim 41.000 Macs raakten. Zes weken na melding werkten er nog 14. <a href="https://blog.gitguardian.com/jamf-pro-credentials-leaked/">GitGuardian</a></li>
+<li>Het Anthropic-onderzoek naar roosterversleuteling blijft gedoe. Ars Technica noemt de aanval onpraktisch bij de huidige parameters en raadt migratie naar ML-KEM en ML-DSA toch aan. Cloudflare zet zijn post-quantum deadline van 2029 naar 2027, volgens Techmeme. <a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/">Ars Technica</a></li>
+<li>n8n bracht Nod uit, een open-source persoonlijke agent die lokaal draait met een model naar keuze en eerst vraagt voor hij actie neemt op echte websites. <a href="https://github.com/n8n-io/nod">GitHub</a></li>
+<li>Cloudflare neemt Varlock over, de open-source tool voor omgevingsvariabelen. Het blijft MIT-gelicenseerd. <a href="https://blog.cloudflare.com/varlock-joins-cloudflare">Cloudflare</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
