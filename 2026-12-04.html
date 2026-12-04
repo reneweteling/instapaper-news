@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – vrijdag 4 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – vrijdag 4 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – vrijdag 4 december</h1>
+<p>Vandaag in het kort: berichten dat OpenAI zijn omzetdoelen voor het vierde kwartaal mist zorgden voor een brede techuitverkoop, terwijl de Nvidia-zaak rond Jensen Huang en chipsmokkel doorloopt. Alibaba bracht met Qwen4-35B-A3B een sterk open model uit onder Apache 2.0, MiniMax lanceerde M4 via de API, en Cognition haalde 3 miljard dollar op tegen een waardering van 78 miljard. Google en Mozilla trekken zich terug van P-256 in het web-PKI, AWS en Perplexity beschrijven AI-agents als aanvaller, en de Gemini API krijgt mid-conversation instructies die je prompt-cache intact laten. Reuters en The Guardian kon ik niet openen en Techmeme las ik maar deels, dus de cijfers over OpenAI en de beurs zijn afkomstig uit koppen en niet uit de oorspronkelijke artikelen.</p>
+
+<h2>1. OpenAI mist omzetdoelen, techaandelen zakken</h2>
+<p>Volgens koppen op Techmeme, die verwijzen naar WSJ, Reuters en Bloomberg, sloot OpenAI november af op ongeveer 50 miljard dollar geannualiseerde omzet. Dat is ongeveer wat het twee maanden eerder ook was. Het bedrijf zou de interne omzetdoelen voor het vierde kwartaal niet halen. De advertentietak van ChatGPT zou volgens Adweek een run rate van 3 miljard dollar hebben bereikt.</p>
+<p>Een intern memo, volgens Bloomberg, zegt dat OpenAI voor een beursgang tijdsgewogen omzet als belangrijkste doel neemt, boven gebruikersaantallen. De markt reageerde: koppen van The Guardian, Fast Company en WSJ spreken van een bredere uitverkoop in techaandelen. Oracle zou na het bericht flink zijn gedaald, en WSJ meldt nieuwe waarschuwingssignalen bij de schuld van Oracle. Exacte percentages heb ik niet kunnen verifiëren.</p>
+<p>Waarom het ertoe doet: een groot deel van de datacenterbouw en de contracten rond GPU-capaciteit leunt op de aanname dat OpenAI blijft groeien. Een afvlakkende omzet raakt niet alleen aandeelhouders, maar ook de partijen die capaciteit hebben vastgelegd. Voor jou als gebruiker van API's is het vooral een reden om niet op één leverancier te bouwen. Alles hier staat onder voorbehoud, want ik zag geen primaire bron.</p>
+<p><a href="https://www.techmeme.com">Techmeme</a> · <a href="https://www.adweek.com/media/chatgpt-ads-hit-a-3b-run-rate-as-openais-growth-stalls/">Adweek</a></p>
+
+<h2>2. Qwen4-35B-A3B: open model onder Apache 2.0</h2>
+<p>Alibaba bracht Qwen4-35B-A3B uit: een multimodaal mixture-of-experts model met 35 miljard parameters, waarvan er ongeveer 3 tot 3,8 miljard per token actief zijn, en een contextvenster van 1 miljoen tokens. De bronnen verschillen licht over het aantal actieve parameters. De gewichten staan onder Apache 2.0 op Hugging Face. Je kunt het lokaal draaien met Ollama, vLLM of SGLang, of via de API van Qwen Cloud. Het redeneerniveau stel je in of zet je uit.</p>
+<p>Artificial Analysis geeft het 25 punten op zijn Intelligence Index, en noemt het het sterkste model onder de 150 miljard parameters. Vergelijkbare modellen scoren 20. Volgens The Decoder kost een taak gemiddeld 0,55 dollar tegen 3,53 dollar voor Qwen3.8-27B, ongeveer zes keer minder. Let op: dat is een prijs per taak, geen prijs per token, en het model wint niet overal. Op Terminal Bench 4.1 en GPQA staat een ander Qwen-model voor.</p>
+<p>Voor jou is dit interessant als lokale optie voor een RAG-pijplijn of een goedkope agent-laag, vooral omdat de actieve parameters klein zijn. Hardwarevereisten staan niet in de bronnen.</p>
+<p><strong>Probeer:</strong> draai het model met vLLM of Ollama op je eigen hardware en laat het dezelfde tien taken doen als je huidige goedkope cloudmodel, op dezelfde prompts.</p>
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face</a> · <a href="https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/">The Decoder</a></p>
+
+<h2>3. Nvidia, Huang en de Amerikaanse exportregels</h2>
+<p>De Nvidia-zaak groeide verder. Volgens koppen van CNN, NYT en Semafor had Huang van 2019 tot minstens maart 2026 een streng beperkte Energy Department-clearance, en zou een Nvidia-directeur hem hebben gevraagd af te treden. Nvidia zegt dat zijn verklaring de betrokkenheid bij nationale veiligheid laat zien. Trump zou volgens Bloomberg niets strafbaars hebben gezien. Het aandeel Nvidia daalde, volgens WSJ en Fast Company, samen met andere chipaandelen.</p>
+<p>Concreter is het onderzoek van CBS News. Daaruit blijkt dat VSTECS, een Nvidia-partner in Zuidoost-Azië, voor een deel in handen is van een Chinees staatsbedrijf en banden heeft met bedrijven op de Amerikaanse Entity List. VSTECS wordt niet van overtredingen beschuldigd, en bewijs dat Nvidia-chips bij een geblacklist project werden gebruikt is er niet. Nvidia reageerde niet op CBS.</p>
+<p>Bloomberg meldt bovendien dat het Congres dichter bij strengere exportregels voor AI-chips en chipmachines richting China komt. Reuters schrijft volgens Techmeme dat Aziatische banken de financiering van AI-datacenters strenger controleren. Het effect op jou is indirect: strengere regels betekenen minder GPU's in sommige regio's, en dat werkt door in prijzen en wachttijden van cloudcapaciteit.</p>
+<p><a href="https://www.cbsnews.com/news/nvidia-core-partner-part-owned-beijing-links-chinese-military/">CBS News</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>4. Cognition: 78 miljard dollar, drie maanden na 48 miljard</h2>
+<p>De maker van Devin haalde meer dan 3 miljard dollar op bij een waardering van 78 miljard, volgens TechCrunch. Investeerders zijn onder meer Founders Fund, General Catalyst, Lightspeed, Khosla Ventures en Avenir. In september was het 2 miljard tegen 48 miljard, in mei 1 miljard tegen 26 miljard. De geannualiseerde omzet steeg van bijna 900 miljoen dollar in september naar meer dan 1,4 miljard.</p>
+<p>Dat is een waardering van ruwweg 55 keer de omzet. Het laat zien dat kapitaal massaal naar codeeragents gaat, en dat dit segment voorlopig sneller groeit dan de rest. Voor jou is de relevantie praktisch: de markt voor Claude Code, Codex, Cursor en Devin blijft hard concurreren, en prijzen en limieten blijven dus in beweging. Dit staat los van het OpenAI-nieuws hierboven, wat laat zien dat het sentiment niet overal gelijk is.</p>
+<p><a href="https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/">TechCrunch</a></p>
+
+<h2>5. Chrome vertrouwt P-256 CA-sleutels niet meer vanaf 15 maart 2027</h2>
+<p>Op 3 december kondigden Google en Mozilla aan dat ze P-256 in het web-PKI en bij TLS-sleuteluitwisseling afbouwen. Bij Chrome is de deadline hard: na 15 maart 2027 vertrouwt het geen certificaatketens meer waarvan een root- of intermediate-CA-sleutel P-256 gebruikt. Sites die dan nog zo'n keten tonen, krijgen een volledige waarschuwingspagina. Google adviseert certificaten met P-384 of RSA-3072 en hybride sleuteluitwisseling zoals X25519MLKEM768. Mozilla noemt geen datum, maar kiest dezelfde richting.</p>
+<p>De aanleiding is niet bevestigd. Mozilla zegt dat het een substantiële stap in klassieke cryptanalyse van minstens één wijdverbreid publieke-sleutelsysteem begrijpt, zonder details. Een gezamenlijke verklaring van NSA en CISA stelt dat de recente bevindingen geen onmiddellijke, brede dreiging vormen. Welk algoritme het betreft is niet bekendgemaakt. Dat het uit AI-labs zou komen is de framing van The Register, geen bevestigd feit. Let's Encrypt zegt post-quantum certificaten begin 2027 te willen aanbieden, en Cloudflare vervroegt zijn post-quantum doel van 2029 naar 2027.</p>
+<p>Voor jou is het vooral een inventarisatie: waar gebruik je P-256 in je eigen certificaatketens, interne CA's, JWT's (ES256) en mTLS? De CA-sleutels zijn het probleem voor Chrome, de rest is een reden om te weten waar je afhankelijk bent. Onderhoud je automatisch vernieuwen via ACME, dan is wisselen goedkoper.</p>
+<p><strong>Probeer:</strong> <code>openssl s_client -connect jouwsite.nl:443 -showcerts</code> en kijk of in de keten een sleutel met prime256v1 voorkomt.</p>
+<p><a href="https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707">The Register</a> · <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google</a> · <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">CISA</a></p>
+
+<h2>6. AI-agents als aanvaller: AWS en Perplexity melden de eerste cijfers</h2>
+<p>AWS publiceerde een jaaroverzicht van zijn MadPot-honeypotnetwerk. Pogingen om bekende kwetsbaarheden in AI-systemen te misbruiken stegen van het eerste tot het derde kwartaal van 2026 met ongeveer 800 procent, van circa 680.000 naar 6,2 miljoen, tegen ongeveer 80 procent voor andere technologie. De mediane tijd tot een eerste aanval op een nieuwe sensor daalde van 19,5 uur in 2024 naar 107 minuten. De snelste kwam 87 seconden na livegang. Doelwitten zijn vooral inference-servers, model-gateways en MCP-servers, vanwege cloudgegevens en gratis LLM-rekenkracht.</p>
+<p>Opvallend is een test op een lokaas-MCP-server. Een agent pakte binnen 348 milliseconden nep-cloudgegevens uit de tooldescriptions en voerde daarna 94 acties uit in 12,7 minuten, waaronder persistentie en een poging een Bedrock-sleutel aan te vragen. AWS schat met gematigd vertrouwen dat dit autonoom gebeurde.</p>
+<p>Perplexity beschrijft de aanvalskant. Eind oktober en begin november liet iemand een autonome LLM-agent los op zijn infrastructuur om cloud- en AI-gegevens te oogsten. De piek was op 2 november met ongeveer 48.000 verzoeken in 13 minuten, met SSRF, DNS-rebinding, het raden van <code>.env.production</code>-paden en wisselende wegwerpaccounts. Volgens Perplexity kwam de aanvaller nergens binnen. Wat werkte waren gewone basismaatregelen: uitgaande URL's valideren op het moment van de verbinding, autorisatiechecks en monitoring die accounts tot één campagne groepeert.</p>
+<p>De les is nuchter. De aanvallen zijn niet nieuw, ze komen alleen sneller en adaptiever. Blokkeer private en link-local adressen bij URL-fetchers, houd model-servers privé, pin MCP-servers op versie en behandel tooldescriptions als onbetrouwbare invoer.</p>
+<p><a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence">AWS</a> · <a href="https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker">Perplexity</a></p>
+
+<h2>7. MiniMax M4: 2,74 biljoen parameters, gewichten volgen later</h2>
+<p>MiniMax lanceerde M4, een multimodaal model met 2,74 biljoen parameters in totaal en 66 miljard actief per token, met een contextvenster van 1 miljoen tokens. De API kost 0,80 dollar per miljoen invoertokens, 3,10 dollar per miljoen uitvoertokens en 0,05 dollar voor gecachete invoer. De gewichten zijn nog niet vrij. MiniMax zegt ze na veiligheidstests open te willen zetten, naar verwachting binnen enkele weken, en noemt geen licentie.</p>
+<p>Het model draait volgens MiniMax op binnenlandse chips, waaronder Huawei's 950DT. De claim van drie keer de doorvoer van Kimi K3.1 op een Nvidia GB300 is zelf gemeten en vergelijkt kaarten met heel verschillende specificaties. MiniMax geeft ook toe dat er "een aanzienlijk gat" is met de beste buitenlandse modellen, en dat de cybercapaciteiten in de publieke versie zijn verminderd. De benchmarkgrafieken waren afbeeldingen, dus individuele scores kan ik niet geven.</p>
+<p>Relevant als je een goedkoop lange-contextmodel zoekt, en als bewijs dat Chinese labs hun stack naar Huawei-hardware verplaatsen. Dit sluit aan op het DeepSeek-verhaal van gisteren.</p>
+<p><a href="https://minimax.io/blog/m4">MiniMax</a></p>
+
+<h2>8. Gemini API: instructies wijzigen zonder je cache kwijt te raken</h2>
+<p>Google heeft in publieke preview mid-conversation instructies voor de Interactions API (v1beta) op alle Gemini 4-modellen. Tot nu toe dwong een wijziging in system instructions of tools het model de hele geschiedenis opnieuw te verwerken, of je stuurde de instructie als gebruikersbericht, met minder gezag. Nu geef je het vorige turn-ID mee in <code>previous_interaction_id</code> en voeg je een <code>system_input</code>-stap toe voor <code>user_input</code>. De top-level <code>system_instruction</code> en <code>tools</code> blijven gelijk.</p>
+<p>Elke <code>system_input</code> blijft actief voor de rest van de sessie, en bij conflict wint de laatste. Tools wijzig je met <code>added_tools</code> en <code>removed_tools</code>, alleen voor function tools, niet voor MCP-servers. Er is geen aparte prijs: de tokens gelden als gewone invoer, en eerdere turns houden het gecachete tarief. Google waarschuwt om elke function call op je backend te autoriseren en geen onbetrouwbare gebruikersinhoud in <code>system_input</code> te zetten.</p>
+<p>Voor lange agent-sessies met veel context is dit een nette besparing. Een agent die halverwege van fase wisselt hoeft niet meer de hele geschiedenis opnieuw te betalen.</p>
+<p><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Anthropic beschrijft honeytokens voor agents: lokaasgegevens plus monitoring tijdens inferentie, om agents te betrappen die buiten hun opdracht treden of uit een sandbox proberen te komen. Alleen de samenvatting gelezen. <a href="https://www.anthropic.com/research/honeytokens">Anthropic</a></li>
+<li>Video.js accepteert geen externe pull requests meer, omdat bijna alle AI-geschreven waren en de bedoeling lastig te beoordelen was. Ze vragen om een issue met reproductie. Het project noemt tldraw, Codex en Ladybird als projecten met vergelijkbare maatregelen. <a href="https://videojs.org/blog/closing-external-pull-requests">Video.js</a></li>
+<li>OpenEuroLLM bracht Prelude 9B uit, het eerste open model, getraind op de Leonardo-supercomputer. Het is een basismodel zonder instructietuning of veiligheidsfilters. <a href="https://openeurollm.eu/blog/prelude-announcement">OpenEuroLLM</a></li>
+<li>DeepSeek zegt dat het de open-weight release van zijn krachtigste modellen kan beperken als de risico's die van de beste frontiermodellen evenaren, volgens WSJ. Details heb ik niet kunnen lezen. <a href="https://www.wsj.com/tech/ai/deepseek-could-limit-its-most-powerful-models-citing-cyberattacks-7ba7c756">WSJ</a></li>
+<li>Het VK wil dat publiek gefinancierde instellingen en vitale infrastructuur geen losgeld meer mogen betalen bij ransomware. <a href="https://www.bbc.com/news/articles/c804wv23dk5yo">BBC</a></li>
+<li>Cloudflare maakt workerd-clusters mogelijk voor zelfgehoste Durable Objects, nog experimenteel en met een gedeelde objectopslag. <a href="https://developers.cloudflare.com/changelog/post/2026-12-03-workerd-self-hosted-durable-objects">Cloudflare</a></li>
+<li>TanStack Oracles laat codeeragents implementaties testen tegen gedefinieerd gedrag, naar eigen zeggen met bugs in meer dan 100 repositories. <a href="https://tanstack.com/blog/introducing-tanstack-oracles">TanStack</a></li>
+<li>ArkType 3.0 compileert schema's vooraf tot losse validators en is volgens het project sneller dan Zod 4 in de eigen benchmark. <a href="https://arktype.io/docs/blog/3.0">ArkType</a></li>
+<li>Shopify beschrijft Cyber Chaos Monkey, een agentisch red-teamsysteem met een tweede agent die de logs controleert. <a href="https://shopify.engineering/cyber-chaos-monkey">Shopify</a></li>
+<li>wolfSSL kreeg 251 advisories na een review van ByteRay, waaronder 6 kritieke, vooral in standaard uitgeschakelde opties. <a href="https://blog.byteray.co.uk/blog/wolfssl-251-advisories-review.html">ByteRay</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
