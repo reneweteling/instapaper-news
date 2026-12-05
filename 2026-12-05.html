@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – zaterdag 5 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – zaterdag 5 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – zaterdag 5 december</h1>
+<p>Vandaag in het kort: OpenAI en Anthropic publiceerden een gezamenlijke verklaring over zwaktes in internetcryptografie die hun onuitgebrachte modellen vonden, en OpenSSH koos intussen een nieuwe standaardsleutel. Mistral hernoemde Le Chat tot Vibe en bundelt er een codeeragent in, Chinese labs richten hun distillatiepogingen op Gemini 4, en Apollo Research zegt dat OpenAI zijn onafhankelijke testers te weinig toegang geeft. TSMC investeert nog eens 100 miljard dollar in Arizona terwijl de Nvidia-zaak doorloopt, en VulnCheck ziet acht OpenEMR-kwetsbaarheden actief misbruikt, deels door een agent. Tweakers kon ik niet openen, TLDR gaf alleen een aanmeldpagina, en Reuters en Bloomberg zag ik alleen via koppen op Techmeme.</p>
+
+<h2>1. OpenAI en Anthropic: zwaktes in internetcryptografie gevonden</h2>
+<p>Onderzoekers van OpenAI en Anthropic hebben los van elkaar zwaktes gevonden in de wiskunde achter een deel van de cryptografie die het internet beschermt. Dat gebeurde tijdens tests met onuitgebrachte modellen. In een gezamenlijke verklaring zeggen beide bedrijven dat de zwaktes er altijd al waren en geen directe dreiging voor het publiek vormen. Welke algoritmes het zijn, noemen ze niet. Methodes en precieze tijdlijnen houden ze bewust achter.</p>
+<p>Wat wel vaststaat: de post-quantum standaarden van NIST worden volgens de verklaring niet geraakt. NIST zelf zegt er vertrouwen in te houden, maar wil organisaties laten versnellen en kondigt een scherpere deprecatietijdlijn voor quantum-kwetsbare standaarden aan. Beide labs zetten hun eigen systemen om naar post-quantum cryptografie, nu met als doel de eerste helft van 2027. Ze schrijven ook dat labs buiten de Verenigde Staten dezelfde ontdekkingen kunnen doen.</p>
+<p>Wees voorzichtig met de lading eromheen. De verklaring is vaag, Gizmodo noemt het vagueposten, en de koppen over bitcoin en paniek zijn commentaar. OpenAI ontkende apart een ongefundeerde claim van Martin Shkreli over een P=BQP bewijs. Dat staat los van deze verklaring. Gisteren schreef ik over Chrome en P-256. Of dat verband houdt met dit nieuws is niet bevestigd.</p>
+<p>Voor jou is het een praktische inventarisatie. Kijk waar je ECDSA, RSA en klassieke ECDH gebruikt in TLS, SSH, JWT en interne CA's, en of je stack hybride key-exchange zoals X25519MLKEM768 kan aanzetten.</p>
+<p><strong>Probeer:</strong> <code>ssh -Q kex</code> en <code>openssl list -kem-algorithms</code> laten zien wat je clients en servers nu al aan post-quantum ondersteunen.</p>
+<p><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST</a> · <a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/">Simon Willison</a></p>
+
+<h2>2. OpenSSH kiest ECDSA P-384 als standaard voor nieuwe sleutels</h2>
+<p>In de OpenSSH-portable repository staat een commit van de OpenBSD-tak met de titel "switch default key type generated to ECDSA NISTP384". De wijziging zit in drie regels van <code>ssh-keygen.c</code>: de standaardsleutel gaat van Ed25519 naar ECDSA met 384 bits. De revisiedatum in de diff is 3 december. Het is een upstream commit, dus nog geen release.</p>
+<p>Waarom dit opvalt: Ed25519 was jarenlang de aanbevolen keuze, en nu wisselt het project terug naar een NIST-curve met een grotere maat, in dezelfde week als de cryptonieuwsberichten en de P-256 aankondiging van Chrome. Een reden staat niet in de commit, en ik ga daar niet over speculeren. Het past in het beeld dat 256-bits krommen minder vertrouwd raken.</p>
+<p>Wat je ermee doet: niets overhaasts. Bestaande sleutels blijven werken en een nieuwe OpenSSH-release moet nog komen. Wel handig om te weten welke sleuteltypes jouw servers, deploy keys en CI-runners gebruiken, zodat je na een release niet voor verrassingen staat.</p>
+<p><strong>Probeer:</strong> <code>for f in ~/.ssh/*.pub; do ssh-keygen -lf $f; done</code> geeft per publieke sleutel type en lengte.</p>
+<p><a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">OpenSSH commit</a></p>
+
+<h2>3. Mistral Vibe: Le Chat wordt chat en codeeragent in één</h2>
+<p>Mistral heeft Le Chat hernoemd tot Vibe. Het product bestaat uit Vibe for work, de voormalige chatassistent, en Vibe for code, een codeeragent. Die laatste draait als terminal-CLI en als plugin voor VS Code, JetBrains en Zed via ACP. Er zijn ook asynchrone agents die zelf pull requests openen. Het ondersteunt MCP en meer dan honderd connectoren, waaronder GitHub, Jira en Slack.</p>
+<p>De prijzen volgens de pagina: gratis, Pro voor 14,99 dollar per maand, Team voor 24,99 dollar per gebruiker per maand, en Enterprise op aanvraag, met on-premises of private cloud en fine-tuning via Mistral Forge. De prijzen zijn exclusief btw en er gelden fair-use limieten. De pagina noemt geen modellijst en geen datum. In de screenshot staat Mistral Large 4, maar dat is geen bevestiging van wat de agent onder de motorkap gebruikt.</p>
+<p>Het is relevant als Europees alternatief naast Claude Code, Codex en Cursor, vooral als datalocatie voor een klant meespeelt. Of het in kwaliteit meekomt, kan ik niet beoordelen. Benchmarks staan er niet bij.</p>
+<p><strong>Probeer:</strong> geef de CLI dezelfde kleine taak als je huidige agent, bijvoorbeeld een migratie of testset in een Django-app, en vergelijk de diff.</p>
+<p><a href="https://mistral.ai/products/vibe/">Mistral</a></p>
+
+<h2>4. Chinese labs richten distillatie op Gemini 4</h2>
+<p>Volgens The Information, via The Decoder, proberen Chinese AI-ontwikkelaars steeds vaker Gemini 4 Carbon en Gemini 4 Neon te distilleren, nu Anthropic en OpenAI hun modellen beter afschermen. Distillatie betekent een eigen model trainen op de uitvoer van een ander model. Google DeepMind zou ongebruikelijke toegangspatronen hebben gezien, verdachte accounts blokkeren, ook zakelijke, en meer maatregelen voorbereiden.</p>
+<p>De cijfers over de concurrentie komen van dezelfde bron en zijn niet onafhankelijk geverifieerd. Bij OpenAI zou een eerdere aanpak om beschermd redeneren te onttrekken nog maar in 0,2 procent van de interne tests werken op GPT-6.2 Astra, tegen 54 procent op GPT-6 Astra. Anthropic zou het onttrekken van redeneertokens met 90 tot 99 procent hebben verlaagd en tienduizenden accounts hebben geblokkeerd. Medewerkers van Chinese bedrijven zeggen dat hun Gemini-pogingen tot nu toe weinig opleveren.</p>
+<p>DeepSeek-onderzoekers schatten dat de achterstand op de Amerikaanse top zonder distillatie kan oplopen van drie tot zes naar negen maanden. Het is een schatting, geen meting. Voor jou als API-gebruiker is het belangrijkste gevolg dat strengere accountcontroles en gedragsdetectie waarschijnlijk vaker valse alarmen geven bij zware, geautomatiseerde workloads. Zorg dus dat je bij elke leverancier een geverifieerd zakelijk account hebt.</p>
+<p><a href="https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/">The Decoder</a></p>
+
+<h2>5. Apollo Research: OpenAI beperkt onafhankelijke testers</h2>
+<p>Apollo Research zegt dat OpenAI zijn toezeggingen over toegang in een pilotprogramma niet nakomt. Alex Meinke, hoofd onderzoek bij Apollo, zegt dat OpenAI de volledige reikwijdte van de beoordeling uitlegt als "één deel van de training van één model". Apollo wilde zes mensen vier maanden binnen OpenAI laten testen of modellen heimelijk tegen ontwikkelaars kunnen werken.</p>
+<p>OpenAI's onderzoekschef Mark Chen noemt dat een verkeerde voorstelling van zaken. Volgens OpenAI kregen de testers toegang tot de grootste reinforcement-learning run tot nu toe, met documentatie, checkpoints, transcripties, monitors en medewerkers, en kan Apollo meer toegang vragen. Het contract laat OpenAI vertrouwelijke delen uit het eindrapport halen. Ook METR, Goodfire en Transluce hebben testers binnen OpenAI. Transluce zegt dat zijn pilot niet te vergelijken is met toegang op medewerkersniveau.</p>
+<p>Dit is een conflict tussen twee partijen, en ik heb alleen het verhaal van TechCrunch. Het doet ertoe omdat OpenAI publiek zegt dat third-party evaluatie door de sector zelf volstaat, en tegen publiek geleide regulering is. Een mislukte pilot geeft wetgevers argumenten. Praktisch voor jou: modelkaarten en veiligheidsclaims van elke leverancier zijn grotendeels zelfgerapporteerd.</p>
+<p><a href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/">TechCrunch</a></p>
+
+<h2>6. TSMC, Nvidia en de exportcontrole</h2>
+<p>TSMC voegt 100 miljard dollar toe aan zijn campus in Arizona, aangekondigd bij de aanleg van de vijfde fabriek. Het project begon in 2020 met 12 miljard en staat nu op 265 miljard dollar, volgens het bedrijf. Tim Cook, Lisa Su, Hock Tan en Cristiano Amon waren aanwezig. Jensen Huang niet.</p>
+<p>Bij Nvidia gaat het intussen om de verklaring van Huang voor het Congres. De commissies publiceerden het transcript van elf uur. Daarin zegt hij onder meer vaak dat hij zich iets niet herinnert, 138 keer volgens de teller van de voorzitters, dat hij weinig wist van Megaspeed, en dat Nvidia GPU's alleen volgt bij kleine clouds in Zuidoost-Azië. Een deel daarvan is politiek geladen en verschilt per bron. Feitelijk staat vast dat Nvidia in een filing meldt dat het bepaalde leveringen via Taiwan heroverweegt in het kader van Amerikaanse compliance, volgens Bloomberg via Techmeme. Ik heb het stuk zelf niet kunnen openen.</p>
+<p>Verder meldt Nikkei dat Nvidia-leverancier Ibiden voor ongeveer 12,5 miljard dollar vier nieuwe fabrieken voor chipsubstraten wil bouwen, met productie rond 2030. Voor jou zit het effect in cloudprijzen en wachttijden voor GPU-capaciteit: meer productie in de VS, strengere regels voor China, en extra controle op wie chips wederverkoopt.</p>
+<p><a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/">TechCrunch</a> · <a href="https://www.techmeme.com">Techmeme</a> · <a href="https://asia.nikkei.com/business/tech/semiconductors/nvidia-supplier-ibiden-bets-12.5bn-on-ai-chip-substrate-capacity">Nikkei Asia</a></p>
+
+<h2>7. OpenEMR: acht kwetsbaarheden actief misbruikt, deels door LLM-tooling</h2>
+<p>VulnCheck zag in zijn canary-netwerk meer dan 1.000 aanvallen van twaalf IP-adressen, verdeeld over drie weken, op acht CVE's in OpenEMR, de open source PHP-applicatie voor patiëntendossiers. De aanvallen begonnen op 9 november, ongeveer een dag na publicatie van de eerste batch. De meest aangevallen kwetsbaarheid is een SQL-injectie (CVE-2026-124469, 594 events). Daarnaast zijn er bestandslees- en schrijffouten, een authenticatiebypass in Patient Finder en een command injection.</p>
+<p>Een campagne misbruikte de FaxSMS-module om databasegegevens uit <code>sqlconf.php</code> te halen en webshells te plaatsen. Een andere IP logde in met standaardwachtwoord <code>admin:pass</code> en gebruikte blinde SQL-injectie in een patroon dat volgens VulnCheck op LLM-gestuurde tooling lijkt. De implant voegde ook een SSH-sleutel toe voor backdoor-toegang als root. Op 30 november stond niets hiervan in CISA's KEV, wel in die van VulnCheck.</p>
+<p>Daarbij meldt DoorDash een datalek waarbij aanvallers AI-tools gebruikten. Ze zaten van 22 oktober tot 25 november in de systemen en kregen namen, e-mailadressen, telefoonnummers en bezorgadressen, geen betaalgegevens of wachtwoorden. Het aantal getroffenen is niet bekendgemaakt.</p>
+<p>Het patroon past bij wat AWS gisteren meldde: aanvallers automatiseren sneller. Draai je OpenEMR of vergelijkbare PHP-software, patch dan nu, haal het van het open internet en rouleer databasegegevens.</p>
+<p><a href="https://www.vulncheck.com/blog/openemr-under-siege">VulnCheck</a> · <a href="https://the-decoder.com/doordash-confirms-hackers-used-ai-tools-to-breach-customer-data-across-four-countries/">The Decoder</a></p>
+
+<h2>8. OpenAI mcpfs: MCP-servers als bestandssysteem</h2>
+<p>OpenAI zette <code>mcpfs</code> op GitHub, onder Apache 2.0. Het maakt van één of meer MCP-servers een alleen-lezen bestandssysteem. Resources en skills verschijnen als gewone bestanden en elke tool werkt als een shell-commando met <code>--help</code>, benoemde opties of JSON-invoer. Je mount het lokaal via Linux FUSE of serveert het aan een Linux-gast via virtio-fs. Zoeken in tools, resources en skills kan lokaal.</p>
+<p>De README zegt expliciet dat het een developer demo is, niet productieklaar, en dat je het alleen met vertrouwde MCP-servers moet gebruiken. Installeren gaat vanaf bron met Rust (<code>cargo build --workspace --locked --release</code>) op Linux.</p>
+<p>Het idee is interessant voor je agentwerk: in plaats van tooldefinities in de context te laden, laat je een agent met <code>ls</code>, <code>cat</code> en shell werken, wat vaak minder tokens kost. Dat is mijn inschatting, niet iets wat OpenAI in de README beweert. Let wel op de beveiligingskant: tooldescriptions zijn onbetrouwbare invoer, zoals de AWS-test gisteren liet zien.</p>
+<p><strong>Probeer:</strong> mount één eigen, vertrouwde MCP-server (bijvoorbeeld een pgvector-zoektool) en laat een agent die alleen via de shell aanroepen.</p>
+<p><a href="https://github.com/openai/mcpfs">GitHub</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>YouTube haalt volledig AI-gegenereerde nummers uit de uitbetaling van muziekabonnementen en voegt detectie van nagebootste artiestenstemmen toe. <a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/">TechCrunch</a></li>
+<li>De eerste bèta van Android 18 is uit, en Google gaat over op tweewekelijkse bètareleases. <a href="https://developer.android.com/blog/posts/the-first-beta-of-android-18">Android Developers</a></li>
+<li>Black Forest Labs lanceerde FLUX 3.1 Image: bewerkingen van 1 megapixel in ongeveer drie seconden, vanaf 0,015 dollar, volgens het bedrijf. <a href="https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/">The Decoder</a></li>
+<li>ESLint gaat niet naar Rust, schrijft maintainer Nicholas Zakas: te weinig capaciteit en een JavaScript-plugin-ecosysteem. Wel meer snelheid via een nieuwe AST-doorloop (9 tot 10 procent op grote codebases) en Rust voor native modules. <a href="https://github.com/eslint/eslint/discussions/21626">GitHub</a></li>
+<li>SemiAnalysis beschrijft AWS re:Invent-hardware, waaronder Trainium4 en Graviton5, nu Amazon zijn chips ook extern wil verkopen. <a href="https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna">SemiAnalysis</a></li>
+<li>De chef van MI6 pleit voor crisislijnen tussen het Westen en China over AI en waarschuwt voor grootschalige cyberverstoring. <a href="https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger">Bloomberg</a></li>
+<li>Anthropic weigert het Britse parlement een ongeredigeerd METR-veiligheidsrapport te geven, onder verwijzing naar commercieel gevoelige informatie. <a href="https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/">The Decoder</a></li>
+<li>Een Hacker News-discussie met 192 punten beschrijft wat er brak toen iemand post-quantum cryptografie voor Git en SSH aanzette. Nuttig als voorproefje. <a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f">Notities</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
