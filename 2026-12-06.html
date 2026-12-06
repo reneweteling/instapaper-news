@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – zondag 6 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – zondag 6 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-06">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – zondag 6 december</h1>
+<p>Vandaag in het kort: OpenAI zegt dat een model een grote open vraag in de topologie heeft opgelost, terwijl The Wall Street Journal meldt dat de omzet van het bedrijf vastloopt rond 50 miljard dollar. Nvidia haalde een SEC-deadline niet en meldt zwakke interne controles. Ai2 trainde een zoekagent van 4 miljard parameters voor 17,52 dollar aan zoekkosten, Cloudflare haalt zijn post-quantumdoel naar 2027 en DeepSeek kondigt aan dat het sterke modellen mogelijk niet meer openbaar uitbrengt. Voor ontwikkelaars zijn er TanStack Oracles en ArkType 3.0. Tweakers en The Verge kon ik niet openen en de TLDR-pagina van vandaag gaf alleen een aanmeldpagina, dus de Nederlandse invalshoek ontbreekt en ik leunde op TLDR van gisteren.</p>
+
+<h2>1. OpenAI claimt bewijs in de topologie, review loopt nog</h2>
+<p>OpenAI zegt dat een van zijn modellen de gladde vierdimensionale Poincaré-vermoeding weerlegt. Het bedrijf publiceerde op 4 december zes manuscripten op GitHub. De oorspronkelijke vermoeding uit 1904 ging over driedimensionale ruimtes en werd door Perelman bewezen. Dit is volgens The Decoder het laatste open geval van de gegeneraliseerde versie.</p>
+<p>De status is voorlopig. Onafhankelijke controle loopt nog. Paul Wedrich (Hamburg) zegt tegen Nature dat een van de twee argumenten lijkt te zijn geverifieerd in Lean, een bewijsassistent. Ciprian Manolescu (Stanford) zegt dat het werk deels op zijn onderzoek leunt maar nieuwe ideeën bevat. Nature meldt ook dat Anthropic-onderzoeker Levent Alpöge vergelijkbare resultaten heeft die hij nog niet publiceerde.</p>
+<p>Waarom het ertoe doet voor jou: het is een tweede voorbeeld in korte tijd van een lab dat een wiskundig resultaat claimt en het laat controleren met formele verificatie. Dat is een patroon dat je ook in code kunt hergebruiken. Een model dat een bewijs levert dat een machine kan nalopen, is veel waardevoller dan een model dat alleen overtuigend klinkt. Wacht voor de conclusie op de externe review.</p>
+<p><a href="https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/">The Decoder</a> · <a href="https://www.nature.com/articles/d41586-026-03994-0">Nature</a> · <a href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026">OpenAI manuscripten</a></p>
+
+<h2>2. OpenAI: omzet stagneert rond 50 miljard, advertenties groeien</h2>
+<p>Volgens The Wall Street Journal, via TechCrunch, zat de jaaromzet van OpenAI eind november rond 50 miljard dollar, vrijwel gelijk aan twee maanden eerder. De groei bleef achter bij de projecties voor het kwartaal. OpenAI reageerde niet direct op de vraag van TechCrunch. De bron zijn anonieme mensen, dus behandel het getal als een schatting.</p>
+<p>Daartegenover zegt CFO Sarah Friar op de Axios AI+Summit dat de advertentieomzet op Cyber Monday op een jaarbasis van 3 miljard dollar uitkwam, tegen 2 miljard dollar nog geen maand eerder. Ze waarschuwde dat dit is geëxtrapoleerd uit één dag. De kaspositie zou volgens het WSJ boven de 130 miljard liggen. Reuters meldt dat OpenAI zijn ophaaldoel van 30 naar ongeveer 20 miljard dollar heeft verlaagd.</p>
+<p>Er speelde nog iets kleins maar relevants voor API-gebruikers. Op 25 november meldde OpenAI dat een factureringsfout bij de lancering van GPT-6.2 Astra en Sol het gebruik te goedkoop had gerekend. Na de reparatie halen gebruikers hun limiet 40 procent sneller op Astra en 25 procent sneller op Sol. Reken je kosten en limieten dus opnieuw door als je daarop begroot hebt.</p>
+<p><a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/">TechCrunch</a></p>
+
+<h2>3. Nvidia mist SEC-deadline en meldt zwakke interne controles</h2>
+<p>Nvidia diende op 4 december een melding van te late indiening in bij de SEC voor het kwartaalrapport (10-Q) en verwacht het uiterlijk 9 december in te dienen. In dezelfde melding noemt het bedrijf wezenlijke zwaktes in de interne financiële controle, onder meer omdat het management de juiste toon aan de top niet zette. Beleggers moeten de eerdere conclusie dat de controles werkten niet meer gebruiken. Nvidia zegt dat de zwaktes niet tot fouten in eerder gepubliceerde cijfers hebben geleid.</p>
+<p>Het bestuur onderzoekt nog de relatie van topman Jensen Huang met een oud-manager van Megaspeed, een Singaporese klant die wordt verdacht van het smokkelen van chips naar China. Huang getuigde op 3 december voor het Congres. Nvidia onderzoekt ook oud-verkoopchef Ajay Puri en kijkt naar mogelijke schendingen van exportregels. Bepaalde leveringen van gecontroleerde producten via Taiwan worden opnieuw beoordeeld.</p>
+<p>Voor jou is dit vooral een risicosignaal in de GPU-keten. Als je afhankelijk bent van Nvidia-capaciteit, bij een cloudpartij of zelf, kunnen strengere exportcontrole en extra compliance zorgen voor vertraging bij leveringen. Het is geen reden voor actie vandaag, wel voor een tweede leverancier in je plannen.</p>
+<p><a href="https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/">TechCrunch</a></p>
+
+<h2>4. Ai2 DR Tulu 2: zoekagent trainen op een nagebouwd internet</h2>
+<p>Ai2 bracht DR Tulu 2 uit, een onderzoeksagent van 4 miljard parameters onder Apache 2.0. De agent zoekt, leest pagina's en schrijft antwoorden of rapporten. Op negen van de tien onderzoekstests scoort hij beter dan alle open onderzoeksagents waarmee Ai2 hem vergeleek, waaronder Alibaba's Tongyi DeepResearch van 30 miljard parameters. Het gaat om Ai2's eigen vergelijking.</p>
+<p>Het interessante zit in de training. Een eerdere run kostte rond 5.000 dollar aan commerciële zoek-API's. Nu bouwt het gereedschap DR-Anything uit een documentcollectie vragen, scoringscriteria en een zoekomgeving. De zoekresultaten van het echte web komen eenmalig binnen, met verleidelijke afleiderpagina's erbij, en daarna draait de training lokaal. De omgeving kostte 17,52 dollar. Wachttijd per zoekactie ging van gemiddeld 186 seconden naar 0,8. Volgens Ai2 scoorden agents getraind in de simulatie gemiddeld 38,2 op drie benchmarks tegen 35,4 voor agents getraind op het live web.</p>
+<p>Let op de beperking: zonder zoeken haalt het model gemiddeld 7,9 punten, dus het leunt bijna helemaal op retrieval. Dat past bij een RAG-backend, niet als vervanging van een groot model. De modelkaart adviseert een GPU met 24 GB videogeheugen.</p>
+<p><strong>Probeer:</strong> draai DR Tulu 2 lokaal tegen je eigen documentindex in pgvector en vergelijk de antwoorden met je huidige RAG-keten.</p>
+<p><a href="https://allenai.org/blog/dr-tulu2">Ai2</a> · <a href="https://huggingface.co/allenai/DR-Tulu2-4B">Hugging Face</a> · <a href="https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/">The Decoder</a></p>
+
+<h2>5. Cloudflare wil in 2027 volledig post-quantum zijn</h2>
+<p>Cloudflare schoof zijn doel voor post-quantumcryptografie op van 2029 naar 2027. Als reden noemt het bedrijf onderzoek dat door AI versnelt en de gezamenlijke Amerikaanse verklaring van deze week. Dat het huidige cryptografie niet direct bedreigd wordt, staat in die verklaring zelf.</p>
+<p>De tijdlijn: eind 2026 ondersteunen kerncomponenten zoals de interne certificaatautoriteit post-quantum. In het eerste kwartaal van 2027 geeft Cloudflare de eerste Merkle Tree Certificates uit, gratis. In het tweede kwartaal volgen post-quantum JWT-tokens en TLS en SSH met post-quantumauthenticatie. Over 2027 moeten alle producten en de interne infrastructuur post-quantum zijn, en kritieke leveranciers moeten volgen. Volgens Cloudflare Radar gebruikt al 73 procent van de verbindingen vanuit browsers post-quantumversleuteling. Die staat sinds 2022 standaard aan.</p>
+<p>Voor jou: bezoekersverkeer hoef je niet te veranderen. De verbinding van Cloudflare naar je origin ondersteunt post-quantum, en een server die dat nog niet kan, kan achter Cloudflare Tunnel. Dat is de goedkoopste eerste stap voor een Django- of Next.js-app. De rest van je lijst is wat het verhaal van gisteren al liet zien: SSH, JWT-algoritmes en interne CA's.</p>
+<p><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a></p>
+
+<h2>6. DeepSeek: sterke modellen mogelijk niet meer open</h2>
+<p>DeepSeek publiceerde een veiligheidsbeleid waarin het zegt de openbare download van een model te kunnen tegenhouden als dat grote risico's oplevert. Het beleid kent drie risiconiveaus over vier gebieden: grootschalige cyberaanvallen, chemische en biologische gevaren, grootschalige manipulatie en verlies van menselijke controle. Een model dat in een van die gebieden het niveau van de wereldtop haalt of overschrijdt, wordt alleen vrijgegeven als de eigen beoordeling een intern vastgelegde veiligheidsmarge laat zien.</p>
+<p>DeepSeek zegt open modellen te willen blijven uitbrengen, publiceert korte modelkaarten waarom een model wel of niet werd vrijgegeven, en test modellen voor publicatie zonder de extra filters van de online dienst. Een criticus merkt op dat de exacte testscores niet openbaar worden, dus buitenstaanders kunnen een geblokkeerde release niet narekenen. Volgens de berichten namen Alibaba en Tencent recent ook maatregelen om aanvalscapaciteiten in hun geavanceerde modellen te beperken. De bronnen hierover zijn secundair, de WSJ-bron zelf kon ik niet openen.</p>
+<p>Waarom het ertoe doet: als je een open model zoals DeepSeek of Qwen als fallback of voor on-prem gebruikt, is de aanname dat de beste Chinese gewichten blijven verschijnen niet meer vanzelfsprekend. Houd daarom een tweede open model achter de hand, bijvoorbeeld Qwen 4 of het Europese Prelude 9B hieronder.</p>
+<p><a href="https://www.thestar.com.my/tech/tech-news/2026/12/04/deepseek-may-limit-open-source-releases-citing-safety-issues">The Star</a> · <a href="https://www.androidheadlines.com/2026/12/deepseek-open-weight-ai-safety-policy-restrictions.html">Android Headlines</a></p>
+
+<h2>7. TanStack Oracles: agents testen tegen een onafhankelijk model</h2>
+<p>Kyle Mathews (TanStack) lanceerde Oracles als vroege preview. Je legt in gewone taal vast hoe software zich hoort te gedragen. Een agent genereert reeksen acties, draait ze tegen je productiecode en vergelijkt het resultaat na elke stap met een eenvoudig, onafhankelijk model van het verwachte gedrag. Faalt iets, dan wordt de reeks teruggebracht tot een minimale reproductie. Daarnaast test het of de checks wel opvallen als je opzettelijk fouten of kleine codewijzigingen introduceert.</p>
+<p>De auteur zegt het op meer dan 100 repositories te hebben gebruikt en overal bugs te hebben gevonden. Dat is zijn eigen meting, niet onafhankelijk bevestigd. Bij TanStack DB maakte een strengere check 26 van 378 bestaande reeksen rood en legde zo een productiebug bloot.
+De bekende valkuil staat er zelf bij: als het model dezelfde logica deelt met productie, reproduceert het dezelfde bug, en bij onduidelijke wetten moet een mens beslissen.</p>
+<p>Dit is property-based testing met een agent als motor. Voor een Django- of Next.js-backend waar agents veel code schrijven, is het een interessante manier om te controleren of die code zich aan gedrag houdt, in plaats van alleen aan de bestaande tests.</p>
+<p><strong>Probeer:</strong> geef je coding agent de skill <code>oracles-explore</code> uit de TanStack/oracles-repo en laat hem één kleine module met duidelijke regels onderzoeken, zoals een rekenmodule of een state machine.</p>
+<p><a href="https://tanstack.com/blog/introducing-tanstack-oracles">TanStack</a></p>
+
+<h2>8. ArkType 3.0: voorgecompileerde validators en een Zod-migratie</h2>
+<p>ArkType 3.0 kan schema's bij de build omzetten naar losse validators via de plugin <code>@ark/aot</code>. Je definities blijven hetzelfde. Volgens de eigen benchmarks van het project is de voorgecompileerde versie sneller dan Zod 4 in alle 32 scenario's, met een mediane versnelling van 15 keer, en 5,3 keer sneller dan <code>z.compile</code> van Zod. Niet overal: bij foutmeldingen op ongeldige data was ajv in 8 van de 15 gevallen sneller. Een dynamische ArkType-bundel groeide van 47,8 naar 98,1 kB gzipped.</p>
+<p>Wie migreert, moet op een paar verschillen letten. Onbekende keys blijven standaard staan, terwijl <code>z.object()</code> ze verwijdert, dus zet <code>onUndeclaredKey: "delete"</code>. ArkType volgt <code>exactOptionalPropertyTypes</code>, validatie is synchroon en async refinements moeten buiten het schema. Ook wijzigt <code>number</code> zodat <code>Infinity</code> wordt geweigerd.</p>
+<p>Het project levert een migratieskill voor coding agents mee en zegt dat je stap voor stap kunt overstappen, omdat Zod-schema's in ArkType-definities passen. De MCP SDK v1 vraagt nog om Zod, dus die blijft staan. Voor een Next.js-project met veel Zod is het de moeite om het op een branch te proberen en zelf te meten.</p>
+<p><strong>Probeer:</strong> <code>npx skills add arktypeio/arktype</code> en laat je agent één API-route migreren, met je typecheck en tests als vangnet.</p>
+<p><a href="https://arktype.io/docs/blog/3.0">ArkType</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>OpenEuroLLM bracht Prelude 9B uit, een dicht basismodel van 9 miljard parameters onder Apache 2.0, getraind op 35 talen met 1.024 GPU's op Leonardo. Het is niet instructie-getuned of veiligheidsgefilterd, een instruct-versie volgt volgens het team over enkele weken. <a href="https://openeurollm.eu/blog/prelude-announcement">OpenEuroLLM</a></li>
+<li>Google bracht MedGemma 2 uit, gebouwd op Gemma 4, in een 26B MoE-variant (4B actief) en een E4B-variant voor apparaten. Het licentieoverzicht ontbrak op de pagina en er staan geen benchmarks bij. <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/">Google</a></li>
+<li>Cloudflare liet self-hosted workerd clusteren met Durable Objects, met een gedeelde bucket met conditionele writes (R2, S3 of GCS) als opslag. Het is experimenteel en workerd is geen verharde sandbox. <a href="https://developers.cloudflare.com/changelog/post/2026-12-03-workerd-self-hosted-durable-objects">Cloudflare</a></li>
+<li>Simon Willison toonde Datasette Agent, een assistent die data in SQLite analyseert en grafieken annoteert. Er is een demo op agent.datasette.io met GitHub-login. <a href="https://simonwillison.net/2026/Dec/5/datasette-agent/">Simon Willison</a></li>
+<li>De Britse minister van Bedrijfsleven wijst oproepen voor een nieuwe AI-wet af, volgens The Guardian onder meer omdat het de toegang tot frontiermodellen zou kunnen schaden. De MI6-chef pleitte eerder voor tests van frontiermodellen voor release. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Apple overweegt volgens Bloomberg (Mark Gurman) een App Store voor AI-agents, als onderdeel van een herontwerp van iOS voor het AI-tijdperk. Het is een bericht op basis van bronnen, geen aankondiging. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Bloomberg beschrijft hoe een ontslagen CTO van het Deense Float Claude gebruikte bij een plan om de volledige codebase van het bedrijf te stelen. Een nuttige herinnering aan toegangsrechten voor ontwikkelaars en agents. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>De CEO van Pangram zegt dat zijn AI-detector te veel wordt vertrouwd. In de eigen tests classificeerde de tool gemengde mens-AI-tekst slechts in 65 procent van de gevallen goed. <a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/">TechCrunch</a></li>
+<li>Onderzoekers van Microsoft en Chinese universiteiten bouwden Freehand, een agentharnas dat bijna alle beslissingen aan het model laat. Cijfers ontbreken in het deel dat ik kon lezen, want het artikel zit achter een betaalmuur. <a href="https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/">The Decoder</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
