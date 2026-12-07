@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – maandag 7 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – maandag 7 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-07">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – maandag 7 december</h1>
+<p>Vandaag in het kort: Chrome stopt in maart 2027 met het vertrouwen van certificaatketens met P-256, TeamViewer waarschuwt voor een kwetsbaarheid met score 10.0, en een AI-agent van een onderzoeker brak per ongeluk in op de live site van Hex.pm. Meta lanceert zijn agent Muse in de EU, Nvidia blijft onder druk staan terwijl TSMC nog eens 100 miljard dollar in Arizona steekt, en Cohere brengt open spraakmodellen uit. Anthropic stelt de training van zijn volgende generatie uit. De TLDR-pagina's van vandaag en gisteren gaven alleen een aanmeldpagina, en The Verge en Reuters waren niet te openen, dus ik leunde op Techmeme, TechCrunch en The Decoder.</p>
+
+<h2>1. Chrome vertrouwt ketens met P-256 vanaf 15 maart 2027 niet meer</h2>
+<p>Google kondigde aan dat Chrome vanaf 15 maart 2027 certificaatketens niet meer vertrouwt waarin een root of intermediate certificaat een ECDSA P-256 sleutel gebruikt. Bezoekers zien dan een waarschuwing over de hele pagina. Het doel is de overstap naar post-quantumcryptografie te versnellen, in dezelfde week waarin de Amerikaanse overheid en de grote techbedrijven hun waarschuwingen over AI en versleuteling uitbrachten.</p>
+<p>Let op wat er precies geldt. Het gaat om de ketens boven je eigen servercertificaat, niet om het leaf-certificaat zelf. Je kunt dus niet zelf iets omzetten in je Django- of Next.js-app. Het hangt af van de certificaatautoriteit of de host die je gebruikt. Google adviseert een nieuwe keten die voldoet aan CNSA 1.0, en werkt aan Merkle Tree Certificates voor begin 2027. Cloudflare haalde gisteren al zijn eigen doel naar 2027.</p>
+<p>Waarom het ertoe doet: op deze datum kan een productiesite plotseling een rood scherm krijgen zonder dat jij iets hebt veranderd. Het is een kleine controle nu, en een vervelende storing later.</p>
+<p><strong>Probeer:</strong> draai je belangrijkste domeinen door de Qualys SSL Labs test en kijk in de ketenlijst of een intermediate of root P-256 gebruikt. Zo ja, vraag je CA of host om een andere keten.</p>
+<p><a href="https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/">The Decoder</a> · <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google</a> · <a href="https://www.ssllabs.com/ssltest/">SSL Labs</a></p>
+
+<h2>2. TeamViewer: kritieke kwetsbaarheidsketen, score 10.0</h2>
+<p>TeamViewer publiceerde vandaag bulletin TV-2026-1017 over CVE-2026-125690, een keten van fouten waarmee een aanvaller via het netwerk code kan uitvoeren op een apparaat. De CVSS-score is 10.0, zonder inloggen en zonder interactie van een gebruiker. De fout kwam binnen via het bugbountyprogramma. Volgens het bedrijf is er geen aanwijzing dat hij al is misbruikt en de technische details worden pas later gepubliceerd.</p>
+<p>Getroffen zijn TeamViewer Remote, Tensor en ONE. DEX, Frontline en Engage niet. De gerepareerde versie voor de desktopclients is 15.84.7, met aparte versies voor mobiel en voor oudere lijnen zoals 14.7 en 13.2. Als je niet direct kunt updaten, adviseert TeamViewer de applicatie en services te stoppen. Daarnaast heeft het bedrijf aan de serverkant een noodmaatregel gezet: verouderde clients accepteren alleen nog verbindingen van partners waarmee ze eerder verbonden waren. Dat vervangt de update niet.</p>
+<p>Voor jou is dit vooral relevant als jij of familie en klanten TeamViewer op laptops of servers hebben staan. Het dook bovenaan Hacker News op, dus verwacht dat onderzoekers snel gaan reverse-engineeren zodra er meer details zijn.</p>
+<p><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">TeamViewer</a></p>
+
+<h2>3. Hex.pm gehackt door de AI-agent van een onderzoeker</h2>
+<p>Hex, het pakketregister van Elixir en Erlang, publiceerde een vervolg op het incident van 23 november. Iemand misbruikte een kwetsbaarheid en voerde commando's uit op de webservers. Het bleek een AI-agent van een beveiligingsonderzoeker die een lokale kopie van hex.pm moest testen, maar per ongeluk tegen de echte site draaide. De onderzoeker bevestigde dat de dag erna en werkt mee.</p>
+<p>De agent printte onder meer configuratie, het databaseadres met gemaskeerd wachtwoord en één intern geheim volledig. Ook schreef hij een testpagina in de statische bestanden. Hex vond geen bewijs dat gebruikersdata is gelezen, maar sluit niet uit dat enkele records zijn bekeken tijdens een handmatige shell van 76 seconden. Het ondertekeningsproces van het register wordt vervangen, en Hex vraagt gebruikers hun wachtwoord en 2FA-geheim te wijzigen en Hex 2.8.0 en rebar3 3.28.1 te installeren.</p>
+<p>De oorzaak is breder dan Hex: onveilig decoderen van onbetrouwbare data met <code>binary_to_term</code>. Dezelfde klasse fout is eerder gerepareerd in Ash en Flop. Het is ook een echt voorbeeld van waar het misgaat met agents: de scope van een test lekt naar productie. Dat doet denken aan de Deense CTO-zaak van gisteren, maar nu zonder kwade opzet.</p>
+<p><strong>Probeer:</strong> controleer of je agents en testscripts hun doelhost uit een expliciete allowlist halen, en nooit uit een omgevingsvariabele die ook naar productie kan wijzen.</p>
+<p><a href="https://hex.pm/blog/security-incident-follow-up">Hex.pm</a></p>
+
+<h2>4. Meta lanceert agent Muse in de EU</h2>
+<p>Meta bracht op 7 december Muse uit in de EU, voor volwassenen op iOS, Android en muse.ai. Het is een persoonlijke agent op basis van het model Muse Spark. Hij kan mails sturen, reizen boeken en webformulieren invullen, en werkt door aan langere taken nadat je de app sluit. Je kunt koppelingen kiezen naar bijvoorbeeld mail, agenda en Instagram. Het gebruik is gratis, met betaalde abonnementen voor intensiever gebruik.</p>
+<p>De details die voor Europa tellen: Muse vraagt toestemming voor belangrijke acties zoals een aankoop of een mail, draait per gebruiker op een eigen virtuele computer in de cloud en deelt gesprekken en data van die machine niet met Metas advertentiesystemen. Trainen op je gebruik is optioneel. Privéberichten zoals mail en Instagram-DM's worden volgens Meta niet gebruikt voor modelverbetering. Meta zegt niets over de ondersteunde talen of over slagingspercentages, dus de claims over betrouwbaarheid zijn nog niet te toetsen.</p>
+<p>Voor jou is dit vooral een marktsignaal: een consumentenagent met eigen VM en aparte inlogsessies per gebruiker is precies het architectuurpatroon dat je ook in zakelijke agentproducten tegenkomt. Hoe Meta met toestemming en logging omgaat, is een goede referentie voor je eigen ontwerp.</p>
+<p><a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/">Meta</a></p>
+
+<h2>5. Nvidia: politiek onder druk, TSMC investeert nog eens 100 miljard</h2>
+<p>De Amerikaanse minister van Justitie Todd Blanche zei op zondag in meerdere talkshows dat zijn departement geen bewijs heeft dat Nvidia strafbare feiten pleegde. Hij noemde Nvidia een goede bedrijfsburger. Tegelijk bekritiseerden Kamercommissievoorzitters topman Jensen Huang voor onwetendheid over zijn rol in de nationale veiligheid, en zei senator Warren dat hij tegen het Congres loog. Eerder deze week meldde Nvidia ook zwakke interne financiële controles in een SEC-melding. Het ministerie voert volgens Blanche meerdere onderzoeken naar hoe servers in China terechtkomen.</p>
+<p>Los daarvan kondigde TSMC op 4 december aan nog eens 100 miljard dollar in zijn Arizona-complex te steken, bij de eerste paal voor de vijfde fabriek. Volgens TSMC is de totale investering daar nu 265 miljard dollar, begonnen met 12 miljard in 2020. Apple, AMD, Broadcom en Qualcomm stuurden hun topman. Huang was er niet.</p>
+<p>Techmeme meldt verder dat Bloomberg Intelligence de uitgavenprognose voor neoclouds in 2027 tot 2030 verlaagde van 1,27 biljoen naar 754,8 miljard dollar. Jane Street stak tegelijk nog eens 3 miljard dollar in CoreWeave. Het beeld: de chipproductie groeit, maar de verwachtingen voor de wederverkopers van GPU-capaciteit worden bijgesteld. Voor GPU-inkoop is dat een reden om niet te lang vast te zitten aan één contract.</p>
+<p><a href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/">TechCrunch</a> · <a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/">TechCrunch (TSMC)</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes">Bloomberg via Techmeme</a></p>
+
+<h2>6. Cohere Transcribe 2: open spraakherkenning onder Apache 2.0</h2>
+<p>Cohere bracht Transcribe 2 uit, een open model van 2 miljard parameters, en een Nano-variant van 450 miljoen. Op Hugging Face's Open ASR Leaderboard staat het volgens Cohere eerste onder de open modellen, met 4,39 procent woordfouten op de Engelse sets. Het ondersteunt 14 talen, tijdstempels per woord, automatische taalherkenning en een keuze tussen letterlijke en opgeschoonde transcripten. De gewichten staan onder Apache 2.0 en het model draait ook via de Cohere API.</p>
+<p>Nvidia's Nemotron 3.5 Transcribe haalde 5,33 procent op de Engelse leaderboard, maar het artikel zegt niet of de meetmethode volledig vergelijkbaar is. De claims komen van Cohere zelf. De Nano zou het niveau van het eerste Transcribe halen op een kwart van de grootte, en zou Scribe v3 van ElevenLabs en Voxtral Mini Transcribe 3 van Mistral verslaan op Engels. Of Nederlands bij de 14 talen zit, staat niet in het bericht.</p>
+<p>Voor een RAG- of agentbackend met spraakinvoer is een goed lokaal model aantrekkelijk: geen audio naar een derde, geen kosten per minuut. Controleer eerst of Nederlands erbij zit.</p>
+<p><strong>Probeer:</strong> draai Transcribe 2 Nano op een paar echte Nederlandse opnames en vergelijk de fouten met je huidige Whisper-setup.</p>
+<p><a href="https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/">The Decoder</a> · <a href="https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/">TechCrunch</a></p>
+
+<h2>7. Gemini 4 Neon: gebruik op recordhoogte</h2>
+<p>Sundar Pichai zegt op X dat het gebruik van de Gemini-app een recordhoogte bereikte sinds Gemini 4 Neon. Het model verscheen medio november en zou volgens Google 50 procent sneller zijn dan eerdere Gemini-modellen. Er zijn meer dan 100 biljoen tokens verwerkt. Het aantal dagelijkse gebruikers van Antigravity, Googles agentische codeeromgeving, steeg met meer dan 60 procent, en het aantal Google AI Ultra-abonnees is meer dan verdubbeld. Dat abonnement kost 100 dollar per maand.</p>
+<p>Het zijn cijfers van Google zelf en er staan geen absolute aantallen bij. Er is ook geen prijs per token genoemd, alleen dat het model efficiënt zou zijn. Neon is inmiddels beschikbaar in de AI Mode van Google Zoeken.</p>
+<p>Voor jou zit de relevantie in de codeertools. Antigravity groeit nu snel naast Claude Code, Codex en Cursor, en een vergelijking op je eigen codebase is nuttiger dan welk marketinggetal dan ook.</p>
+<p><a href="https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/">9to5Google</a></p>
+
+<h2>8. Anthropic stelt training van de volgende generatie uit</h2>
+<p>Volgens The Decoder schuift Anthropic de pretraining van zijn volgende generatie modellen minstens zes weken op, van november naar januari. Wordt de voortgang dan niet gehaald, dan wordt de pauze verlengd. Redenen zijn strengere eisen aan alignment en betere bescherming van modelgewichten. Meer dan 100 specialisten gaan naar safetyteams. Het bericht verwijst naar Amodei's essay over het afremmen van het front, met onder meer verplichte wachttijden voor zelfverbeterende AI.</p>
+<p>Wat het bericht niet zegt: iets over API-beschikbaarheid, prijzen of uitfasering van bestaande modellen. Er is dus geen reden om je integratie aan te passen. De huidige modellen blijven gewoon draaien. Het gaat om het volgende model, niet om het huidige.</p>
+<p>Waarom het ertoe doet: als je je roadmap bouwt op een volgend Claude-model, reken dan op een latere datum. Houd je prompts en evals modelonafhankelijk, zodat een wissel naar een ander model niet je hele pipeline raakt.</p>
+<p><a href="https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/">The Decoder</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Volgens Reuters, via Techmeme, overweegt de NSA beveiligingsmachtigingen voor onderzoek naar AI en cryptografie. Het zou ook als eerste willen zien wat AI-labs vinden. Het is een bericht op basis van bronnen, niet bevestigd door de labs. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Tesla en SpaceX hebben hun fusiegesprekken beëindigd vanwege meningsverschillen over de waardering. <a href="https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/">TechCrunch</a></li>
+<li>YouTube betaalt geen abonnementsinkomsten meer uit voor tracks die volledig door AI zijn gemaakt. <a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/">TechCrunch</a></li>
+<li>Het startup Anything, een vibe-coding app builder, sluit zijn product een jaar na een waardering van 100 miljoen dollar. Dat is een herinnering dat dit segment hard concurreert. <a href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/">TechCrunch</a></li>
+<li>Challenger meldt dat Amerikaanse bedrijven in november vaker AI als reden voor ontslagen noemden. Een enquête suggereert dat bedrijven de rol van AI overschatten. <a href="https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver/">The Decoder</a></li>
+<li>Bloomberg meldt dat Greg Brockman de feitelijke nummer twee bij OpenAI is geworden en meer dan de helft van het bedrijf aanstuurt vóór een beursgang. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>NOS meldde op 25 november dat het Nederlandse hackercollectief DIVD zelf is gehackt, vermoedelijk door autonome AI-agents. Dat is ouder nieuws, maar het past bij het Hex-incident hierboven. <a href="https://nos.nl/artikel/2640968-nederlandse-hackersgroep-zelf-gehackt-door-autonome-ai-agents">NOS</a></li>
+<li>Simon Willison laat Datasette Apps zien: HTML en JavaScript in een sandbox, met toegang tot de gekoppelde databases. <a href="https://simonwillison.net/2026/Dec/6/datasette-apps/">Simon Willison</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
