@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – dinsdag 8 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – dinsdag 8 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-08">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – dinsdag 8 december</h1>
+<p>Vandaag in het kort: GitHub zet Copilot Fusion open voor alle plannen, OpenAI test stilletjes een nieuw model in Codex, en Google brengt Nano Banana 3 uit met lagen en transparantie. OpenAI en Anthropic publiceerden samen een verklaring over zwaktes in cryptografie, en Microsoft vraagt het Amerikaanse Congres om verplichte veiligheidstests voor de zwaarste modellen. Voor je dagelijkse werk zijn er een Exchange-zeroday zonder patch en een inbraak op HashiCorp's CI-omgeving, waardoor je updates van Terraform en Vault beter even kunt vasthouden.</p>
+
+<h2>1. GitHub Copilot Fusion is breed beschikbaar</h2>
+<p>GitHub maakte Copilot Fusion op 7 december algemeen beschikbaar op alle Copilot-plannen. Fusion kiest per beurt van een agenttaak welke modellen worden gebruikt, welke werkwijze en hoeveel redeneerinspanning. Jij kiest alleen een niveau: Standard, High of Max. Standard is bedoeld voor kleine aanpassingen, High voor features en debuggen, Max voor grote refactors, migraties en lastige terminaltaken.</p>
+<p>Per beurt draait een van drie werkwijzen. Single gebruikt één model. Bij Cascade probeert een zuinig model de taak en kan een beoordelaar doorverwijzen naar een sterker model. Bij Critique schrijft het ene model een concept, beoordelen modellen uit een andere familie dat, en past het eerste model het aan. GitHub noemt niet welke modellen er precies achter zitten.</p>
+<p>De cijfers komen van GitHub zelf, op basis van publieke indexen met data van 4 december. Op de Artificial Analysis Coding Agent Index v2.1 staat Fusion Max eerste van 17 agenten, met een score van 60 tegen 58 voor Claude Code met Opus 5.5 op max. De kosten per taak zijn 4,13 dollar tegenover 12,61 dollar. Op Terminal-Bench 4.1 haalt Fusion Max 71,2 procent, 5,4 procentpunt boven Claude Code. Je betaalt per gebruikt model tegen het normale tarief, en tot 31 december geldt 30 procent korting op betaalde plannen.</p>
+<p>Waarom het ertoe doet: model-routing per beurt is de richting waarin alle codeertools gaan. Een benchmark op andermans taken zegt weinig over jouw Django- en Expo-repo.</p>
+<p><strong>Probeer:</strong> geef Fusion en je huidige agent dezelfde twee echte taken uit je backlog, en vergelijk kosten en aantal correcties.</p>
+<p><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub</a></p>
+
+<h2>2. OpenAI en Anthropic: zwaktes gevonden in cryptografie</h2>
+<p>OpenAI en Anthropic publiceerden op 5 december een gezamenlijke verklaring. Bij het testen van nog niet uitgebrachte modellen vonden onderzoekers van beide bedrijven los van elkaar zwaktes in een deel van de cryptografie die het internet beschermt. Volgens de verklaring zitten die in de onderliggende wiskunde en bestonden ze altijd al. Ze raken de post-quantumstandaarden van NIST niet en vormen geen direct gevaar voor het publiek. Beide bedrijven meldden de bevindingen bij de Amerikaanse overheid.</p>
+<p>De bedrijven houden methoden en tijdlijn achter, beperken toegang tot de bevindingen en willen hun eigen migratie naar post-quantum versnellen naar de eerste helft van 2027. Ook willen ze modellen voor release op cryptografische capaciteiten testen. Via Techmeme meldt de New York Times dat het gaat om elliptische krommen en dat de NSA is geschrokken. Bloomberg schrijft dat Amerikaanse functionarissen willen dat dergelijke ontdekkingen via de overheid lopen. De NSA ontkent volgens de Financial Times dat het om een pauze vroeg. Dat zijn berichten op basis van bronnen, de verklaring zelf noemt geen specifiek algoritme.</p>
+<p>Voor jou is dit een bevestiging van wat gisteren bij Chrome en P-256 al zichtbaar was: de tijdlijn voor post-quantum schuift naar voren. Het helpt om te weten waar jouw systemen elliptische krommen gebruiken, in TLS, JWT-ondertekening en SSH-sleutels.</p>
+<p><strong>Probeer:</strong> maak een lijst van waar je ES256 of ECDSA gebruikt voor tokens en certificaten, zodat je weet wat je moet omzetten als er een advies komt.</p>
+<p><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI</a> · <a href="https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html">NYT</a> · <a href="https://www.reuters.com/technology/us-national-security-agency-says-it-is-collaborating-with-ai-companies-defend-2026-12-08/">Reuters</a></p>
+
+<h2>3. Microsoft vraagt om verplichte veiligheidstests voor frontiermodellen</h2>
+<p>Brad Smith, president van Microsoft, publiceerde vandaag het stuk "AI safety can't wait" met een whitepaper. Microsoft vraagt het Amerikaanse Congres om in de eerste helft van 2027 brede, tweepartijdige wetgeving aan te nemen. Het voorstel bestaat uit vijf delen.</p>
+<p>Het eerste deel is wettelijke grenzen aan de gevaarlijkste capaciteiten, zoals AI die bedoeld is om versleuteling te breken en autonome zelfverbetering aan de frontier. Het tweede is verplichte overheidstests voor release van de meest geavanceerde modellen, met de bevoegdheid om een release uit te stellen of te stoppen. Niet-frontiermodellen en open-weight-modellen vallen er expliciet buiten. Het derde is Know Your Customer voor cloudaanbieders, gemodelleerd op anti-witwasregels, met aparte identiteiten, expliciete rechten en externe noodstops voor AI-agents. Daarna volgen meldplicht voor ernstige incidenten en internationale afspraken, in de vorm van het Chicago-verdrag van 1944 als voorbeeld.</p>
+<p>Het is een voorstel van één bedrijf, geen wet. Maar het sluit aan bij de verklaring hierboven en bij het bericht van gisteren dat Anthropic de training van een volgend model uitstelt.</p>
+<p>Waarom het ertoe doet: het onderdeel over agent-identiteit en permissies is concreet genoeg om nu al in je eigen ontwerp mee te nemen. Een agent met een eigen identiteit en een kill switch is sowieso een goed patroon.</p>
+<p><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft</a> · <a href="https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html">CNBC</a></p>
+
+<h2>4. Exchange-zeroday CVE-2026-145693 wordt misbruikt, nog geen patch</h2>
+<p>Microsoft meldde op 6 december dat aanvallers een kwetsbaarheid in Outlook Web Access van on-premises Exchange misbruiken. CVE-2026-145693 heeft CVSS 9.3 en is een cross-site-scriptingfout. Een speciaal gemaakte mail kan JavaScript uitvoeren in de webmailsessie van de lezer. De aanvaller heeft geen account nodig. Er is nog geen definitieve patch en Microsoft noemt geen datum.</p>
+<p>Getroffen is Exchange Server Subscription Edition op elk updateniveau. Exchange Online niet. Exchange 2016 en 2019 krijgen geen fix omdat ze niet meer ondersteund worden, en worden door Microsoft als blijvend kwetsbaar gezien. Er is een tijdelijke bescherming via de Exchange Emergency Mitigation Service. Die staat standaard aan vanaf de update van juni 2026, maar op servers waar beheerders de eerdere mitigatie hebben geblokkeerd, komt hij niet vanzelf terug. Bijwerkingen zijn onder meer dat afdrukken van agenda's uit OWA stopt en dat gepubliceerde agenda's een HTTP 500 kunnen geven.</p>
+<p>Microsoft noemt nog geen slachtoffers of groep. Een eerdere, vergelijkbare fout uit mei werd in juli door Proofpoint gekoppeld aan een Russisch georiënteerde groep, maar voor deze is dat niet vastgesteld.</p>
+<p><strong>Probeer:</strong> als jij of een klant Exchange draait, voer <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code> uit en kijk of de mitigatie actief is.</p>
+<p><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html">The Hacker News</a></p>
+
+<h2>5. HashiCorp: CI-geheimen gestolen, let op je volgende Terraform- en Vault-update</h2>
+<p>Aikido beschrijft hoe aanvallers op 5 december via twee bot-accounts van HashiCorp branches pushten naar 12 repositories. Die bevatten GitHub Actions-workflows en Go-tests die CI/CD-geheimen en cloudtokens stelen. In minstens zes repositories, waaronder Vault, Packer en de providers voor AWS, Google en Azure, verlieten inloggegevens de CI-omgeving. Genoemd worden onder meer sleutels voor het ondertekenen van releases, een Artifactory-token en een token voor de Terraform Registry.</p>
+<p>Volgens het onderzoek is er geen kwaadaardige code gevonden op default branches, release-branches, releases of de productiesite. Het risico zit in de volgende release: wie de sleutels heeft, kan in theorie een gemanipuleerde versie bouwen en ondertekenen. Dit is het onderzoek van één beveiligingsbedrijf, dat zelf ook producten verkoopt. HashiCorp zelf moet nog bevestigen dat alle geheimen zijn vervangen.</p>
+<p>Voor jou praktisch: je lockfile beschermt wat je al gebruikt, omdat Terraform checksums controleert. Het gaat om nieuwe versies die je automatisch binnenhaalt.</p>
+<p><strong>Probeer:</strong> zet Dependabot en Renovate voor Terraform-providers, Vault en Packer even op pauze, pin exacte versies, commit <code>.terraform.lock.hcl</code> en gebruik geen <code>latest</code> als image-tag.</p>
+<p><a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk">Aikido</a></p>
+
+<h2>6. Google brengt Nano Banana 3 uit</h2>
+<p>Google lanceerde vandaag Nano Banana 3, het nieuwe beeldmodel in de Gemini-app. Je kunt objecten selecteren door te tikken, te schetsen of een prompt te geven, en alleen dat object aanpassen, bijvoorbeeld de kleur of het lettertype van een tekst. Het model splitst afbeeldingen in lagen, maakt transparante achtergronden, haalt een onderwerp los als sticker of icoon en kan SVG exporteren. Schaduwen passen zich aan als een object verschuift. Alle beelden krijgen een SynthID-watermerk.</p>
+<p>Het model is via de Gemini API en Google AI Studio beschikbaar, en in tools als Adobe, Figma, Comfy en Unreal Engine. ZDNET meldt dat de API-prijs gelijk blijft aan die van Nano Banana 2.1. Het TechCrunch-artikel noemt geen model-ID of limieten, dus zoek die in de documentatie van Google.</p>
+<p>Voor een app-ontwikkelaar is vooral de transparantie en de laagexport nuttig. Dat scheelt een achtergrondverwijdering in je pipeline en maakt generatie van iconen en assets eenvoudiger.</p>
+<p><strong>Probeer:</strong> laat het model een icoon met transparante achtergrond maken en kijk of de export in je Expo-app direct bruikbaar is.</p>
+<p><a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/">Google</a> · <a href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/">TechCrunch</a></p>
+
+<h2>7. OpenAI test een niet aangekondigd model in Codex</h2>
+<p>Testingcatalog meldt op basis van berichten van testers dat sommige Codex-gebruikers die GPT-6.2 Astra kiezen, stilletjes bij een nieuwer model uitkomen. OpenAI heeft niets aangekondigd. De naam "GPT 6.3" is een gok van de community. Testers zeggen dat het model sneller en zuiniger met tokens is. Eén tester zegt 33 minuten op Max tegenover 45 minuten voor GPT-6.2 Astra op dezelfde taak, een ander noemt 30 tot 50 procent sneller.</p>
+<p>Zie dat als anekdotisch. De metingen komen van een kleine groep en uit uitgekozen voorbeelden. Er is geen officiële vermelding van naam, datum of prijs. Een voorspellingsmarkt geeft 65 procent kans op een release van GPT-6.3 Astra vóór het einde van het jaar, maar dat is een marktschatting.</p>
+<p>Context: GPT-6.2 Astra kwam op 17 november uit. Na een factureringsfout bij de lancering verbruikt het volgens het bericht nu 40 procent sneller je abonnementslimiet.</p>
+<p>Waarom het ertoe doet: als je Codex gebruikt, kan het gedrag van een model onder dezelfde naam veranderen. Voor reproduceerbare evals wil je het model-ID en de datum van je run bewaren.</p>
+<p><a href="https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/">Testingcatalog</a></p>
+
+<h2>8. Nvidia: Amerikaans ministerie van Justitie breidt zaak uit</h2>
+<p>Volgens Techmeme, dat de Associated Press aanhaalt, heeft het Amerikaanse ministerie van Justitie een Chinese topman toegevoegd aan een zaak waarin servers met Nvidia-chips ter waarde van 2,5 miljard dollar naar China zouden zijn omgeleid. De AP-pagina zelf was voor mij niet te openen, dus ik kan alleen de samenvatting weergeven. Gisteren schreef ik al dat minister Blanche zei geen bewijs te hebben dat Nvidia zelf strafbare feiten pleegde, terwijl er meerdere onderzoeken lopen naar de route van servers naar China.</p>
+<p>Los daarvan meldt The Information dat OpenAI miljoenen dollars aan tegoeden weggeeft aan vroege testers voor cybersecurity. Dat past bij de verklaring over cryptografie: de labs willen defensieve toepassingen van hun modellen vroeg in handen van beveiligers krijgen.</p>
+<p>Voor jou: exportcontroles en onderzoeken bepalen mede de beschikbaarheid en prijs van GPU-capaciteit. Het is geen reden voor actie, maar wel een reden om niet te afhankelijk te zijn van één leverancier voor inference.</p>
+<p><a href="https://apnews.com/article/nvidia-megaspeed-justice-department-chips-china-67fe564c3127ff479cc61f6b170ee8e5">AP via Techmeme</a> · <a href="https://www.theinformation.com/articles/openai-giving-away-millions-dollars-worth-credits-early-cybersecurity-testers">The Information</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Musk zegt dat Grok 4.8 op 9 december kan verschijnen: een model van 2,5 biljoen parameters op een nieuwe C++-stack. Het is een teaser, geen release. <a href="https://www.testingcatalog.com/grok-4-8-teaser-hints-at-december-9-release-date/">Testingcatalog</a></li>
+<li>vLLM verlaagt het geheugen dat tijdens "sleep" in gebruik blijft van ongeveer 16,7 GB naar 3 MiB, zodat trainers de hele GPU kunnen gebruiken en sneller weer wakker worden. <a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu">vLLM</a></li>
+<li>Apollo Research zegt dat OpenAI zijn veiligheidsevaluatie beperkte tot een smal deel van de training van één model. OpenAI betwist dat. <a href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/">TechCrunch</a></li>
+<li>Anthropic stelt voor om pretraining-loss samen met andere maten te gebruiken om het tempo van de ontwikkeling te bepalen. <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic</a></li>
+<li>Een onderzoeker kreeg 75.000 dollar voor remote code execution op www.google.com via een template-injectie in Google Formbox, met Django-templates als aanknopingspunt. Lees het als checklist voor onveilige template-rendering. <a href="https://simonkoeck.com/writeups/google-formbox-django-template-rce">Simon Koeck</a></li>
+<li>CISA meldt actief misbruik van twee kritieke kwetsbaarheden in PingIDM. <a href="https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/">SecurityWeek</a></li>
+<li>Mixpanel onderzoekt een inbraak die een deel van de klanten raakt, via een fout in de upload van media in open-sourcesoftware van derden. <a href="https://cybernews.com/security/mixpanel-security-incident-media-upload-vulnerability/">Cybernews</a></li>
+<li>Een Magecart-kit laat de Content Security Policy staan maar voegt er eigen hosts aan toe. Controleer dus ook of je CSP wijzigingen logt. <a href="https://blog.report-uri.com/attackers-arent-removing-your-csp-theyre-editing-it">Report URI</a></li>
+<li>Meta heeft Mini-Frontier-Lab uitgebracht: 29 taken die testen of AI-agents het werk van modeltraining kunnen doen. <a href="https://github.com/facebookresearch/Mini-Frontier-Lab">GitHub</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
