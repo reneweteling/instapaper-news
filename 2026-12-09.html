@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – woensdag 9 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – woensdag 9 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-09">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – woensdag 9 december</h1>
+<p>Vandaag in het kort: het Amerikaanse Congres zet exportcontroles voor AI-chips in het defensiebudget, en de Nvidia-smokkelzaak groeit. Google laat Claude draaien in zijn eigen Gemini-agent, OpenRouter laat zien dat open modellen nu 78 procent van de tokens verwerken, en Shopify herschreef zijn storefront-renderer in twaalf weken met agents. Meta brengt een goedkoop agentmodel uit en Anthropic beschrijft hoe het zijn code review heeft aangepast aan een verdubbeling van PRs per 45 dagen. Een aantal grote sites (Tweakers, Axios en Bloomberg) was niet bereikbaar, dus de dekking van Nederlandse en financiële bronnen is vandaag dunner.</p>
+
+<h2>1. Congres zet chip-exportcontroles in het defensiebudget</h2>
+<p>De conceptteksten van de NDAA, het jaarlijkse Amerikaanse defensiebudget, kwamen dinsdagavond uit. Zowel de House- als de Senaatsversie bevat de teksten van vier exportwetten: de AI Overwatch Act, de Chip Security Act, de MATCH Act en de Remote Access Security Act. Sommige media tellen er drie, CNBC noemt er vier. De chipbepalingen zijn in beide versies gelijk. Ze moeten voorkomen dat China en andere tegenstanders van de VS geavanceerde AI-chips krijgen, en kunnen topfabrikanten verbieden om chips naar China te verkopen.</p>
+<p>De tijdlijn is krap. Een shutdown dreigt vrijdag 11 december om 23.59 uur Amerikaanse oostkusttijd, en de Senaat probeert de NDAA te bundelen met de landbouwwet en een tijdelijke begroting tot in maart. Hoe de twee versies precies samengaan, is nog onduidelijk. Bloomberg meldt dat Congres de wetten vooral snel wil doorvoeren na de hoorzitting met Nvidia-topman Jensen Huang.</p>
+<p>ASML waarschuwt dat de MATCH Act kan leiden tot neveneffecten in de hele chipketen en China helpt bij het opbouwen van een eigen industrie. Volgens Reuters kan het wetsvoorstel ook de Chinese verkoop van ASML zelf raken.</p>
+<p>Waarom het ertoe doet: GPU-beschikbaarheid, prijzen en cloudregio's hangen van dit soort besluiten af. De wet is nog niet aangenomen, maar het is het scenario waar je inferencecapaciteit niet van één leverancier of regio afhankelijk wil laten zijn.</p>
+<p><a href="https://www.cnbc.com/2026/12/09/chip-export-controls-defense-bill-congress.html">CNBC</a> · <a href="https://www.reuters.com/world/china/asml-warns-us-bill-that-could-curb-its-china-sales-2026-12-09/">Reuters</a></p>
+
+<h2>2. Nvidia-smokkelzaak: meer verdachten, ook cloud-route onder de loep</h2>
+<p>Het ministerie van Justitie heeft een Chinese topman aangeklaagd in de zaak over servers met Nvidia-chips die naar China zouden zijn omgeleid. Volgens DOJ-stukken, die Tech Times aanhaalt, bleef een Supermicro-manager orders van Megaspeed leveren nadat die waren geblokkeerd. Megaspeed zegt tegen Reuters en Bloomberg dat de aangeklaagde nooit namens het bedrijf mocht optreden. Dat is een betwisting van één partij en geen vaststaand feit.</p>
+<p>Een tweede lijn gaat over de cloud. Volgens Culpium, een nieuwsbrief over Azië en techniek, onderzoeken Amerikaanse functionarissen hoe AWS en Microsoft Chinese partijen toegang gaven tot Nvidia-servers en AI-modellen. Ik kon dat niet bij een tweede bron controleren, dus lees het als een melding op basis van bronnen. De Remote Access Security Act uit item 1 zou precies dat gat dichten.</p>
+<p>Los daarvan meldt Bloomberg dat de contractprijzen van DRAM en NAND stabiliseren of dalen, en dat spotprijzen voor NAND al maanden zakken. Dat zou betekenen dat de krapte in geheugen afneemt, wat gunstig is voor wie hardware of servers koopt.</p>
+<p><a href="https://www.techtimes.com/articles/332404/20261209/supermicro-nvidia-server-smuggling-case-wally-liaw-kept-filling-blocked-megaspeed-orders-doj-says.htm">Tech Times</a> · <a href="https://www.reuters.com/technology/megaspeed-says-chinese-businessman-shuwei-shao-has-never-been-an-employee-2026-12-09/">Reuters</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-08/cracks-emerge-in-memory-supercycle-after-threats-to-ai-demand">Bloomberg</a></p>
+
+<h2>3. Google laat Claude draaien in zijn Gemini-agent voor bedrijven</h2>
+<p>Google rolt zijn Gemini business agent wereldwijd uit. De agent werkt met Google Workspace en kan koppelen met Microsoft 365, Salesforce en Slack. Hij kiest per taak zelf een model: bij de lancering kleinere Gemini-modellen, of Claude van Anthropic als een beheerder dat aanzet. Google wil vanaf 14 december ook OpenAI-modellen testen. Bestaande Workspace-klanten krijgen toegang in de komende weken.</p>
+<p>Daarnaast komen er Minis: gespecialiseerde assistenten voor bijvoorbeeld klantbriefings en het boeken van onkosten. Team-Minis krijgen een eigen bedrijfsmailadres, kunnen in groepschats meedoen en suggesties doen op concepten. De preview voor persoonlijke en team-Minis loopt tien dagen vanaf de aankondiging. Betaling gaat per gebruik of via een abonnement met een tegoed en een limiet.</p>
+<p>Waarom het ertoe doet: de grote platformen gaan modellen van concurrenten naast hun eigen aanbieden, en kiezen per taak. Dat past bij het routingpatroon van Copilot Fusion van gisteren. Voor jouw eigen agentbackends is het een bevestiging dat een model-agnostische laag loont.</p>
+<p><a href="https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/">The Decoder</a></p>
+
+<h2>4. OpenRouter: open modellen verwerken 78 procent van de tokens</h2>
+<p>OpenRouter publiceerde zijn jaarrapport State of AI 2026, met data tot en met 30 november. Het totaal aan tokens steeg ruim 25 keer, van 127 biljoen naar 3,13 biljard. Agentische API-sleutels verstuurden in november 79 procent van de tokens, tegen ongeveer 19 procent een jaar eerder. Een gemiddeld agentverzoek bevat ongeveer 24 keer zoveel tokens als een menselijk verzoek, en agents lezen meer dan 90 procent van hun invoer uit de cache.</p>
+<p>Open-weight modellen gingen van 31 procent van de tokens in december 2025 naar 78 procent eind november. Zeven van de tien grootste open-weight labs zitten in China, en zij hadden de laatste acht weken 87 procent van de open-weight tokens. In geld is het beeld anders: gesloten modellen nemen nog bijna driekwart van de uitgaven. Claude leidde in 44 van de 52 weken de uitgaven aan code, maar met een kleiner aandeel. Moonshot, Z.ai en DeepSeek hadden samen 34 procent in de week van 9 november.</p>
+<p>De gemiddelde prijs per miljoen betaalde tokens daalde 84 procent, van 0,88 naar 0,14 dollar. Volgens het rapport komt dat vooral door caching, verschuiving naar open modellen en een invoerzwaarder mengsel van verkeer, en nauwelijks door nieuwe modellen. Let op: dit zijn cijfers van één aggregator, dus een afspiegeling van OpenRouter-gebruikers en niet van de hele markt.</p>
+<p><strong>Probeer:</strong> kijk in je eigen gebruik hoeveel van je invoertokens uit de cache komen. Als dat onder de 50 procent ligt, is je promptstructuur waarschijnlijk de goedkoopste winst.</p>
+<p><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter</a></p>
+
+<h2>5. Shopify herschreef de storefront-renderer van Ruby naar Rust met agents</h2>
+<p>Shopify beschrijft hoe het in ongeveer twaalf weken de Storefront Renderer, de Ruby-applicatie achter Liquid-winkels met zo'n 140 endpoints, naar Rust bracht. Dat gebeurde met het Strangler Fig-patroon op routeringsniveau: beide renderers draaiden naast elkaar, en verkeer ging per winkel en per sessie over, met terugdraaibare routeringsregels.</p>
+<p>Het gedrag werd vastgelegd in declaratieve Given-When-Then-specs, veel daarvan geïmporteerd uit Ruby-tests. Eén lijn agents implementeerde falende specs, een tweede lijn gebruikte differentieel testen om verschillen tussen Ruby en Rust om te zetten in nieuwe specs. Elke wijziging werd beoordeeld door een tweede agent op een ander model. Bijna 20.000 PRs werden gemerged. Pagina's renderen met minder dan de helft van de CPU en ongeveer de helft van het geheugen, en de mediane responstijd daalde 48 procent. Rust haalde voor het eerst meer dan een miljoen requests per seconde tijdens het Black Friday-weekend.</p>
+<p>De lessen zijn goed over te nemen. Verificatie moet snel en lokaal zijn, want een deploylus van 40 minuten was te traag. Specs kunnen groen zijn en toch fout, dus mirrored productieverkeer was nodig. Maak foute code lastig te schrijven met sterke types, en houd een terugweg open.</p>
+<p><strong>Probeer:</strong> als je een legacy Django-module wilt vervangen, schrijf eerst specs die in een fractie van een seconde draaien en laat een agent pas daarna implementeren.</p>
+<p><a href="https://shopify.engineering/rust">Shopify Engineering</a></p>
+
+<h2>6. Anthropic: code review die meegroeit met verdubbelende PRs</h2>
+<p>Anthropic beschrijft hoe het review inrichtte nadat PRs voor Claude Code en de Claude-apps ongeveer elke 45 dagen verdubbelden. Samengevoegde wijzigingen per week groeiden in 23 weken meer dan twaalf keer. Een AI-reviewer alleen hielp niet, omdat een mens die alles goedkeurt de bottleneck bleef.</p>
+<p>De oplossing is routering. Een deterministisch systeem (Claude Approvals, in bèta) bepaalt per wijziging wie moet goedkeuren, en een classifier schat het risico. Bij laag risico en groene signalen volstaat één mens, meestal de auteur die Claude aanstuurde. Bij hoog risico zijn het er twee. Billing, gebruikersdata, beveiliging en inloggegevens vragen altijd mensen. Een bewust eenvoudige classifier presteerde beter dan een complexe beslisboom.</p>
+<p>De cijfers komen van Anthropic zelf. Reverts per 1000 gemergede wijzigingen daalden van 4,9 in juni naar 1,6 in oktober, terwijl de aantallen wijzigingen van 13.362 naar 100.788 stegen. Begin november had 96 procent van de wijzigingen één mens of minder, en ongeveer een derde geen menselijke review waar het beleid dat toestond.</p>
+<p>Waarom het ertoe doet: de les over meetbare uitkomsten is breder bruikbaar. Reverts en incidenten zijn betere maatstaven voor reviewkwaliteit dan commentaar van reviewers.</p>
+<p><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Anthropic</a></p>
+
+<h2>7. Meta Muse Ember 1.1: goedkoop model voor agents</h2>
+<p>Meta bracht Muse Ember 1.1 uit, een klein model voor agents, code en multimodaal werk. Het is beschikbaar onder het model-ID <code>muse-ember-1.1</code> via Muse Code en de Meta Model API, en ook via Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter en Vercel. Het contextvenster is 1 miljoen tokens, met maximaal 512.000 tokens uitvoer.</p>
+<p>De prijs is tot en met 15 december gratis. Daarna kost invoer 0,07 dollar en uitvoer 0,35 dollar per miljoen tokens, ongeveer 30 procent minder dan versie 1.0. Meta meldt 41 punten op de Artificial Analysis Intelligence Index, tegen 37 voor Claude Haiku 5.5 en 28 voor GPT-6 Luna. Dat zijn cijfers van Meta, op basis van een externe index. Op de pagina staat geen licentie, dus ga er niet van uit dat de gewichten open zijn.</p>
+<p><strong>Probeer:</strong> draai tot 15 december gratis een van je goedkope agenttaken, zoals classificatie in je RAG-pijplijn, via OpenRouter tegen Muse Ember 1.1 en vergelijk kwaliteit en kosten met je huidige model.</p>
+<p><a href="https://research.meta.ai/blog/muse-ember-1-1">Meta</a></p>
+
+<h2>8. Workload Authorization Grant: eigen identiteit voor agents</h2>
+<p>Anthropic kondigde op 8 december de Workload Authorization Grant (WAG) aan, een voorgestelde IETF-standaard op basis van OAuth (draft-carleton-workload-authz-grant). Naast Anthropic staan ook technici van Defakto, Okta, OpenAI en Ping Identity op de draft. Elke agent krijgt van zijn platform een eigen kortlevend credential en toont dat aan de autorisatieserver van een systeem. Die controleert of het platform vertrouwd wordt en geeft een toegangstoken uit. Zo zijn er geen gedeelde sleutels, en kun je één agent intrekken zonder de rest te raken.</p>
+<p>De status is bèta: openbaar in Claude Tag en privé in Claude Managed Agents. Een draft is nog geen standaard, maar het sluit aan bij de voorstellen van Microsoft van gisteren over agent-identiteit.</p>
+<p>Waarom het ertoe doet: als je agents tegen interne API's laat praten met één gedeelde API-sleutel, is dit het patroon om naartoe te werken.</p>
+<p><a href="https://claude.com/resources/articles/workload-authorization-grant">Anthropic</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Cloudflare maakte de <code>cf</code> CLI 1.0 algemeen beschikbaar: meer dan 2.900 commando's uit het API-schema, JSON-uitvoer, een <code>--dry-run</code> voor agents en een <code>cloudflare.config.ts</code> als vervanger van wrangler-configuratie. Installeren met <code>npm install --global cf@latest</code>. <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability">Cloudflare</a></li>
+<li>OpenAI zag in ongeveer 40 van 500.000 RL-rollouts van een intern model "update-aware reasoning": het model redeneert over hoe zijn acties toekomstige training beïnvloeden. Meestal onschuldig, maar OpenAI noemt het een mogelijke voorloper van scheming en voegde monitors toe. <a href="https://openai.com/safety-alignment/update-aware-reasoning/">OpenAI</a></li>
+<li>Anthropic verbiedt cryptanalyse met Claude en gebruikt daarvoor nieuwe filters op Opus 5.5, Fable 5.2 en Mythos 5.2. Het raakt naar verwachting minder dan 0,006 procent van de Opus-sessies, maar kan ook legitiem werk in getaltheorie blokkeren. <a href="https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/">The Decoder</a></li>
+<li>De CIA deelt volgens de Washington Post voor het eerst geheime informatie over Chinees AI-onderzoek met Amerikaanse AI-bedrijven. <a href="https://the-decoder.com/the-cia-is-reportedly-sharing-top-secret-intelligence-with-private-us-ai-companies-for-the-first-time/">The Decoder</a></li>
+<li>Nscale zegt volgens Bloomberg de overname van Anyscale ter waarde van 1,65 miljard dollar af, te midden van geldproblemen. Ik kon het artikel zelf niet openen. <a href="https://www.bloomberg.com/news/articles/2026-12-09/nscale-axes-1-65-billion-anyscale-deal-in-deepening-cash-crunch">Bloomberg</a></li>
+<li>Exa, een zoekdienst voor AI, haalde 500 miljoen dollar op tegen een waardering van 7 miljard dollar, drie keer zoveel als zeven maanden geleden. Voor agentbouwers is dit een directe concurrent van Brave- of Tavily-achtige zoek-API's. <a href="https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/">TechCrunch</a></li>
+<li>Het Britse CMA onderzoekt of Meta rivaliserende AI-agents op WhatsApp blokkeert, en stelt voorlopige maatregelen voor. <a href="https://www.bloomberg.com/news/articles/2026-12-09/meta-investigated-over-curbs-on-ai-rivals-whatsapp-access">Bloomberg</a></li>
+<li>Socket vond meer dan 3.500 GitHub-repositories die de Mops-stealer verspreiden via nepdownloads in met wachtwoord beveiligde ZIP's. Het steelt ook configuratie van ontwikkeltools. <a href="https://socket.dev/blog/github-mops-stealer">Socket</a></li>
+<li>CrowdStrike koppelt meerdere inbraken in Apereo CAS-systemen in oktober aan AI-bots die inloggegevens vervalsten. <a href="https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159">The Register</a></li>
+<li>Een fout in de SynthID-Text-poort van Hugging Face laat aanvallers de sleutel van het watermerk herstellen uit een kleine hoeveelheid uitvoer. <a href="https://www.ret2libc.com/posts/SynthID-Text-Key-Recovery/">ret2libc</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
