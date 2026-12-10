@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – donderdag 10 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – donderdag 10 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – donderdag 10 december</h1>
+<p>Vandaag in het kort: de Nvidia-affaire rond chipsmokkel krijgt een bedrijfsstructuur-component en raakt ook ASML, en de financiering van neoclouds komt onder druk door Nscale. Vercel publiceert data over productiegebruik van AI die aansluit op het OpenRouter-rapport van gisteren, React Native 0.89 maakt Swift Package Manager de standaard en Cohere brengt open spraakmodellen uit met Nederlands. Verder een uitgebreid verslag van een Hetzner-conflict, een Claude-ontdekking in publieke telescoopdata en OpenAI's cijfers over energieverbruik per vraag.</p>
+
+<h2>1. Nvidia en het Congres: eigendom van systemen, een salaris van een dollar en ASML in de rij</h2>
+<p>De zaak rond Nvidia en vermoede chipsmokkel naar China loopt door. Jensen Huang werd op 1 december achter gesloten deuren gehoord door commissies van het Huis van Afgevaardigden. In zijn schriftelijke verklaring zegt hij dat Nvidia geen beperkte chips verkocht aan klanten waarvan het dacht dat ze doorleverden naar China. Hij nam verantwoordelijkheid voor fouten en bood zijn excuses aan. Volgens de samenvattingen op Techmeme gaat het ook over zijn banden met Alice Huang en over zijn omgang met veiligheidsmachtigingen.</p>
+<p>Wat er sindsdien bij kwam, komt uit verschillende bronnen. Volgens de Financial Times, zoals Techmeme die samenvat, wil Nvidia eigenaar blijven van systemen die het aan regionale clouds levert, zodat het zicht houdt op wie ze gebruikt. De WSJ meldt dat Nvidia zijn buitenlandse activiteiten herstructureert. Het Nederlandse NOS meldt dat Nvidia het salaris van Huang naar 1 dollar bracht, waarschuwt voor mogelijke boetes rond leveringen naar Taiwan en dat het bedrijf zijn kwartaalcijfers te laat indient vanwege zorgen over interne controles. Ik kon de FT en WSJ zelf niet openen, dus lees die twee als doorverteld.</p>
+<p>Voor Nederland is de link met ASML belangrijk. NOS meldt dat het voorgestelde Amerikaanse wetsvoorstel ASML miljarden per jaar kan kosten als het niet meer in China mag verkopen. Dat past bij wat we gisteren schreven over de exportwetten in het defensiebudget.</p>
+<p>Waarom het ertoe doet: als Nvidia eigenaar blijft van hardware die bij derden draait, verandert dat hoe je GPU-capaciteit bij kleine cloudaanbieders contracteert. Voor jouw eigen workloads is de praktische les dat je niet van één regio of leverancier afhankelijk wil zijn.</p>
+<p><a href="https://www.techmeme.com">Techmeme</a> · <a href="https://nos.nl/nieuws/tech">NOS</a> · <a href="https://www.devdiscourse.com/article/international/4014748-text-nvidia-ceo-statement-ahead-of-congressional-testimony">Verklaring Huang (Reuters via Devdiscourse)</a></p>
+
+<h2>2. Nscale en de financiering van AI-datacenters</h2>
+<p>Nscale, een Brits bedrijf dat rekencapaciteit voor AI verhuurt, staat centraal in een discussie over hoe haalbaar de bouwgolf is. Het heeft een contract van ongeveer 44,6 miljard dollar over zes jaar met Anthropic voor de Monarch-campus in West Virginia. Volgens verslaggeving van VKTR heeft Nscale daarvoor nog geen bindende financiering en moet het zich inspannen die te vinden. Anthropic kan het contract opzeggen als financiering of oplevering uitblijft. De Financial Times meldde eerder vertragingen en lokaal verzet bij de bouw.</p>
+<p>De koppen op Techmeme van vandaag gaan verder. Daarin staat dat Nscale de bouw op de West Virginia-locatie stillegt tot de financiering rond is, dat contractanten later worden betaald en dat de beursgang wordt uitgesteld. Bloomberg meldt ook dat Nscale de overname van Anyscale van 1,65 miljard dollar afblaast. Die stilstand kon ik niet zelf bevestigen, want de bronnen zitten achter een betaalmuur. Dat Caterpillar bijna 6 procent daalde op het nieuws komt van een bericht via Techmeme, en dat is ook geen primaire bron.</p>
+<p>Elon Musk zegt dat bedrijven zonder kredietwaardigheid van beleggingsniveau en zonder grote inkomsten weinig kans hebben op de huidige schuldenmarkt. Dat is een mening, geen meting.</p>
+<p>Waarom het ertoe doet: de capaciteit waar jouw API-aanbieders op rekenen wordt gefinancierd met schulden. Als de financiering van de kleinere spelers stokt, schuiven planningen op, en dat raakt uiteindelijk limieten en prijzen.</p>
+<p><a href="https://www.vktr.com/ai-market/nscale-says-it-needs-more-financing-to-deliver-on-446b-anthropic-deal/">VKTR</a> · <a href="https://www.techmeme.com">Techmeme</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-09/nscale-axes-1-65-billion-anyscale-deal-in-deepening-cash-crunch">Bloomberg</a></p>
+
+<h2>3. Vercel: hoe AI echt in productie wordt gebruikt</h2>
+<p>Na het OpenRouter-rapport van gisteren publiceert Vercel zijn eigen jaaroverzicht, op basis van zijn AI Gateway tussen december 2025 en november 2026. De tokenvraag groeide meer dan dertig keer. Het aandeel open-weight modellen steeg van 7 naar 62 procent van de tokens, maar bleef op ongeveer 31 procent van de uitgaven. Voor het mediane team waren gesloten modellen ongeveer drie keer zo duur per token als open modellen.</p>
+<p>Het beeld per leverancier is anders dan je misschien verwacht. Anthropic zakte van 69 naar 40 procent van de uitgaven, terwijl de uitgaven zelf achtvoudigden. OpenAI steeg van 9 naar 13 procent, Google zakte van 14 naar 8 procent. Z.ai en Moonshot samen groeiden van onder 2 naar 25 procent. Anthropic was in november wel de eerste keuze van 39 procent van de nieuwe betalende teams, tegen 22 procent eerder; OpenAI zakte van 37 naar 16 procent.</p>
+<p>Het opvallendste cijfer is de omloopsnelheid: ongeveer drie op de vier bestaande modellen verloren binnen een maand na de komst van een opvolger minstens de helft van hun aandeel. Van de teams die het langst actief zijn, gebruikt maar één op de twintig nog zijn eerste model als hoofdkeuze. Agentachtig verkeer is volgens Vercel ongeveer 89 procent van de uitgaven. Ook hier geldt: dit zijn cijfers van één platform, en zijn niet representatief voor de hele markt.</p>
+<p><strong>Probeer:</strong> zorg dat het model in je RAG- of agentbackend een configuratiewaarde is, geen aanname in de code. Wie elke paar maanden wisselt, heeft daar ook een evaluatieset voor nodig.</p>
+<p><a href="https://vercel.com/blog/the-state-of-production-ai-in-2026">Vercel</a></p>
+
+<h2>4. React Native 0.89: Swift Package Manager wordt de standaard</h2>
+<p>React Native 0.89 is uit. Nieuwe projecten op macOS gebruiken nu Swift Package Manager in plaats van CocoaPods. <code>init</code> draait <code>react-native spm add --deintegrate</code>, en met <code>--skip-spm</code> blijf je bij CocoaPods. Terug van SPM naar CocoaPods kan met <code>react-native spm deinit</code> gevolgd door <code>pod install</code>. Expo-projecten krijgen 0.89 met Expo SDK 59.</p>
+<p>De Shared Animation Backend staat nu standaard aan. Daardoor kunnen layout-eigenschappen zoals afmetingen, positie, flex, margin, padding en gap met <code>useNativeDriver: true</code> werken. Verder komen <code>structuredClone</code> en <code>DOMException</code> als globals, en zijn <code>toSorted</code> en <code>toReversed</code> gepolyfilld. Er is een <code>useAppState()</code> hook, Metro 0.88 start sneller, en DevTools krijgen een Frames-track en WebSocket-events in het netwerkpaneel.</p>
+<p>De breaking changes zijn serieus. <code>blurOnSubmit</code> is weg, gebruik <code>submitBehavior</code>. Op iOS is de oude Bridge-API grotendeels verwijderd en is Bridgeless altijd aan. Op Android zijn oude <code>load(...)</code>-overloads weg, en bibliotheken met voorgegenereerde JNI-codegen moeten opnieuw genereren. <code>@react-native/community-cli-plugin</code> moet in je <code>devDependencies</code> staan. Android vereist targetSdk 37 en Kotlin 2.3.21, en 0.86.x wordt niet meer ondersteund.</p>
+<p>Waarom het ertoe doet: als je een Expo-app bijhoudt, wacht dan op SDK 59 en test eerst je animaties, want de native driver geldt nu voor meer eigenschappen. Controleer ook je lijstafstanden, want padding in <code>contentContainerStyle</code> geldt bij <code>automatic</code> als minimum.</p>
+<p><strong>Probeer:</strong> maak een branch, upgrade, en draai je schermen met veel <code>Animated</code>-gebruik en <code>FlatList</code>. Meld regressies zoals het team vraagt.</p>
+<p><a href="https://reactnative.dev/blog/2026/12/09/react-native-0.89">React Native</a></p>
+
+<h2>5. Cohere Transcribe 2: open spraakherkenning met Nederlands</h2>
+<p>Cohere bracht twee open-weight spraakmodellen uit onder Apache 2.0: Transcribe 2 met 2 miljard parameters (<code>cohere-transcribe-2.0</code>) en Transcribe 2 Nano met 450 miljoen (<code>cohere-transcribe-2.0-nano</code>). Ze ondersteunen 14 talen, waaronder Nederlands, Engels, Duits en Frans, met woordtijdstempels, automatische taaldetectie en een keuze tussen letterlijke en opgeschoonde transcripten.</p>
+<p>De prijs via de Cohere API en OpenRouter is 0,000025 dollar per seconde audio voor het grote model en 0,00000833 dollar voor Nano. Dat is ruwweg 0,09 dollar per uur audio voor het grote model, en een derde daarvan voor Nano. Cohere meldt een gemiddelde foutscore van 4,39 procent op zeven Engelse datasets van de Open ASR Leaderboard, en 2,55 procent gemiddeld op zes Europese talen. Dat zijn cijfers van het bedrijf zelf. De Nano zou betere scores halen dan ElevenLabs Scribe v3 en Mistral Voxtral Mini Transcribe 3, en kan on-device draaien.</p>
+<p>Waarom het ertoe doet: voor een backend die audio verwerkt, zoals vergaderingen of voicemails voor een RAG-systeem, is zelf hosten met een permissieve licentie interessant. Check wel eerst Nederlandse spraak met jouw eigen opnames, want gemiddelden over 14 talen zeggen weinig over jouw domein.</p>
+<p><strong>Probeer:</strong> pak tien echte opnames met vakjargon, draai ze door Transcribe 2 en je huidige dienst, en vergelijk de fouten per woord.</p>
+<p><a href="https://cohere.com/blog/transcribe-2">Cohere</a></p>
+
+<h2>6. Better Stack bouwt een eigen cloud na een conflict met Hetzner</h2>
+<p>Better Stack beschrijft hoe Hetzner in februari 2026 een deel van zijn servers blokkeerde wegens vermeende "netscan", terwijl Better Stack zegt dat het om legitieme monitoring ging die binnen de voorwaarden viel. Volgens het bedrijf bleven servers urenlang offline na een beslissing op vrijdagavond, en kwamen telefoontjes niet door. Het bedrijf had duizenden servers en gaf zeven cijfers per jaar uit bij Hetzner. Dit is het verhaal van één partij, Hetzner reageert er in het stuk niet op.</p>
+<p>Better Stack lanceert nu een eigen cloud op Dell-hardware in Tier 3-datacenters en migreert productie weg bij Hetzner. De lessen die de auteur trekt gaan over wat een goedkope aanbieder goedkoop maakt: minder redundantie, goedkopere support en capaciteitsproblemen in de VS. Positief over Hetzner is dat er geen lock-in is, in tegenstelling tot egress-kosten bij AWS.</p>
+<p>Waarom het ertoe doet: veel Europese teams draaien dev- en stagingomgevingen en soms productie op Hetzner. Het gaat hier niet om een oordeel over de dienst, maar om een herinnering dat zonder SLA en een telefoonnummer dat opgenomen wordt, een account-blokkade een uitvalrisico is.</p>
+<p><strong>Probeer:</strong> controleer of je monitoring of scrapers op een goedkoop VPS-account zouden kunnen worden aangezien voor port scanning, en houd een tweede aanbieder klaar voor je database-backups.</p>
+<p><a href="https://betterstack.com/blog/hetzner-locks-our-servers/">Better Stack</a></p>
+
+<h2>7. Claude vindt een dwergplaneetkandidaat in publieke data</h2>
+<p>Anthropic beschrijft hoe Nolan Koblischke, promovendus aan de University of Toronto, met Claude een heldere dwergplaneetkandidaat voorbij Neptunus vond in november. Het object is naar schatting 700 tot 900 kilometer breed, ongeveer een derde van Pluto. Het is niet Planet Nine. Claude schreef zelf shift-and-stack-software die beelden verschuift langs een mogelijk baanpad en optelt, en doorzocht tot 25.000 mogelijke paden per stuk hemel. Het kostte volgens het artikel iets minder dan vijf uur werk.</p>
+<p>Het zorgvuldige deel is de controle. Herhaalde pogingen leveren overtuigende valse detecties op, dus het object moest in meerdere datasets terugkomen, waaronder TESS, Zwicky Transient Facility, Pan-STARRS1 en Subaru. Het sterkste bewijs was een Subaru-beeld dat niet voor de baanberekening was gebruikt. Een apart MIT-team (Te Han e.a.) vond hetzelfde object onafhankelijk in TESS-data en noemt het TESS TNO-2. Zij gebruikten Claude-modellen en Codex voor analysecode, maar lieten AI de zoektocht niet aansturen.</p>
+<p>Het is nog een kandidaat, geen erkende dwergplaneet. De metingen zijn doorgegeven aan het Minor Planet Center. De grootte hangt af van de reflectiviteit van het oppervlak, vandaar het verschil tussen 700 en 910 kilometer.</p>
+<p>Waarom het ertoe doet: het is een goed voorbeeld van een agent die een lange pijplijn bouwt, een groot zoekprobleem aanpakt en dan vooral wordt gecontroleerd op valse positieven. Het patroon "genereer kandidaten, bevestig met data die je niet gebruikte om te zoeken" is ook buiten de astronomie bruikbaar, bijvoorbeeld bij evaluaties van je eigen retrieval.</p>
+<p><a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Anthropic</a></p>
+
+<h2>8. OpenAI: 0,33 wattuur voor een mediane vraag</h2>
+<p>OpenAI publiceerde schattingen van het verbruik per ChatGPT- of Codex-vraag, op basis van juli 2026. De mediane vraag gebruikt 0,33 wattuur en 0,002 milliliter water in het datacenter. Het gemiddelde ligt veel hoger, op 2,9 wattuur en 0,97 milliliter, doordat een klein aantal lange en zware vragen het gemiddelde optrekt. Voor water dat bij de stroomopwekking wordt gebruikt noemt OpenAI 0,91 milliliter mediaan en 11 milliliter gemiddeld, en voor uitstoot 0,15 gram CO2-equivalent mediaan en 1,5 gram gemiddeld. Die twee laatste gelden alleen voor locaties in de VS.</p>
+<p>De kanttekeningen zijn belangrijk. Het is een onderzoek door OpenAI zelf, niet onafhankelijk geverifieerd. Het beslaat iets meer dan een kwart van de inferentiecapaciteit, en slechts één maand. Training, API-verkeer, bouw van datacenters en chipproductie zijn niet meegenomen. Het meet ook vragen, geen effect op lokale water- of stroomvoorziening.</p>
+<p>Waarom het ertoe doet: de mediaan en het gemiddelde liggen een factor negen uit elkaar, en agents die lange contexten lezen zitten waarschijnlijk aan de gemiddelde kant. Voor jouw eigen schattingen van kosten en energie is het gemiddelde dus het relevante getal, niet de mediaan.</p>
+<p><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>OpenAI zette <code>mcpfs</code> online, een demo die MCP-servers als alleen-lezen bestandssysteem toont: tools worden bash-scripts, resources gewone bestanden. Alleen Linux, Apache 2.0 en volgens de repo "niet productierijp". Gebruik het alleen met servers die je vertrouwt. <a href="https://github.com/openai/mcpfs">GitHub</a></li>
+<li>DeepSeek bereidt volgens Reuters, SCMP en anderen een beursgang op de Shanghai STAR Market voor, met CITIC Securities als lead underwriter. Techmeme noemt indiening uiterlijk begin februari 2027, andere bronnen noemen een debuut vanaf het tweede kwartaal van 2027 en een waardering rond 74 miljard dollar vóór de beursgang. Het is nog niet bevestigd. <a href="https://www.thestandard.com.hk/innovation/article/342272/Chinas-DeepSeek-taps-CITIC-Securities-for-domestic-IPO-sources-say">The Standard</a></li>
+<li>Het UWV vond de eerste aanwijzingen dat AI banen kost in klantenservice, financiën en reclame. Het is de eerste studie van het UWV naar de werkelijke effecten. <a href="https://nos.nl/nieuws/tech">NOS</a></li>
+<li>Stichting Lira klaagt Meta aan omdat het AI-modellen zou hebben getraind op illegaal verzamelde teksten. <a href="https://nos.nl/nieuws/tech">NOS</a></li>
+<li>Anthropic lanceerde Explore, een pagina om door collega's gebouwde Claude-tools te vinden, met aparte pagina's voor Team en Enterprise. <a href="https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/">9to5Mac</a></li>
+<li>MiniMax Code is een open-source terminal-codeeragent met SDK's voor TypeScript en Python. Het project zegt dat de kwaliteit gelijk is aan Claude Code met 57 procent minder tokens, maar dat is een eigen claim. <a href="https://github.com/MiniMax-AI/minimax-code">GitHub</a></li>
+<li>Hugging Face publiceerde recall-eval, een benchmark van 676 vragen die test of het geheugen van een agent antwoorden vindt in echte codeer-sessies. Handig als je een eigen geheugenlaag bouwt. <a href="https://huggingface.co/blog/recall-eval">Hugging Face</a></li>
+<li>Google bracht Anneal uit, een alpha-verifier voor Rust die programma's controleert tegen een specificatie en bewijs in Lean 4. <a href="https://github.com/google/anneal">GitHub</a></li>
+<li>Midjourney V9 toont een voorbeeld terwijl je typt, heeft een denkmodus voor complexe prompts, een 4K-upscaler en betere typografie. Informatie komt uit de aankondiging op X via TLDR. <a href="https://x.com/midjourney/status/2130759354194518145">Midjourney</a></li>
+<li>Black Forest Labs bracht FLUX 3.1 Video uit, dat video met geluid maakt uit een mix van beelden, clips en audio. <a href="https://bfl.ai/blog/flux-3-1-video">Black Forest Labs</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
