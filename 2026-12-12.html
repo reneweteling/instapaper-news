@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – zaterdag 12 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – zaterdag 12 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-12">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – zaterdag 12 december</h1>
+<p>Vandaag in het kort: Trail of Bits meldt kritieke, niet gepatchte lekken in de Python-bibliotheek orjson, die in veel AI- en webstacks zit. Verder meer details over GPT-6.3 Astra voor ontwikkelaars, twijfel over de financiële cijfers van OpenAI, een nieuw consortium voor draagbare agent-context, een ICS-malware die mogelijk met AI is voorbereid, een open codeeragent van MiniMax, Huawei's chipcijfers en een prognose van Epoch over de omzet van de grote labs.</p>
+
+<h2>1. orjson: kritieke lekken en geen patch</h2>
+<p>Trail of Bits publiceerde op 10 december drie soorten kwetsbaarheden in orjson, de snelle JSON-bibliotheek voor Python. Het gaat om uitvoering van willekeurige code bij het serialiseren van onbetrouwbare data, het veranderen van wat een applicatie leest bij het parsen van onbetrouwbare JSON, en een zwakke hash in de interne cache waarmee een aanvaller JSON kan vervalsen. Getroffen zijn 3.13.0, de hele 3.12.x- en 3.11.x-reeks en versies terug tot minstens 3.10.6. Oudere versies kunnen ook geraakt zijn, dus terugvallen is geen oplossing.</p>
+<p>Er is geen gepatchte release. Volgens Trail of Bits reageerde de maintainer na de eerste melding in augustus één keer zonder de problemen te bevestigen, en bleef het daarna stil, ook toen de Python Software Foundation en CERT/CC erbij kwamen. Er zijn CVE's toegekend, onder meer CVE-2026-111182, CVE-2026-111186 en CVE-2026-111189 via OpenAI als CNA, en CVE-2026-120505 en CVE-2026-120506 via CERT/CC. Trail of Bits en OpenAI toonden onafhankelijk van elkaar codeuitvoering aan. De post laat ook een JWT-voorbeeld zien waarbij parsen met orjson een aanvaller adminrechten geeft, terwijl de standaardmodule <code>json</code> dat niet doet.</p>
+<p>Waarom het ertoe doet: orjson heeft volgens de post zo'n 3.000 directe en 17.000 indirecte afhankelijke pakketten en rond acht miljoen downloads per dag. Genoemd worden onder meer vLLM, AutoGPT, Streamlit en DSPy. Zit orjson in je Django- of FastAPI-stack, dan verwerkt het vaak input van buiten.</p>
+<p><strong>Probeer:</strong> draai <code>uv tree --frozen --invert --package orjson</code> of <code>pip show orjson</code> in je projecten en containers. Trail of Bits raadt aan over te stappen op de standaard <code>json</code> of op <code>jiter</code>. Kan dat niet direct, dan is er een tijdelijke fork, meteorjson, die tot 31 mei 2027 wordt onderhouden en de API van orjson 3.13 behoudt. Voor transitieve afhankelijkheden noemt de post een shim en de uv-optie <code>exclude-dependencies</code>. Beide kunnen in sommige gevallen falen, dus test.</p>
+<p><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Trail of Bits</a> · <a href="https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/">Simon Willison</a></p>
+
+<h2>2. GPT-6.3 Astra: wat er voor ontwikkelaars bij zit</h2>
+<p>Gisteren stond de veiligheidsclassificatie van GPT-6.3 Astra centraal. Simon Willison beschrijft nu de praktische kant. Plus-, Pro- en Business-gebruikers in ChatGPT krijgen drie keer zoveel gebruiksruimte als bij GPT-6.2 Astra. In de API zijn zowel de standaard- als de fast-modus 25 procent sneller. De Responses API krijgt audio-invoer, een tool voor videobegrip en een instelling voor "persistent reasoning" voor doelen met meerdere stappen, met een deadline tot 24 uur. Die instelling heet in het voorbeeld zelf experimenteel.</p>
+<p>Voor video geldt een kanttekening. Je uploadt de video naar OpenAI, of je bouwt zelf een client-side tool <code>video_read_call</code> die frames en audio teruggeeft. Prijzen en contextvenster staan niet in het stuk, en Codex wordt niet genoemd. Neem dus niets over zonder de modelpagina te lezen.</p>
+<p>Op benchmarks zijn de bronnen het deels oneens, wat bij zelfgerapporteerde cijfers te verwachten is. OpenAI claimt op Terminal-Bench 4.1 een voorsprong op Gemini 4 Neon en Claude Fable 5.2. Artificial Analysis zet Fable 5.2 op zijn Intelligence Index één punt boven Astra, maar Astra gebruikt volgens die analyse ruim 230.000 minder outputtokens per taak. Kosten per taak zijn voor agentwerk vaak belangrijker dan het laatste punt op een ranglijst. Techmeme meldt verder dat de eerste reviews verdeeld zijn en dat The New Stack schrijft dat de nieuwe codeeragent vaker testwaarschuwingen negeert. Dat laatste heb ik niet zelf kunnen nalezen.</p>
+<p><strong>Probeer:</strong> draai je eigen set van vijf of tien echte taken, bijvoorbeeld een Django-migratie of een Expo-bugfix, en vergelijk niet alleen slagingspercentage maar ook tokens en wallclock-tijd.</p>
+<p><a href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/">Simon Willison</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>3. OpenAI: berichten over gemiste omzetdoelen en een beursgang</h2>
+<p>Via Techmeme kwamen vandaag twee financiële berichten over OpenAI langs. Het Wall Street Journal zou op basis van gelekte cijfers melden dat OpenAI de meeste omzetdoelen voor het vierde kwartaal in november miste, waaronder een achterstand van 42 procent op het doel voor het zakelijke product. Business Insider schrijft dat OpenAI een beursgang in de eerste helft van 2027 overweegt, met de marktwaarde van Anthropic als vergelijking. Techmeme noemt GPT-6.3 Astra een lancering na een lauwe ontvangst van GPT-6.2.</p>
+<p>Ik kon de oorspronkelijke WSJ- en Business Insider-artikelen niet openen. Zoekresultaten gaven wel eerdere berichten over gemiste doelen en een uitgestelde beursgang, maar de data en percentages kwamen niet overeen. Behandel de cijfers dus als doorverteld. Een deel van het verhaal staat op naam van OpenAI-woordvoerders: het bedrijf zou volgens eerdere berichten juist zeggen dat het zijn doelen haalt.</p>
+<p>Waarom het ertoe doet: voor jou is dit geen reden om iets te wijzigen. Het is wel een argument om geen kernfunctionaliteit aan één modelleverancier te koppelen. Je abstractielaag voor modellen is iets wat je later niet spijt hebt gehad.</p>
+<p><a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>4. Interoperable Context: Nvidia, Microsoft, OpenAI en Notion</h2>
+<p>Op 7 december kondigden Nvidia, Microsoft, OpenAI en Notion een werkgroep aan met de naam Interoperable Context. Het doel is dat context van agents, zoals skills, instructies en kennis, tussen platforms te verplaatsen is. Volgens de openbare brief nemen ze bestaande standaarden over en breiden ze uit waar het kan, en ontwikkelen ze nieuwe waar niets bestaat. Genoemd worden MCP, AGENTS.md en Agent Skills. Anthropic, dat MCP ontwikkelde, doet niet mee.</p>
+<p>Wees nuchter: berichten spreken van een richting en niet van een standaard. Er is geen technische specificatie, geen tijdlijn en geen governance buiten de uitnodiging om mee te doen. Los daarvan hebben OpenAI en Microsoft een aparte specificatie, Agent Plugins 1.0.0, die Agent Skills en MCP-servers in één draagbaar pakket stopt.</p>
+<p>Waarom het ertoe doet: als je agents gebouwd hebt rond <code>AGENTS.md</code>, skills of MCP, is het goed om die lagen gescheiden en tekstgebaseerd te houden. Dan kost een wissel van tool minder.</p>
+<p><a href="https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/">SiliconANGLE</a> · <a href="https://itpro.com/artificial-intelligence/agentic-ai/nvidia-openai-and-microsoft-team-up-on-agent-interoperability-consortium">ITPro</a></p>
+
+<h2>5. Turntag: ICS-malware die Rockwell-PLC's aanpast</h2>
+<p>Dragos beschrijft Turntag, volgens hen de tiende bekende ICS-malware. Het zijn kleine Python-scripts op basis van een vrij beschikbare bibliotheek voor Rockwell-controllers. Er wordt geen kwetsbaarheid misbruikt en er zijn geen inloggegevens nodig: de scripts sturen dezelfde lees- en schrijfcommando's als legitieme engineeringsoftware. Ze bewaarden de bestaande instellingen, schreven nieuwe waarden en controleerden of die werkten. Alarmtimers werden verlengd, bypass- en uitschakelinstellingen geforceerd en alarmen onderdrukt of omgeleid.</p>
+<p>De campagne richtte zich op meer dan 2.000 via internet bereikbare Rockwell-PLC's in meer dan twee dozijn landen, de Verenigde Staten het zwaarst. In de tweede golf, van 28 tot en met 31 juli, raakte Turntag meer dan 300 CompactLogix-controllers bij water, afvalwater, olie en gas en maakindustrie. Dragos vond het in november nadat een hacktivistisch persona materiaal over de aanvallen lekte. De dader, door Dragos Struvite genoemd, is aan geen staat toegeschreven. Dragos schat met lage zekerheid in dat AI is gebruikt om de configuratiebestanden voor te bereiden en mogelijk Turntag zelf te ontwikkelen.</p>
+<p>Waarom het ertoe doet: patchen helpt hier niet. De les is netwerkhygiëne: haal PLC's van het open internet en beperk wie er mag schrijven. Controllers met CIP Security stonden de malware tegen, maar de meest getroffen familie, CompactLogix 5370, ondersteunt dat niet.</p>
+<p><a href="https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs">SecurityWeek</a></p>
+
+<h2>6. MiniMax Code: open codeeragent met eigen tokenclaim</h2>
+<p>MiniMax publiceerde Code (<code>mcode</code>, versie 0.8.5) op GitHub, een open codeeragent met terminal-TUI, headless CLI, TypeScript- en Python-SDK's en een ACP-server voor editors. De eigen code valt onder MIT. Je installeert hem met npm (<code>@minimax-ai/code</code>, Node.js 22.19 of hoger) of een installatiescript. Naast een MiniMax-account kun je eigen API-sleutels gebruiken via vier protocollen, waaronder <code>anthropic-messages</code>, <code>openai-responses</code> en Gemini. Je kunt hem dus ook met andere modellen draaien.</p>
+<p>De kop is de benchmarkclaim: volgens het technisch rapport (arXiv:2612.13801) levert hij dezelfde kwaliteit als Claude Code met 57 procent minder tokens, gemeten met één modelcheckpoint over acht harnesses op 230 taken. Het is een eigen meting van de leverancier, en de README geeft geen scores per taak. Interessanter is de zijbevinding: de tokenkosten per taak verschilden bijna een factor drie tussen harnesses, ook als de scores gelijk waren. Dat zegt iets over wat de agentlaag zelf kost.</p>
+<p><strong>Probeer:</strong> koppel hem met je eigen sleutel aan een model dat je al gebruikt en geef hem een kleine bugfix in een Next.js-repo. Meet tokens, niet alleen de uitkomst. Draai het installatiescript niet blind, maar lees het eerst of gebruik npm.</p>
+<p><a href="https://github.com/MiniMax-AI/minimax-code">GitHub</a></p>
+
+<h2>7. Huawei: Ascend-leveringen en de exportcontroles</h2>
+<p>Volgens Techmeme-koppen verwacht Huawei dat de zaken in 2026 ruim 150 miljard dollar omzet halen en zei het bedrijf dat de leveringen van Ascend-AI-chips de miljoen hebben overschreden (Bloomberg). De South China Morning Post meldt een verwachte tienvoudige stijging van die leveringen ondanks de Amerikaanse exportcontroles. HiSilicon, de chipdivisie, zou in het derde kwartaal zijn aandeel in smartphonechips bijna hebben verdubbeld tot 6 procent (Counterpoint).</p>
+<p>Ik kon geen van deze artikelen zelf openen. Mijn zoekopdracht gaf alleen oudere berichten, waarin cijfers voor dies, chips en eenheden door elkaar liepen. Vergelijk getallen dus niet te direct. Wat wel in alle berichten terugkomt, is dat geheugen met hoge bandbreedte en productiecapaciteit de beperkende factoren zijn.</p>
+<p>Waarom het ertoe doet: de vraag is of Chinese labs structureel op eigen chips kunnen trainen. Dat bepaalt mede of Amerikaanse exportregels hun doel halen, en hoe open modellen uit China zich verder ontwikkelen. Daar draai je mogelijk zelf modellen van.</p>
+<p><a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>8. Epoch: wat als de AI-omzet niet vertraagt</h2>
+<p>Epoch AI rekent een scenario door. Samen draaiden OpenAI en Anthropic in september volgens de auteur op ongeveer 120 miljard dollar geannualiseerde omzet, rond 50 miljard voor OpenAI (gerapporteerd) en 70 miljard voor Anthropic (geschat). In oktober zou Anthropic 81 miljard hebben bereikt, wat de basis voor het scenario is, ruim 131 miljard samen. Bij 10 procent groei per maand, afgerond uit 10,8 procent van juni tot oktober, komt dat in december 2027 uit op ongeveer 500 miljard. Met een herhaling van eerdere pieken in adoptie wordt dat 700 miljard of meer. Analisten verwachten voor 2027 samen ongeveer 235 miljard.</p>
+<p>De auteur benoemt zelf de zwakte: er zijn maar twee pieken waargenomen, en beide kwamen vooral van Anthropic. Het is een verkenning en geen voorspelling. Voor de rekencapaciteit gaat Epoch uit van ongeveer vier keer groei per jaar.</p>
+<p>Waarom het ertoe doet: capaciteit en prijzen van API's hangen aan deze groei. Lees het naast het bericht van gisteren over Nscale en de gepauzeerde bouw van datacenters.</p>
+<p><a href="https://epochai.substack.com/p/what-happens-if-ai-revenue-growth">Epoch AI</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>SpaceX kreeg groen licht voor het zoneringsplan van het Colossus 3-datacenter in Arizona, 50 miljard dollar en 6 gigawatt, na een hoorzitting van bijna tien uur. <a href="https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife">Tom's Hardware</a></li>
+<li>Volgens Techmeme-koppen heeft ongeveer tweederde van de voorgestelde datacenters in Texas die op het net willen, nog geen klant (Bloomberg, FT). Ik kon dat zelf niet verifiëren. Wel loopt er een audit van ERCOT naar zo'n 300 projecten, die in december klaar moet zijn. <a href="https://datacenterdynamics.com/en/news/ercot-to-complete-texas-data-center-audit-by-december">DatacenterDynamics</a></li>
+<li>Google zou volgens Forbes (via Techmeme) het werk met datalabeler Mercor hebben opgeschort, en OpenAI mogelijk ook. Mercor ontkent dat het redeneersporen van Amerikaanse modellen aan Chinese labs verkocht. Beide zijn doorverteld en niet bevestigd. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Google DeepMind bracht AlphaFold Kinome uit, dat voorspelt hoe kinases eiwitten aan- en uitzetten. <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">Google DeepMind</a></li>
+<li>Nestlé bevestigt toegang tot gegevens van medewerkers, consumenten en partners. Twee groepen claimen de diefstal, en één eist 80 miljoen dollar. <a href="https://therecord.media/nestle-data-breach-two-groups-claim-hack">The Record</a></li>
+<li>Palo Alto Unit 42 beschrijft twee nieuwe RAT's, PerfectPioneer en KUKURAT, die HTTP/3 over QUIC gebruiken tegen overheden in Zuidoost-Azië. <a href="https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/">Unit 42</a></li>
+<li>Doyensec vond hardgecodeerde versleutelingssleutels in twee continue glucosemeters. De fabrikanten hebben dit nog niet verholpen. <a href="https://www.darkreading.com/vulnerabilities-threats/glucose-monitor-bugs-fatal-overdoses">Dark Reading</a></li>
+<li>Anthropic publiceerde onderzoek waaruit blijkt dat Claude-modellen sommige onjuiste gedragingen uit pretrainingdata kunnen leren, en dat standaard post-training die niet altijd wegneemt. Ik heb alleen de samenvatting gelezen. <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic</a></li>
+<li>Chrome's jaaroverzicht CSS Wrapped 2026 bundelt 33 webplatformfuncties die dit jaar zijn uitgekomen. <a href="https://developer.chrome.com/blog/css-wrapped-2026">Chrome for Developers</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
