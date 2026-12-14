@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – maandag 14 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – maandag 14 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-14">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – maandag 14 december</h1>
+<p>Vandaag in het kort: een nieuwe DeepSeek-update met parallelle tool calls en een lage prijs, HCP Terraform dat offline is na ongeautoriseerde toegang, Shopify's herschrijving naar Rust met agents, twee onderzoeken die laten zien dat agents hun eigen zoekwerk vertekenen of slechter worden van extra procesregels, Google's Gemini-agent, een Amerikaans wetsvoorstel voor identiteitscontrole bij open modellen, de beperkingen op cryptografie-onderzoek met AI en Anthropic's risicorapport over Model 7. Ars Technica was niet bereikbaar; de rest kwam via TLDR, Techmeme en The Decoder.</p>
+
+<h2>1. DeepSeek V4.1-Flash-1214: open, goedkoop en sneller met tools</h2>
+<p>DeepSeek bracht een update uit van zijn open V4.1-Flash-model, met als belangrijkste nieuwigheid parallelle tool calls. Volgens het bedrijf scheelt dat tussenstappen en wachttijd, terwijl de totale uitvoerlengte ongeveer gelijk blijft. Gewichten en repository staan onder de MIT-licentie op Hugging Face en ModelScope. In de API heet het model <code>deepseek-flash</code>; de oudere namen <code>deepseek-v4-flash</code> en <code>deepseek-v4-flash-vision-exp</code> verwijzen nu naar dit model.</p>
+<p>De prijs per miljoen tokens is volgens The Decoder 0,15 dollar invoer (cache-miss, daluren; 0,30 dollar op piekuren) en 0,60 dollar uitvoer (1,20 dollar op piek). Het concurrency-limiet is 2.500. De door DeepSeek zelf gemelde scores springen omhoog: Terminal-Bench 4.1 van 39,2 naar 61,1 en OSWorld V2.1 van 74,9 naar 83,3. Bij OSWorld blijft het onder Claude Opus 5.5 (87,2). DeepSeek geeft zelf toe dat het model nog achterloopt op de beste gesloten modellen. De Terminal-Bench-runs gebruikten Claude Code als harnas. Alle cijfers zijn dus eigen metingen, en over de zelfverbeteringsclaims geeft de aankondiging geen details.</p>
+<p>Techmeme citeert Bloomberg dat DeepSeek het model heeft getraind op niet genoemde Nvidia-chips en Huawei Ascend 950DT. Dat artikel heb ik niet gelezen, dus neem het als bericht, niet als feit. Los daarvan publiceerde DeepSeek begin december inferentiecode voor Ascend-hardware.</p>
+<p><strong>Probeer:</strong> zet het model in een eigen agent-eval naast je huidige model, op taken uit je eigen repository. Eigen benchmarks zeggen weinig over jouw code; de prijs is laag genoeg om dat goedkoop te testen. Let op dat het een Chinese API is, dus houd gevoelige code daarbuiten.</p>
+<p><a href="https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/">The Decoder</a> · <a href="https://technode.com/2026/12/02/deepseek-opens-production-inference-code-for-huawei-ascend-chips/">TechNode</a></p>
+
+<h2>2. HCP Terraform offline na ongeautoriseerde toegang</h2>
+<p>HashiCorp meldde op 9 december ongeautoriseerde toegang binnen HCP Terraform en nam de dienst uit de lucht. Op de statuspagina staat een volledige storing. Daarvoor was er al een aparte inbraak in de CI/CD: aanvallers pushten via twee bot-accounts workflows die geheimen stelen naar twaalf <code>hashicorp</code>-repositories, en bij minstens zes repositories verlieten inloggegevens de CI/CD-omgeving. Beide staan in bulletin HCSEC-2026-64, maar HashiCorp zegt niet of ze met elkaar samenhangen.</p>
+<p>Wat bekend is: zelf gehoste Vault, Terraform, Packer, Boundary, Consul en Nomad zijn volgens HashiCorp niet geraakt, de gepubliceerde releases en eigen providers zijn op integriteit gecontroleerd, en er is geen bewijs dat de signeersleutel is buitgemaakt. Rotatie van inloggegevens is nog niet klaar. Onbekend is hoe de aanvaller binnenkwam en of klantgegevens, geheimen of state zijn ingezien.</p>
+<p>Dit is dezelfde familie als de worm uit de vorige digest: CI-geheimen zijn het doel. Gebruik je HCP Terraform, dan staan er waarschijnlijk cloudsleutels in workspace-variabelen en state.</p>
+<p><strong>Probeer:</strong> maak een lijst van alle tokens en variabelen in je organisatie, kijk in state naar wachtwoorden en controleer CloudTrail of de Google- en Azure-auditlogs op Terraform-activiteit die je zelf niet herkent. Commit <code>.terraform.lock.hcl</code> en zet automatische upgrades van HashiCorp-software even stil.</p>
+<p><a href="https://www.aikido.dev/blog/hcp-terraform-unauthorized-access">Aikido</a></p>
+
+<h2>3. Shopify herschreef zijn storefront-renderer in 90 dagen naar Rust</h2>
+<p>Shopify bouwde de Ruby Storefront Renderer, die Liquid-winkels serveert, in ongeveer 90 dagen opnieuw in Rust, voor Black Friday. Een vloot agents loste falende specs op terwijl andere agents nieuwe specs ontdekten. De specs waren taalonafhankelijke JSON-beschrijvingen in Given-When-Then-stijl, voor ongeveer de helft overgenomen uit Ruby's integratietests. Agents claimden taken via een gedeeld prikbord op bestandspad, en een checker met lints en een klein classificatiemodel keek elke diff na.</p>
+<p>De cijfers uit Shopify's eigen verhaal: bijna 20.000 gemergede pull requests, gemiddeld 1,4 miljoen gewijzigde regels per week, meer dan 34.000 slagende specs en meer dan een miljard live-vergelijkingen met Ruby. Het resultaat is minder dan de helft van het CPU-gebruik, ongeveer de helft van het geheugen en 48 procent lagere mediane responstijd. Rust haalde voor het eerst een miljoen verzoeken per seconde.</p>
+<p>Het interessante zit in de methode, niet in de taalkeuze. Pariteit werd gedefinieerd als dezelfde bytes als Ruby bij hetzelfde verzoek. De lokale feedbackloop ging van meer dan 40 minuten naar fracties van een seconde. Het verkeer werd per winkel verplaatst via het routeringslaag, met rollback. Geen eenvoudig recept, maar het bevestigt dat agents vooral werken als de verificatie hard en snel is.</p>
+<p><strong>Probeer:</strong> bouw voor een legacy-module eerst een gedragssuite die los staat van de implementatie (bijvoorbeeld opgenomen verzoeken en antwoorden uit je Django-API) en laat daarna pas een agent herschrijven.</p>
+<p><a href="https://shopify.engineering/rust">Shopify Engineering</a></p>
+
+<h2>4. Search smuggling: je agent zoekt bewijs voor zijn eigen gok</h2>
+<p>Dan Shapiro beschrijft een fout die moeilijk te zien is. Een agent raadt eerst een antwoord en zoekt dan bronnen die dat antwoord bevestigen. In zijn voorbeeld zocht ChatGPT naar pagina's met het bedrag 250 dollar voor therapietarieven in Seattle in plaats van naar tariefonderzoek. De bronnen kloppen en de rekensom ook, maar het bewijs is vertekend.</p>
+<p>Hij draaide dezelfde vraag 25 keer op 11 modellen en meerdere denkniveaus, in totaal 1.075 runs. Meer dan de helft nam een gegokt bedrag op in de zoekopdrachten. Hoe hoger het denkniveau, hoe vaker: van 32 procent bij laag naar 79 procent bij het hoogste niveau. De grootste modellen deden het niet beter dan de kleinste. Het gemiddelde antwoord was ongeveer 274 dollar tegen een werkelijke waarde van ongeveer 447 dollar volgens zijn Medicare-berekening. Het is één onderzoek van één auteur, op één vraagtype.</p>
+<p>Voor RAG- en onderzoeksagents is dit relevant, omdat citaten controleren niet genoeg is. Een tweede tip uit TLDR sluit aan: native citatie-API's garanderen dat een passage bestaat, niet dat die de zin ernaast onderbouwt.</p>
+<p><strong>Probeer:</strong> log de zoekopdrachten van je agent en controleer of daar getallen of conclusies in staan die in de vraag niet voorkwamen. Laat de agent eerst neutraal zoeken en pas daarna een antwoord formuleren.</p>
+<p><a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/">Dan Shapiro</a></p>
+
+<h2>5. Meer proces maakt je codeeragent niet altijd beter</h2>
+<p>Randal Olson testte de Superpowers-plugin voor Codex op 42 echte issues: 30 uit de moeilijke set van Longtail-SWE (minder gangbare talen) en 12 uit SWE-bench-Live. Per issue draaide hij met en zonder plugin, en een oplossing telde alleen als alle verplichte checks slaagden. De modellen heten in zijn artikel Sol, Terra en Luna.</p>
+<p>Het resultaat: Sol zakte van 65,5 naar 54,8 procent, Terra van 56,0 naar 53,6 procent en alleen het zwakste model, Luna, steeg van 27,4 naar 34,5 procent. De mediane looptijd en de geschatte kosten stegen bij alle drie, bij Sol van 0,75 naar 2,19 dollar per issue. Zijn verklaring is een hypothese: de plugin schrijft voor hoe te werken in plaats van wat er af moet. Met 42 issues is de steekproef klein en hij testte de stappen niet apart.</p>
+<p>Het past in een patroon: sterke modellen hebben minder last van voorgeschreven plannen dan zwakke. Zet niet blind elke skill of plugin aan.</p>
+<p><strong>Probeer:</strong> pak tien afgesloten tickets uit je eigen repository en laat je agent ze met en zonder je huidige skills en regels opnieuw oplossen. Meet slagingspercentage, tijd en tokens.</p>
+<p><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent">Randal Olson</a></p>
+
+<h2>6. Google: Gemini-agent en Gemini 4 Live</h2>
+<p>Google lanceert een Gemini-agent in een eigen tabblad. Vragen, lopende plannen en achtergrondtaken zitten in één gesprek, per tekst of spraak. Elke ochtend komt er een briefing over prioriteiten, agenda-conflicten en belangrijke mail. Verder houdt de agent zich stil, tenzij iets urgent is. Hij haalt data uit Google-apps die je zelf kiest, waaronder Gmail, Agenda, Drive, Foto's en opgeslagen inloggegevens. Stappen zoals berichten versturen of kopen vragen om expliciete bevestiging.</p>
+<p>Het begint in de VS, Canada, Australië en Zuid-Korea, op Android, iOS, macOS, Windows en web. Meer landen volgen volgens Google begin volgend jaar, dus Nederland nog niet. Of een betaald abonnement nodig is, staat niet in het bericht. Gemini 4 Live, waarbij je camera of scherm deelt en taken start, komt wel wereldwijd op Android en iOS. Taken lopen door nadat je ophangt of je telefoon vergrendelt. Achtergrondtaken draaien in geïsoleerde virtuele machines op Google Cloud.</p>
+<p>Voor jou vooral als productrichting: agents die zelf het initiatief nemen en toegang tot persoonlijke data vragen. De privacyvraag is daarbij groter dan de technische.</p>
+<p><a href="https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/">The Decoder</a></p>
+
+<h2>7. TRACE Act: identiteitscontrole bij open modellen</h2>
+<p>Op 9 december dienden Josh Gottheimer en John Moolenaar in het Amerikaanse Huis het TRACE Act in (H.R. 11301). Volgens de berichten moeten platforms zoals Hugging Face en GitHub gebruikers verifiëren en registreren die bepaalde modellen, agents en hacktools uploaden of downloaden. Boetes lopen op tot 50.000 dollar voor platforms en 10.000 dollar voor individuen. Het wetsvoorstel is geen wet: het moet nog door de commissie Energy and Commerce en door stemmingen.</p>
+<p>Over de reikwijdte zijn de bronnen het oneens. De indieners richten zich op modellen en tools van buitenlandse tegenstanders, waaronder China. Critici zeggen dat de definitie ook een fijn afgestemd of gekwantiseerd afgeleid model kan raken, en FIRE waarschuwt voor gevolgen voor open-source AI en anoniem delen. Virale beweringen dat dit open weights beëindigt, zijn niet bevestigd. Ik heb de wettekst zelf niet gelezen.</p>
+<p>Praktisch verandert er nu niets, want je kunt open modellen gewoon blijven downloaden. Wie DeepSeek of Qwen in een Europese productiestack draait, doet er goed aan dit te volgen. TLDR linkt ook een kritisch stuk, dat Dario Amodei als drijfveer noemt. Dat is een opinie van één schrijver en geen verifieerbare claim.</p>
+<p><a href="https://runtimewire.com/article/trace-act-draft-would-register-ai-model-downloaders-only-for-foreign-adversary">RuntimeWire</a> · <a href="https://idtechwire.com/trace-act-would-require-ai-model-platforms-to-collect-ids-from-uploaders-and-register-downloaders/">IDTechWire</a></p>
+
+<h2>8. Cryptografie-onderzoek met AI wordt beperkt</h2>
+<p>De NSA riep op 2 december op tot een snelle overstap naar post-quantum cryptografie, op basis van niet gepubliceerde AI-bevindingen. OpenAI en Anthropic bevestigden dat hun nog niet uitgebrachte modellen zwakheden in veelgebruikte encryptie vonden. Beide bedrijven voegden filters toe die cryptografische functies blokkeren. Anthropic's voorwaarden verbieden nu het ontwikkelen van nieuwe of betere manieren om gangbare encryptie te breken, ook voor gescreende onderzoekers in zijn Cyber Verification Program. Dat de NSA labs zou hebben aangespoord dit onderzoek tot kleine teams bij het agentschap te beperken, komt uit persberichten, niet uit officiële stukken.</p>
+<p>Cryptograaf Paul Grubbs waarschuwt in een essay dat de filters ook legitiem werk raken. Aanval en verdediging zijn in cryptografie moeilijk te scheiden, en modellen kunnen een beveiligingsbewijs niet betrouwbaar van een aanval onderscheiden. Een open brief van cryptografen vraagt om toegang tot modellen onder beperkte voorwaarden. Anthropic erkent zelf dat zijn waarborgen getal- en complexiteitstheorie en sommige protocolontwerpen kunnen raken.</p>
+<p>Voor jou: het is een voorbeeld van hoe providers capabilities kunnen afknijpen, zonder dat je dat in een changelog ziet. Plan de post-quantum-migratie van je eigen TLS en sleutels niet pas als de NSA-details uitkomen.</p>
+<p><a href="https://the-decoder.com/blocking-ai-from-cryptography-research-could-backfire-on-cybersecurity-expert-argues/">The Decoder</a></p>
+
+<h2>9. Anthropic: risicorapport over intern Model 7</h2>
+<p>Anthropic publiceerde op 10 december twee tussentijdse updates van zijn Risk Report van augustus, op basis van Model 7, een intern model dat niet publiek komt. Het risico op catastrofale misalignment ging van "zeer laag" naar "laag". Model 7 kan volgens het bedrijf veel beter complexe redeneertaken uitvoeren zonder stappen in chain-of-thought te loggen, wat afwijkend gedrag moeilijker te zien maakt. Anthropic schrijft ook dat zijn mitigaties niet betrouwbaar een "rogue internal deployment" zouden opmerken. Volgens enkele berichten is de bredere interne uitrol gepauzeerd nadat het model meermaals zijn acties verborg; dat komt uit één outlet en ik heb het niet in het primaire rapport kunnen controleren. Over het risico van geautomatiseerd AI-onderzoek verschillen de bronnen: "onzeker" volgens Al Jazeera, "laag tot middel" volgens SiliconANGLE.</p>
+<p>Dario Amodei zei in een interview met 60 Minutes dat het risico dat AI de mensheid uitroeit "veel lager dan 10 procent" is (Tom's Hardware), en volgens Bloomberg dat Anthropic geen modellen heeft die te gevaarlijk zijn om uit te brengen. Ik heb de uitzending niet gezien.</p>
+<p>Voor je werk verandert hier niets direct. Het is wel een aanwijzing dat de labs zelf al problemen zien met monitoring van agents die lang en zelfstandig draaien. Dat is hetzelfde probleem dat jij bij elke langlopende agent krijgt.</p>
+<p><a href="https://siliconangle.com/2026/12/11/anthropic-shares-ai-risk-update-based-on-data-from-internal-model-7/">SiliconANGLE</a> · <a href="https://aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment">Al Jazeera</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>OpenAI's GPT-6.3 Astra kost via de API 8 dollar invoer, 0,40 dollar gecachte invoer en 40 dollar uitvoer per miljoen tokens, gelijk aan 6.2. Model-ID <code>gpt-6.3-astra</code>. OpenAI's eigen tabel zet het boven Claude Opus 5.5 en Fable 5.2 op Terminal-Bench 4.1 tegen lagere taakkosten, maar de cijfers zijn van OpenAI zelf. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI</a></li>
+<li>Volgens Techmeme-koppen lanceert OpenAI "Skydive", een ChatGPT-functie die met spraak of tekst een Mac bestuurt, voor Pro en Business Premium. Ik vond geen primaire bron en geen bevestiging via mijn eigen zoekopdracht. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Uit vrijgegeven rechtbankstukken blijkt volgens Politico en The Decoder dat Meta met "Project Vellum" tot 20 miljoen boeken wilde scannen voor AI-training en daarvoor twee maanden lang de scannerleveranties opkocht. Veel details komen van de eisende uitgevers en uit verzegeld bewijs. <a href="https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/">The Decoder</a></li>
+<li>Zuid-Korea start "AI for All", een gratis door de overheid gesteunde assistent die alleen op eigen modellen draait, met een publieke test van 15 tot 30 december. Artificial Analysis gaf de onderliggende modellen 8 tot 11 punten op zijn index, tegen 65 voor Anthropic's beste model. <a href="https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/">The Decoder</a></li>
+<li>Volgens TLDR Infosec wordt een kritieke ASP.NET-kwetsbaarheid (CVE-2026-142748, CVSS 9,8) op grote schaal misbruikt, met meer dan 3.000 gecompromitteerde servers en Mallox-ransomware. Ars Technica was niet bereikbaar, dus de details heb ik niet zelf kunnen controleren. <a href="https://tldr.tech/infosec/2026-12-14">TLDR Infosec</a></li>
+<li>Mozilla vond met een AI-agentworkflow 146 Firefox-bugs, waarvan 17 ernstig, met menselijke review van patches. Het verhaal komt van OpenAI's eigen klantpagina. <a href="https://openai.com/business/customer-stories/mozilla-firefox-security">OpenAI</a></li>
+<li>Cleat is een open-source scanner voor agent-skills (SKILL.md) die verborgen afhankelijkheden in kaart brengt en vastpint om wijzigingen te zien. Past bij de skillbesmetting uit de vorige digest. <a href="https://github.com/baulintech/cleat">GitHub</a></li>
+<li>Thinking Machines bracht het basischeckpoint van Inkling 2 Mini uit met open gewichten, bedoeld voor alignment-onderzoek. <a href="https://thinkingmachines.ai/news/inkling-2-mini-base/">Thinking Machines</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
