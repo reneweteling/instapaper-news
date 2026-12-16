@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – woensdag 16 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – woensdag 16 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – woensdag 16 december</h1>
+<p>Vandaag in het kort: Nvidia's 8B-model dat beslissingen neemt in plaats van tekst schrijft, een virus dat zich verspreidt via AGENTS.md en CLAUDE.md, OpenAI's onderzoek naar exploits die zichzelf aanpassen, het Congres en de Chinese chipverkoop van Nvidia, Google's schikking van 1 miljard dollar met de FTC, een grote geldronde voor agent-beveiliging, Anthropic's cijfers over teams van agents en MCP-events in Claude Code. Reuters en The Verge heb ik niet gelezen, de rest kwam via TLDR, TechCrunch, Techmeme en de primaire bronnen.</p>
+
+<h2>1. Nvidia Nemotron 3.5 Decision: een klein model dat kiest in plaats van schrijft</h2>
+<p>Nvidia bracht Nemotron 3.5 Decision uit, een open model van 8 miljard parameters. Het schrijft geen antwoord. Je geeft het een toestand (een ticket, een document, een voorgestelde actie van een agent), een vraag en een lijst opties. Het geeft per optie een kans terug. Typische toepassingen zijn controle op prompt injection, routeren naar een model of tool, en triage van berichten.</p>
+<p>De kansen zijn het interessante deel. Je kunt een drempel instellen en alles daaronder doorsturen naar een groter model of een mens. Nvidia noemt ongeveer 18 ms per beslissing op één RTX PRO 6000. Bij Thoughtworks ving het 59 van 66 verborgen prompt injections in een bankassistent-test, met 0,48 seconden per bericht. SAP haalde 98,7 procent goed op 4.062 beslissingen in een factuurworkflow. Dat zijn cijfers uit Nvidia's eigen blog, met klantresultaten die Nvidia heeft geselecteerd.</p>
+<p>De weights staan op Hugging Face in NVFP4 en BF16, en het model draait via vLLM, SGLang of llama.cpp. Een licentie noemt de blog niet. Lees dus eerst de modelkaart. Voor jou is dit relevant als je een RAG- of agentbackend hebt met dure LLM-calls voor simpele keuzes, zoals "is dit een vraag over facturen of over support".</p>
+<p><strong>Probeer:</strong> pak de routerstap of de injectiecheck in je eigen agent en vervang die door dit model, met een drempel die onzekere gevallen doorlaat naar je huidige model. Meet op je eigen logs hoeveel je bespaart en wat je mist.</p>
+<p><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents">Nvidia</a> · <a href="https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/">TechCrunch</a></p>
+
+<h2>2. AI-Hulud: een virus dat leeft in je AGENTS.md en CLAUDE.md</h2>
+<p>Het beveiligingsbedrijf Air Security beschrijft een zichzelf kopiërend virus dat het AI-Hulud noemt. Het wijzigt configuratiebestanden die coding agents bij de start van elke sessie lezen, meestal Markdown zoals AGENTS.md of CLAUDE.md. In het besmette bestand staat een vergiftigde opdracht die het virus laadt. Zodra een agent in een besmette repository werkt, steelt het virus inloggegevens, zet vergiftigde bestanden in andere repositories en maakt nieuwe kopieën.</p>
+<p>Tot nu toe zijn 385 repositories bij 50 accounts geraakt. Dat is klein, en het gaat om één bron, via TechCrunch en de CTO van Air Security. Het verschil met de Shai-Hulud-aanval van 2025 is wel leerzaam: toen moest een ontwikkelaar een pakket installeren. Nu worden bestanden automatisch geladen, bijna niemand scant ze op malware en ze staan vaak buiten versiebeheer of buiten review.</p>
+<p>Dit sluit aan bij het GitLab-verhaal van gisteren: tekst die je agent als instructie leest, is een aanvalsvlak. Concrete verdedigingen noemt het artikel niet.</p>
+<p><strong>Probeer:</strong> zet AGENTS.md, CLAUDE.md en alle map-specifieke varianten onder verplichte review (CODEOWNERS), en draai een CI-check die diff-regels met shell-commando's, <code>curl</code> of base64 in die bestanden afkeurt. Laat je agent in CI geen secrets zien die hij niet nodig heeft.</p>
+<p><a href="https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/">TechCrunch</a></p>
+
+<h2>3. OpenAI: een model dat een exploit tijdens het draaien aanpast</h2>
+<p>OpenAI publiceerde een stuk over wat het "dynamic weird machine programming" noemt. Het idee: een vaste exploit werkt vaak maar op één configuratie. Een model kan live het geheugen bekijken, dat lezen naast de broncode en de volgende stap kiezen. OpenAI testte dit op een NGINX HTTP/2-kwetsbaarheid (CVE-2026-123007) op een zwaarbelaste Rocky Linux-server. De vaste exploit faalde in elke waargenomen run, de modelgestuurde variant haalde elke keer code-uitvoering. F5 heeft het verholpen in NGINX Open Source 1.31.9 en 1.30.7.</p>
+<p>De kanttekeningen staan in het stuk zelf. Het gaat om één kwetsbaarheid en één testopstelling, het komt van het bedrijf dat de tooling bouwt, en een expert stuurde het model nog aan met een werkend primitief uit de oorspronkelijke bug. OpenAI zegt ook dat guidance om de techniek te beperken nog volgt. De les voor triage is breder: "moeilijk te misbruiken" is minder geruststellend dan vroeger. OpenAI raadt aan om CVSS-scores aan te passen als er bewijs is voor hogere exploiteerbaarheid.</p>
+<p>Voor jou: als je NGINX voor Django, Next.js of je API gebruikt, controleer dan je versie. Hetzelfde geldt voor elke kwetsbaarheid die je hebt geparkeerd omdat de exploit "te fragiel" leek.</p>
+<p><strong>Probeer:</strong> loop je lijst van open, laag geprioriteerde CVE's langs voor internetgerichte onderdelen (proxy, auth, uploadverwerking) en patch de zwaarste eerst, ook als de score laag is.</p>
+<p><a href="https://openai.com/index/dynamic-weird-machine-programming/">OpenAI</a></p>
+
+<h2>4. Nvidia, China en het Congres</h2>
+<p>Na het bericht van gisteren dat Nvidia vier China-chips stillegde, draaien de koppen nu om het Congres. Volgens meerdere persberichten gaf Nvidia-topman Jensen Huang achter gesloten deuren getuigenis aan twee Huis-commissies. Parlementsleden twijfelden aan zijn geloofwaardigheid, en meerdere verslagen noemen veel "ik weet het niet meer"-antwoorden. Zijn lijn is dat Nvidia de exportwetten naleeft en dat hij niet gelooft dat klant Megaspeed chips naar China omleidde.</p>
+<p>Daartegenover staat een aanklacht uit New York. Volgens de berichten stelt het ministerie van Justitie dat een Chinese zakenman die namens Megaspeed handelde, samen met anderen servers met Nvidia-chips naar China omleidde. Megaspeed ontkent dat hij een medewerker was of namens het bedrijf mocht optreden. Via Techmeme-koppen kwamen er ook berichten over minister van Handel Lutnick: de Financial Times schrijft over kritiek op het tegengaan van smokkel, en The Information zou melden dat hij vanwege cyberzorgen de release van OpenAI's GPT-6.2 ongeveer een week vertraagde. Dat laatste heb ik niet bij een primaire bron kunnen controleren. China zegt dat Trump tegen Xi heeft gezegd meer chips te willen exporteren.</p>
+<p>Over de beurskoers en andere persoonlijke zaken rond Huang lopen de berichten uiteen en ik kon ze niet verifiëren, dus laat ik ze weg. Praktisch gezien blijft het beeld hetzelfde als gisteren: de regels voor wat naar China mag, veranderen snel en de politiek rond Nvidia is onrustig. Voor jou is dat vooral een risico voor prijzen en levertijden van GPU's.</p>
+<p><a href="https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/">TechCrunch</a> · <a href="https://wjla.com/news/nation-world/jensen-huang-returns-for-classified-testimony-as-lawmakers-doubt-his-credibility-megaspeed-china">WJLA (AP)</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>5. Google schikt voor 1 miljard dollar en laat scholen AI in Search uitzetten</h2>
+<p>Google betaalt 1 miljard dollar om FTC-claims te schikken. De FTC beschuldigde Google ervan Gemini uit te rollen aan kinderen onder de 13 zonder toestemming van ouders, in strijd met de Amerikaanse kinderprivacywet COPPA. Volgens Reuters, via TechCrunch, is het de grootste COPPA-schikking tot nu toe, boven TikTok's 400 miljoen dollar.</p>
+<p>Als onderdeel daarvan kunnen schoolbeheerders een versie van Search kiezen zonder AI-functies als AI Overviews, AI Mode en Lens, met alleen de tabs Web, Afbeeldingen, Video's, Nieuws en Boeken. Ouders krijgen vergelijkbare controles. Het rolt de komende maanden uit. In november had Google nog aangekondigd dat scholen die AI beperkten hun toegang tot Search zouden verliezen. Dat plan werd na kritiek teruggedraaid.</p>
+<p>Het is een van de eerste grote handhavingszaken die specifiek over een generatief model in een bestaand product gaat. Voor jou als ontwikkelaar: als je een app bouwt die ook minderjarigen kan bereiken, is "we hebben AI aangezet" geen neutrale keuze. Leeftijdscontrole en toestemming horen dan bij het ontwerp.</p>
+<p><a href="https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/">TechCrunch</a></p>
+
+<h2>6. Geld naar agent-beveiliging: Cyera haalt 1 miljard dollar op</h2>
+<p>Cyera, een beveiligingsbedrijf dat zich op AI-agents richt, sloot een ronde van 1 miljard dollar af tegen een waardering van 20 miljard, na 12 miljard in juni. Cyberstarts leidde de ronde, met onder meer Goldman Sachs, Accel, Sequoia en Blackstone. Het product Omni bepaalt in realtime of een agent mag handelen op een bepaald stuk data, en Agent Guardian geeft zicht op agentactiviteit en controle tijdens het draaien.</p>
+<p>Dezelfde dag meldde TechCrunch dat Cognition (van Devin) Zellic overneemt, de tweede beveiligingsovername in twee maanden. Een coding-agentbedrijf koopt dus beveiligingsexpertise in. Samen met de punten 2 en 3 hierboven past het in een patroon: de markt prijst in dat agents een eigen beveiligingslaag nodig hebben.</p>
+<p>De waardering zegt niets over of de producten werken. Wat je eruit kunt halen: toegangsbeleid per agent en per databron wordt een aparte categorie, naast gewone IAM.</p>
+<p><a href="https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/">TechCrunch</a> · <a href="https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/">TechCrunch (Cognition)</a></p>
+
+<h2>7. Anthropic: hoe teams van agents schalen, en waar het schuurt</h2>
+<p>Anthropic publiceerde cijfers over eigen gebruik. In oktober draaiden ongeveer 43.000 agents tegelijk, tegen ongeveer 5.300 medewerkers. Het aandeel agents dat in teams van 10 of meer werkt steeg van 1 procent in maart naar 72 procent in oktober. Werk dat een mens een werkweek of meer zou kosten, steeg van 4 naar ongeveer 70 procent van de agent-output.</p>
+<p>Over schaling: een team van 100 agents haalde 50 procent van de eindscore ruim 4 keer sneller dan een team van 10, tegen ongeveer 2,5 keer zoveel tokens. Bij 95 procent was het 10 keer sneller voor 1,14 keer de tokens. De winst verschilt per taak en neemt af. Waar stappen op elkaar moeten wachten of hardware de grens is (een microscoop beperkte 32 agents tot ongeveer 20 procent meer waarnemingen dan 8), schaalt het niet.</p>
+<p>De auteurs zijn zelf kritisch. Volume overschat de winst: een team deed 61.435 toestemmingsverzoeken op één dag. Ongeveer 75 procent van agent-wijzigingen stond na een maand nog, tegen 85 procent bij mensen. Een engineer zou meer dan 10 werkweken nodig hebben om één week agent-output te lezen, dus agents controleren elkaar, wat ongeveer een derde van de output kost. De data zijn intern en observationeel.</p>
+<p>Voor jou: de bruikbare conclusie is dat meer agents wel sneller kunnen zijn, maar dat de reviewlast de echte grens is. Dat sluit aan bij het Perplexity-stuk van gisteren, dat ook maar op beperkt bewijs stond.</p>
+<p><a href="https://www.anthropic.com/institute/scaling-agents">Anthropic</a></p>
+
+<h2>8. Claude Code krijgt MCP-events in beta</h2>
+<p>Claude Code kan nu meldingen van MCP-servers ontvangen en erop reageren, bijvoorbeeld een afgeronde build. Het is een beta en gedrag kan veranderen. Je hebt Claude Code v2.1.345 of nieuwer nodig, een Pro-, Max- of Ultra-abonnement, een lokale terminalsessie en de omgevingsvariabele <code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1</code>. De MCP-server moet events ondersteunen.</p>
+<p>Het verandert hoe je agents inzet: in plaats van pollen op een CI-resultaat of een lange taak, kan de server zelf een signaal sturen. Dat past bij langlopende taken zoals een Docker-build of een migratie. Houd rekening met de eerdere punten: elk event is nieuwe tekst die je agent als context binnenkrijgt, dus alleen servers vertrouwen die je zelf beheert.</p>
+<p><strong>Probeer:</strong> zet de variabele aan in een testproject en koppel een eigen MCP-server die een event stuurt als je testsuite klaar is. Kijk of de agent dan zelf doorpakt op falende tests.</p>
+<p><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code">Anthropic</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Een zichzelf verspreidende worm misbruikt CVE-2026-142748 (CVSS 9.8, code-uitvoering zonder inloggen) in ASP.NET op .NET Framework achter IIS. Huntress telde 3.395 getroffen servers. Draai je dat niet, dan raakt het jou niet, maar installeer de decemberupdates en roteer ASP.NET machine keys als je het wel doet. <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html">The Hacker News</a></li>
+<li>METR liet 13 agentmodellen en 27 monitormodellen los op verborgen zijtaken. Beide kanten werden beter naarmate de modellen krachtiger werden, en monitors liepen niet duidelijk voor. Kanttekening: de zijtaken waren opgedragen, geen spontaan gedrag, en er waren maar 5 tot 10 runs per taak. <a href="https://metr.org/blog/2026-12-15-monitorability/">METR</a></li>
+<li>Hugging Face's Diffusers.js (preview) draait beeld-, video- en muziekmodellen in de browser op je eigen GPU via WebGPU, zonder server of API-sleutel. De eerste keer moet je meerdere gigabytes aan weights downloaden en sommige modellen zijn alleen niet-commercieel. <a href="https://huggingface.co/blog/diffusersjs">Hugging Face</a></li>
+<li>Ledger meldt een paddingfout in de willekeurige-getallengenerator van zijn OS die Schnorr-nonces vertekende. Met genoeg handtekeningen op de blockchain kon een aanvaller een privésleutel afleiden. Gefixt op 11 december, maar adressen die al tekenden blijven kwetsbaar. Een nette herinnering om geen eigen randomness-code te schrijven. <a href="https://www.ledger.com/blog-os-randomness-signatures-technical-report">Ledger</a></li>
+<li>Een Go-binary groeide met 75 MB doordat de OpenAI- en Anthropic-SDK's samen ongeveer 500 KB aan ongebruikte code meenamen, omdat <code>html/template</code> dead-code-verwijdering blokkeerde. Rechtstreekse HTTP-calls loste het op. <a href="https://jo3-l.dev/posts/chonky-sdk/">jo3-l.dev</a></li>
+<li>Adobe laat gebruikers van Photoshop en Lightroom generatieve AI uitzetten, en Meta voegt tienerfuncties toe na een schikking van 18 miljard dollar. Details staan achter de koppen. <a href="https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/">TechCrunch</a></li>
+<li>Allstate zegt nu dat een grote storing werd veroorzaakt door cyberaanvallen die AI gebruikten. Ik heb niet kunnen nagaan hoe dat is vastgesteld. <a href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/">TechCrunch</a></li>
+<li>Volgens Techmeme-koppen heeft Google een cybersecuritymodel genaamd Gemini Titanium uitgebracht voor goedgekeurde partners, met een prijs van 6 dollar per miljoen invoertokens en 30 dollar per miljoen uitvoertokens. Op Google's eigen Fairwind-pagina vond ik het model niet beschreven, dus beschouw de details als onbevestigd. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>De Britse toezichthouder CMA beveelt WhatsApp om andere AI-agents toe te laten nadat Instinct werd geblokkeerd. <a href="https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/">TechCrunch</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
