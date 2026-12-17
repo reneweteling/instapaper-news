@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – donderdag 17 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – donderdag 17 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – donderdag 17 december</h1>
+<p>Vandaag in het kort: twee nieuwe open modellen van Mistral, Google's cybermodel Titanium en de nieuwe live-spraakmodellen, de Senaatshoorzitting over Nvidia en China, een kernelbug waarmee je uit een standaard Docker-container komt, een supplychain-aanval waarbij Microsoft een AI-agent als dader vermoedt, Lovable met Expo en React Native, tokenizers 1.0 en nieuws van Anthropic over een Rust-SDK en spraak. Axios gaf een 403 en voor OpenAI vond ik vandaag niets nieuws dat ik kon verifiëren.</p>
+
+<h2>1. Mistral Nano en Flash 5: twee open modellen tegen de Chinese dominantie</h2>
+<p>Mistral bracht twee open-weight modellen uit. Mistral Nano draait volgens het bedrijf op één Nvidia H100. Flash 5 heeft 422 miljard parameters en vraagt acht H100's, vier H200's of twee B200's of B300's. Beide zijn vanaf nul voorgetraind met Nvidia op een nieuwe architectuur, met nadruk op de attention voor lange agent-sessies.</p>
+<p>De cijfers komen vooral van Mistral zelf. Nano zou beter scoren dan Inkling 2 Small van Thinking Machines met zes keer minder parameters en gelijkwaardig zijn aan Claude Haiku 5.5. Flash 5 zou DeepSeek's recente model evenaren, al spreekt TechCrunch zichzelf daar tegen: de tekst zegt "gelijk", een grafiekonderschrift zegt "beter". Kimi K3.1 blijft volgens het stuk sterker, maar is zeven keer zo groot. Artificial Analysis vindt beide modellen efficiënter dan veel concurrenten.</p>
+<p>Wat ik niet kon vinden: de licentie, prijzen, een API en downloadlocaties. TechCrunch noemt het alleen "open-weight". Zonder licentie kun je dit nog niet in een product bouwen. Flash 5 is door de hardware vooral iets voor on-prem. Nano is het model om te volgen als je een goedkope tussenlaag in een RAG- of agentbackend zoekt.</p>
+<p><strong>Probeer:</strong> wacht op de modelkaart, lees de licentie en draai Nano dan op je eigen documentclassificatie. Vergelijk kosten en kwaliteit met je huidige kleine model.</p>
+<p><a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/">TechCrunch</a></p>
+
+<h2>2. Google Titanium: een cybermodel dat je (nog) niet kunt kopen</h2>
+<p>Google lanceerde Gemini Titanium, een model gebouwd voor verdediging: kwetsbaarheden zoeken, exploits schrijven, pentesten, patchen, reverse engineering, security operations en red teaming van AI. Toegang loopt via een nieuwe, strenger gecontroleerde laag, Fairwind Beacon, voor geselecteerde beveiligingspartners en vitale infrastructuur. Later volgen anderen via de Gemini for business API, zonder datum. De prijs is 6 dollar per miljoen invoertokens en 30 dollar per miljoen uitvoertokens.</p>
+<p>Het Chrome-team testte het op de C++-code van Chromium via CodeMender. Google meldt 5 keer meer geverifieerde kwetsbaarheden dan vergelijkbare modellen, 140 daarvan eerder onbekend, en betere patches in meer dan 97 procent van de gevallen. Dat zijn Google's eigen cijfers zonder onafhankelijke controle, en veel lof komt van partners in een vroege test. De cijfers zijn ook niet overal sterk: 63,5 procent op ExploitBench PLUS, tegenover een perfecte score op de oudere V8-variant. Op Gray Swan's prompt-injectiebenchmark haalt het 0,3 procent succesvolle aanvallen.</p>
+<p>Voor jou: je krijgt dit voorlopig niet in handen. Het zegt wel dat het zoeken naar bugs in grote codebases door modellen een eigen productcategorie wordt, naast het OpenAI-stuk van gisteren over exploits die zich live aanpassen. De verdediger moet dus sneller patchen.</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google</a> · <a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/">TechCrunch</a></p>
+
+<h2>3. Gemini Live 1 en Live Duplex 1 voor spraakagents</h2>
+<p>Google bracht twee realtime audio- en videomodellen uit. Gemini Live 1 is het productiemodel voor spraakagents, met meer dan 70 talen, meer dan 2.000 stemmen en meerstaps tool calls. Live Duplex 1 is Google's eerste full-duplex model: het kan tegelijk kijken, luisteren en praten, en is vooral geoptimaliseerd voor Engels.</p>
+<p>Via de Live Interactions API (WebRTC of WebSocket) gebruik je de model-ID's <code>gemini-live-1</code> en <code>gemini-live-duplex-1</code>. Duplex ondersteunt asynchrone tool calls en Google Search-grounding. LiveKit, Pipecat, Agora en Vercel hebben integraties. Gecachte invoertokens krijgen 95 procent korting. Andere prijzen staan op Google's prijspagina.</p>
+<p>Duplex staat volgens Artificial Analysis bovenaan de Speech-to-Speech Index, en Live 1 haalt 88,0 procent taakvoltooiing op Sierra's Tau-Bench 3.0 Voice, tegen 79,2 procent voor het vorige model. Dit zijn benchmarkresultaten met Google als bron voor de details. Voor een Expo-app met een spraakassistent is dit het eerste punt waar je kunt testen of full-duplex echt natuurlijker voelt dan beurtwisseling.</p>
+<p><strong>Probeer:</strong> open Google AI Studio, zet Duplex 1 naast Live 1 met dezelfde tool-definities, en kijk hoe vaak een onderbreking goed wordt afgehandeld.</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google</a></p>
+
+<h2>4. De Senaat, Lutnick en Nvidia's chips naar China</h2>
+<p>Handelsminister Howard Lutnick werd donderdag ondervraagd door de Senaatscommissie voor Bankzaken over Nvidia-chips die in China terechtkwamen. Volgens CNBC zei hij dat hij verwacht dat Alice Huang, voormalig leidinggevende bij Megaspeed, en een medewerker "zeer binnenkort" worden aangeklaagd. Minister van Justitie Todd Blanche zei daarna dat hij geen toestemming gaf om over mogelijke aanklachten te praten. Over Jensen Huang zei Lutnick dat die niet aangeklaagd moet worden, maar wel onderzocht.</p>
+<p>Lutnick noemde Nvidia's interne "no-sell"-lijst gelijkwaardig aan de Entity List van Commerce. Senatoren van beide partijen wezen dat af. Meerdere senatoren vroegen om zijn vertrek, het Witte Huis zegt het volste vertrouwen in hem te houden. De commissie vroeg Nvidia's juridisch directeur en een onderminister van Commerce om uiterlijk 29 januari in het openbaar te getuigen. Via Techmeme zag ik ook berichten van The New York Times en CBS over een vertraagd optreden tegen smokkel en een waarschuwing van het ministerie van Buitenlandse Zaken uit juni. Die heb ik niet zelf kunnen lezen, dus ik neem ze niet als feit over.</p>
+<p>Nvidia's aandeel steeg tijdens de hoorzitting ongeveer 8 tot 9 procent, in een brede techrally, en staat volgens CNBC nog bijna 29 procent lager dit jaar. Voor jou is de praktische kant GPU-beschikbaarheid en prijs: de exportregels blijven in beweging en dat werkt door in cloud- en inferentieprijzen.</p>
+<p><a href="https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html">CNBC</a> · <a href="https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/">TechCrunch</a> · <a href="https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/">TechCrunch (testimony)</a></p>
+
+<h2>5. Dirty Wrap: root via kTLS, ook uit een standaard Docker-container</h2>
+<p>Een kwetsbaarheid in de kTLS-code van de Linux-kernel (CVE-2026-145930, "Dirty Wrap") laat een lokale gebruiker root worden. De code stamt uit december 2018, de CVE noemt alle kernels vanaf 4.20 tot de gefixte versies. De onderzoeker meldt root op zes grote distributiefamilies in standaardconfiguratie, waaronder Ubuntu, Debian, RHEL en Fedora. In een containertest kwam hij als host-root uit een standaard Docker-container zonder extra rechten op Ubuntu 22.04 en 24.04, maar alleen als de host de kTLS-module al had geladen. Sommige Ubuntu- en SLES-systemen op AWS doen dat automatisch.</p>
+<p>Het is dus geen aanval van buiten: de aanvaller moet al code op de machine kunnen draaien. Voor een host waarop je Docker-containers met onbetrouwbare code of gedeelde CI-runners draait, is dat precies het scenario dat telt. Gefixte upstream-versies zijn 6.1.195, 6.6.165, 6.12.122, 6.18.68 en 7.3.9. Debian had een fix voor trixie, bookworm stond nog als kwetsbaar. Red Hat geeft het 7,8 en had nog geen pakketten. Ubuntu had nog geen CVE-pagina.</p>
+<p><strong>Probeer:</strong> controleer met <code>lsmod | grep tls</code> of de module op je hosts geladen is. De tijdelijke maatregel van de onderzoeker is <code>install tls /bin/false</code> in een modprobe-bestand plus <code>modprobe -r bonding tls</code>. Een blacklist alleen is niet genoeg omdat <code>bonding</code> de module binnenhaalt. Dit zet kernel-TLS uit voor programma's die het gebruiken, patchen heeft dus de voorkeur.</p>
+<p><a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html">The Hacker News</a></p>
+
+<h2>6. Microsoft: een supplychain-aanval met sporen van een AI-agent</h2>
+<p>Aanvallers braken in op de updateserver van SerDia, diagnosesoftware van de Duitse motorenmaker DEUTZ, en duwden via de updater malware die inloggegevens steelt. Volgens Microsoft begon het op 2 december, ging het op 3 december breed en raakte het meer dan duizend apparaten bij honderden bedrijven. Het script werd in minder dan twee uur zeven keer aangepast en opnieuw uitgerold. Het zocht naar browserwachtwoorden, SSH-sleutels, cloud- en ontwikkelaarsgegevens en VPN-configuratie.</p>
+<p>Microsoft denkt met lagere zekerheid dat een agentisch aanvalsframework erachter zat, mogelijk een afgeleide van ARTEX. De aanwijzingen zijn een oplopend ID-nummer in bestandsnamen, taakachtige namen als "probe" en "beacon" en een snelle revisiefrequentie van 8 tot 9 minuten. Microsoft zegt zelf dat dit niet bewijst dat een agent de operatie leidde, omdat meerdere partijen ARTEX gebruiken. Lees het dus als een hypothese.</p>
+<p>De maatregelen zijn algemeen bruikbaar. Het verwijderen van de payload maakt gestolen inloggegevens niet ongeldig, dus roteer sleutels en sessies. Herinstalleren haalt de persistentie niet weg. Voor jou: beperk wat een updater mag draaien op ontwikkelmachines, en bewaar geen wachtwoorden in de browser op gedeelde werkplekken.</p>
+<p><a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/">Microsoft</a></p>
+
+<h2>7. Lovable bouwt native iOS- en Android-apps met Expo en React Native</h2>
+<p>Lovable kan nu native mobiele apps genereren, gebouwd met Expo en React Native. Het omvat de app en de backend, accountopzet, testen op je eigen telefoon en indienen bij de app stores. De tool wijst op store-eisen tijdens het bouwen, en je kunt feedback van een reviewer terugplakken zodat de tool de afgekeurde punten oplost. Het geldt voor alle abonnementen en kost gewone credits. Tot het einde van het jaar is een eerste mobiele app gratis, tot 20 credits.</p>
+<p>TechCrunch merkt op dat veel nieuwe apps de reviewtijden in de stores kunnen vertragen, en noemt Replit en Rork als concurrenten. Hoe goed de indiening in de praktijk werkt, staat niet in het stuk.</p>
+<p>Voor jou is Expo dezelfde stack die je al gebruikt. Dat maakt het nuttig voor prototypes, waar je een klant of collega snel iets op een telefoon wilt laten zien. Verwacht daarna wel dezelfde opruimklus als bij elke gegenereerde codebase: navigatie, state en native modules nakijken voordat het productie wordt.</p>
+<p><strong>Probeer:</strong> genereer een kleine app van een bestaand idee en kijk wat er in de Expo-config, de dependency-lijst en de auth-opzet staat.</p>
+<p><a href="https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/">TechCrunch</a></p>
+
+<h2>8. Hugging Face tokenizers 1.0: tot 50 keer sneller</h2>
+<p>Hugging Face bracht tokenizers 1.0.0 uit. Het encoderen in één thread is tot 50 keer sneller dan versie 0.23, met per taal 4 tot 51 keer. Token-ID's zijn in 99,99 procent van de gevallen gelijk aan 0.23.3. De afwijkingen zitten in een paar bewuste plekken, zoals nieuwere Unicode-tabellen, en gaan vooral over zeldzame schriften bij BERT-achtige tokenizers. De Python-library is op Linux en macOS 2,1 keer kleiner, en er is een WebAssembly-build (<code>tokenizers-wasm</code>, onder 2 MB).</p>
+<p>Er zijn gaten. Er is nog geen trainings-API, en windowing en token-byte-offsets uit 0.23 zijn niet overgenomen. Daarom gebruikt transformers nog 0.23. Als je offsets gebruikt om in je RAG-pijplijn chunks terug te koppelen aan brontekst, wacht dan met upgraden.</p>
+<p><strong>Probeer:</strong> draai <code>pip install -U tokenizers</code> in een aparte omgeving en vergelijk de chunkgrenzen en de snelheid op je eigen corpus voordat je upgradet.</p>
+<p><a href="https://huggingface.co/blog/tokenizers-v1-release">Hugging Face</a></p>
+
+<h2>9. Anthropic: een Rust-SDK en spraak in de Claude-app</h2>
+<p>De Claude API heeft een Rust-SDK in publieke beta (<code>cargo add anthropic</code>). Hij heeft getypeerde requests en responses, streaming, gestructureerde output, retries, paginering en OpenTelemetry-tracing. Hij werkt met de Claude API, Bedrock, Claude Platform on AWS, Google Cloud en Microsoft Foundry. Vóór 1.0 kunnen minor releases breken. Het is relevant als je Rust-services hebt of tools schrijft waar Python te zwaar voor is.</p>
+<p>Daarnaast kreeg de Claude-app spraakfuncties. Dictaat werkt voor alle plannen in 60 talen. Taken starten met je stem is er voor Pro, Max, Ultra en Team, en Live Translate is een beta voor betaalde plannen op Android en iOS. Volgens Anthropic worden geen audio-opnames bewaard of voor training gebruikt, en neemt Claude geen schermafbeeldingen voor deze functie. Dat laatste is een uitspraak van het bedrijf.</p>
+<p><a href="https://claude.com/changelog/rust-sdk-for-claude-api">Anthropic</a> · <a href="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/">TechCrunch</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Cisco ASA en FTD: CVE-2026-131524 (CVSS 10,0) geeft zonder inloggen root via crafted HTTP-requests op de VPN-webserver. Actief misbruikt sinds november, CISA-deadline is 19 december, geen workaround. Controleer je build in Cisco's Software Checker. <a href="https://shiftdelete.net/en/cisco-asa-ftd-vpn-flaw-cve-2026-131524-exploited-cvss-10">ShiftDelete</a></li>
+<li>Meta's Muse Video 2 en Image 2 hebben prijzen: 0,08 dollar per seconde video en 0,01 dollar per afbeelding. Een licentie noemt de pagina niet. <a href="https://research.meta.ai/blog/muse-video2-and-image2">Meta</a></li>
+<li>Bex-aanval: ongetekende commits in de repo bex-co/bex lekten via CI-hooks cloud- en backupsleutels naar publieke GitHub Actions-logs. Controleer of je workflows secrets kunnen printen. <a href="https://socket.dev/blog/bex-compromise">Socket</a></li>
+<li>Transluce meldt dat externe onderzoekers geen toegang krijgen om chatbots te testen op effecten op geestelijke gezondheid en kinderen. Ze vragen om juridische en technische vrijstelling voor onafhankelijke testers. <a href="https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/">TechCrunch</a></li>
+<li>Rapid7 koppelt Metasploit aan Nvidia garak, zodat je AI-endpoints vanuit msfconsole kunt laten testen. Rapid7 zelf waarschuwt dat een enkel resultaat geen bewijs van risico is. <a href="https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak">Rapid7</a></li>
+<li>Vercel gebruikt sinds 4 december standaard ECDSA P-384 voor TLS-certificaten op custom domains, in plaats van RSA-2048. <a href="https://vercel.com/changelog/ecdsa-p-384-is-now-the-default-for-tls-certificates-on-vercel">Vercel</a></li>
+<li>Epoch AI gaf ongeveer 4,5 miljoen dollar uit aan een experiment met meer rekenkracht bij inferentie op open wiskundeproblemen. Zes problemen zonder eerder gepubliceerde oplossing werden opgelost. <a href="https://epoch.ai/publications/inference-scaling-research-mathematics">Epoch AI</a></li>
+<li>Een viral test beweert dat GPT-6.3 Astra een pincode kan raden door je te zien typen. De methodiek is niet openbaar gemaakt, dus neem het niet als feit. <a href="https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/">Android Authority</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
