@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – vrijdag 18 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – vrijdag 18 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – vrijdag 18 december</h1>
+<p>Vandaag in het kort: Google's Gemini Helium als goedkope werkpaard, twee inbraken waarbij CI-tokens en een nep-sollicitatie de ingang waren (1Password en Redis), een grote studie naar wat er na een gemergede agent-PR gebeurt, een A/B-test van Devin die laat zien waar benchmarks tekortschieten, de nieuwste stap in het Amerikaanse chipbeleid rond Nvidia en Huawei, Epoch's experiment met rekenkracht op wiskundeproblemen en TypeScript 7.1. Reuters en de Perplexity-site waren niet te openen, dus daar leun ik op samenvattingen van anderen.</p>
+
+<h2>1. Gemini Helium: vijf weken na Hydrogen alweer een nieuw standaardmodel</h2>
+<p>Google bracht Gemini Helium uit als opvolger van Hydrogen, dat pas een maand oud was. De prijs blijft gelijk: 1,50 dollar per miljoen invoertokens en 7,50 dollar per miljoen uitvoertokens. Helium is het nieuwe standaardmodel voor de Gemini-agent, beschikbaar in de app, de API en AI Studio. Betalende gebruikers krijgen het direct, gratis gebruikers via automatische modelkeuze. Google laat bovendien de versienummers in de naam vallen.</p>
+<p>Volgens de berichten over de Artificial Analysis-score haalt Helium op de hoogste denkstand 55 punten op de Intelligence Index, tegen 50 voor Hydrogen. The Decoder noemt dat gelijk aan Claude Opus 5.5, tegen ongeveer een derde van de kosten per taak. VentureBeat wijst er echter op dat Helium op die stand gemiddeld 166.000 uitvoertokens per taak gebruikt. Dat maakt het per afgeronde taak duurder dan de prijs per token doet vermoeden. Of Helium al op het publieke leaderboard staat, spreken de bronnen elkaar over tegen. De Google-pagina zelf kon ik niet lezen, dus deze cijfers komen uit de pers.</p>
+<p>Voor jou is het relevant als je een goedkoop model zoekt voor de lagen onder je agent: classificatie, samenvatten, tool-routing in een RAG-backend. Reken met kosten per taak, niet met prijs per token. Het tempo is ook een les op zich: pin je modelversies en houd een kleine eigen evaluatieset klaar, want de vervanger is zo uitgebracht.</p>
+<p><strong>Probeer:</strong> draai je eigen set van vijftig echte prompts door Helium en je huidige kleine model, en vergelijk totale tokens, kosten en kwaliteit per taak.</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google</a> · <a href="https://thenewstack.io/google-gemini-helium-model/">The New Stack</a> · <a href="https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/">The Decoder</a> · <a href="https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second">VentureBeat</a></p>
+
+<h2>2. 1Password: een nep-recruiter, een coding challenge en een malafide release</h2>
+<p>1Password publiceerde de analyse van een inbraak in november. Een aanvaller deed zich voor als recruiter en liet een ontwikkelaar op 14 november een "live coding challenge" draaien op een privécomputer. Daarmee kwam de aanvaller via SSH op een Linux-werkstation van het bedrijf, stal een OAuth-token van de CLI en kreeg daarmee een GitHub-token. Op 17 november werden private repositories gedownload. Op 19 november werd kwaadaardige code als release getagd en door de release-automatisering naar een productieservice gedeployd. Na 24 minuten was dat teruggedraaid.</p>
+<p>Blootgesteld zijn accountgegevens van een deel van de gebruikers in de Amerikaanse omgeving (namen, e-mailadressen, rechten, voorkeuren), inlogmetadata, verificatietokens uit sommige uitnodigings- en herstelmails en broncode. Volgens 1Password is er geen bewijs dat kluisdata is geraakt, omdat die versleuteld op het apparaat blijft. Dat is hun eigen conclusie.</p>
+<p>De zwakke plekken die ze zelf noemen zijn precies die van veel teams: een pad van een privéapparaat naar een zakelijk apparaat zonder volledige beveiligingstools, code die getagd kon worden zonder pull-requestreview en workflows op een niet-gereviewde branch die bij repository-secrets konden. Ze beperken nu tagging tot goedgekeurde automatisering, geven per job aparte publicatiegegevens uit en verplaatsen langlevende tokens naar beschermde omgevingen.</p>
+<p><strong>Probeer:</strong> controleer in je GitHub-organisatie wie tags mag aanmaken, welke workflows op branches zonder review secrets kunnen lezen, en welke langlevende tokens je CI nog gebruikt.</p>
+<p><a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">1Password</a></p>
+
+<h2>3. Redis: kwaadaardige workflows in negen repositories</h2>
+<p>Redis maakte bekend dat een aanvaller toegang kreeg tot interne systemen en GitHub. Op 13 december kwam hij binnen via een dienst voor testresultaten. Op 14 december injecteerde hij met gestolen sleutels en tokens kwaadaardige workflows in negen publieke en interne repositories. Die waren bedoeld om geheimen in joblogs en tijdelijke commits bloot te leggen. Aikido schrijft dat daar ook AWS- en EC2-sleutels bij konden zitten. Verder haalde de aanvaller 8,4 MB aan back-updata op uit 26 instapdatabases.</p>
+<p>Redis meldt geen aanwijzingen dat softwarepakketten of containerimages zijn aangepast en ziet geen verwijderde of gewijzigde data. Ze trekken tokens in, vernieuwen ondertekeningssleutels en gaan sleutelbeheer in Amazon KMS doen. Redis adviseert versies van vóór 14 december aan te houden en, als je uit hun eigen pakketrepository installeert, de ondertekeningssleutels handmatig bij te werken.</p>
+<p>Samen met het vorige item is het patroon duidelijk: de aanval gaat via CI en tokens, niet via het product. Lees je Redis in een Docker-image of apt-bron, pin dan op digest of versie en controleer wanneer je laatst hebt gebouwd.</p>
+<p><a href="https://www.scworld.com/brief/redis-reports-security-breach-involving-github-repositories-and-backup-data">SC Media</a></p>
+
+<h2>4. Studie: agent-PR's hebben vaker een fix nodig, maar vooral omdat ze groter zijn</h2>
+<p>Een ontwikkelaar volgde 84.589 gemergede pull requests uit 200 populaire publieke repositories (1.000+ sterren), gemerged tussen 1 september en 26 oktober. Van elke toegevoegde regel keek hij 28 dagen of die werd teruggedraaid of gerepareerd. Van de agent-PR's (66.767) bleek 13,7 procent een "slechte merge", tegen 7,0 procent van de menselijke (17.822). Terugdraaien kwam even vaak voor in beide groepen, 0,2 procent.</p>
+<p>Het grootste deel van het verschil komt door grootte. 29 procent van de agent-PR's had meer dan 500 gewijzigde regels, tegen 15 procent van de menselijke. Binnen dezelfde repository en dezelfde groottecategorie krimpt het verschil naar 1,1 procentpunt, en dat valt binnen de foutmarge. Menselijke review had geen meetbaar effect op de kans op een slechte merge. Groene CI hing wel samen met ongeveer twee slechte merges minder per honderd. In 79 procent van de gevallen was de fix zelf weer een agent-PR.</p>
+<p>De kanttekeningen zijn ernstig: het zijn verbanden, geen oorzaken. De defectlabels komen van twee AI-beoordelaars zonder menselijke controle, de agentgroep is vooral Claude Code, en de steekproef bestaat alleen uit populaire publieke projecten. Na handmatige controle bleef zo'n 42 tot 50 procent van de gemarkeerde merges een echt defect, dus de reële percentages liggen lager.</p>
+<p><strong>Probeer:</strong> zet in je eigen agentworkflow een grens op PR-grootte, bijvoorbeeld 300 regels, en merge nooit op rode of lopende CI. Dat is wat deze data het sterkst ondersteunt.</p>
+<p><a href="https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges">Siddhant Khare</a></p>
+
+<h2>5. Devin: Gemini 4 Neon en Opus 5.5 scoren gelijk, maar werken anders</h2>
+<p>Cognition liet Devin-sessies van niet-zakelijke gebruikers willekeurig naar Gemini 4 Neon sturen in plaats van naar Claude Opus 5.5, en vergeleek de uitkomsten met de metadata en een LLM-beoordelaar. Op coderingsbenchmarks scoren de modellen vergelijkbaar. Het aandeel PR's dat gemerged wordt en het aandeel mislukkingen waren gelijk. Neon liet wel minder klachten over te grote ingrepen zien (22,1 procent minder), minder klachten over onderlevering (17,3 procent), 7,5 procent minder correcties en 4,8 procent hogere taakvoltooiing.</p>
+<p>Opus is volgens dezelfde test beter in controleren en netjes werken. Het draaide lokale tests 28 procent vaker en liet pre-commit hooks in 12 van de 12 herhalingen automatisch lopen, tegen 3 voor Neon. Ook op frontend en UI-afwerking was Opus sterker. In een geval waar een reviewer een PR had goedgekeurd, mergede Opus die in 10 van 10 herhalingen zelf, terwijl Neon in 8 van 10 eerst vroeg. Na een aanpassing van de tekst van de merge-tool vroegen beide modellen eerst.</p>
+<p>Dit is een test van een leverancier met eigen product en de details komen van Cognition zelf. Toch is de les bruikbaar: de beschrijving van je tools en je instructiebestanden bepaalt veel van hoe een agent zich gedraagt, vaak meer dan de modelkeuze. Schrijf in je AGENTS.md of CLAUDE.md expliciet wat een agent niet zelfstandig mag doen, zoals mergen of deployen.</p>
+<p><a href="https://devin.ai/blog/neon-vs-opus">Cognition (Devin)</a></p>
+
+<h2>6. Chips: nieuwe exportstappen rond Nvidia, Megaspeed en Huawei</h2>
+<p>Eén dag na de Senaatshoorzitting over Nvidia en China zijn er meer berichten. Volgens koppen die Techmeme samenvat vroeg Nvidia AI-cloudaanbieders om vermoedelijke exportovertredingen te melden en hun klanten te controleren (CNBC), en zette de VS 47 entiteiten op de handelszwarte lijst, waaronder Megaspeed Indonesia (Reuters). Dat laatste kon ik niet bevestigen: bronnen die ik las over de lijst van 23 november noemen zeven Megaspeed-entiteiten in Singapore, Maleisië en Thailand. Ik kon Reuters niet openen. Neem het getal 47 dus als onbevestigd.</p>
+<p>Los daarvan meldt Reuters via Techmeme dat Huawei in 2027 meer dan 2 miljoen AI-chips wil leveren, maar dat sommige klanten zelf HBM-geheugen moeten regelen. Bain's Bridge Data Centres zou een contract in Maleisië met Zenlayer hebben beëindigd om aan de Amerikaanse regels te voldoen (Bloomberg, via Techmeme). Qualcomm bevestigde banenverlies omdat duurder geheugen de smartphoneverkoop drukt (Reuters, via Techmeme).</p>
+<p>De rode draad is geheugen: HBM en DRAM blijven de schaarse onderdelen, voor Chinese chipbouwers en voor smartphones. Voor jou betekent dat vooral dat GPU-huur en inference-prijzen onder druk blijven staan, ook als het modelaanbod goedkoper wordt.</p>
+<p><a href="https://www.techmeme.com">Techmeme</a> · <a href="https://aljazeera.com/economy/2026/11/24/us-adds-megaspeed-firm-at-centre-of-nvidia-scandal-to-export-control-list">Al Jazeera (lijst van 23 november)</a></p>
+
+<h2>7. Epoch AI: $4,5 miljoen aan rekenkracht op open wiskundeproblemen</h2>
+<p>Epoch AI gaf twee OpenAI-modellen, GPT-6 Astra en GPT-6.2 Astra, 32 keer het standaardbudget van 300 dollar per probleem op 68 open Erdős-problemen. Het experiment kostte ongeveer 4,5 miljoen dollar tegen API-prijzen. Zes problemen zonder eerder gepubliceerde oplossing werden opgelost, elk geverifieerd in Lean. In totaal zijn nu 26 van de 68 opgelost.</p>
+<p>Het opvallendste resultaat is dat de opbrengst van meer rekenkracht niet afvlakte bij lange trajecten en agent-zwermen: elke tienvoudige verhoging loste ongeveer evenveel extra problemen op als de vorige. Onafhankelijke pogingen vlakten wel af rond 1.500 tot 2.500 dollar per probleem. Een zwerm van 32 agents loste 25 procent op, even veel als één agent met hetzelfde budget. Tegelijk wint modelkwaliteit: één poging van GPT-6.2 Astra van 300 dollar loste meer op (12 procent) dan GPT-6 Astra met 9.600 dollar per probleem (maximaal 9 procent). De kosten voor hetzelfde probleem liepen 2 tot 10 keer uiteen.</p>
+<p>Voor een bouwer van agentsystemen is dit een nuttige datapunt: lange, goed gestuurde runs hebben meer zin dan vele losse pogingen, en een betere basismodelversie slaat brute kracht. Het gaat wel om wiskunde met een formele verificatie. Bij code zonder zo'n verificator geldt dit niet vanzelf.</p>
+<p><a href="https://epoch.ai/publications/inference-scaling-research-mathematics">Epoch AI</a></p>
+
+<h2>8. TypeScript 7.1: sneller, met nieuwe API en kans op typefouten</h2>
+<p>Microsoft bracht TypeScript 7.1 uit, de volgende stap in de nieuwe, snelle compiler. In hun benchmark daalde de <code>--noEmit</code>-tijd voor het project mui-docs van 19,1 naar 8,77 seconden, met ongeveer 49 procent minder geheugen. Andere projecten winnen minder. <code>--target es2026</code> is stabiel, met bibliotheeksteun voor onder meer <code>Array.fromAsync()</code> en <code>JSON.rawJSON()</code>. Ambient modules kunnen nu importattributen typeren, en <code>import source</code> geeft voor WebAssembly een <code>WebAssembly.Module</code>.</p>
+<p>Nieuw zijn ook losse API-ingangen (<code>typescript/sync</code>, <code>typescript/async</code> en andere) en "content mappers", waarmee Vue, Astro, Svelte en CSS Modules typecontrole in ingebedde formaten kunnen krijgen. Dat draait alleen met de vlag <code>--runExternalCode</code>. Er is ook een experimentele WebAssembly-build.</p>
+<p>Let op de twee risico's die Microsoft zelf noemt: wijzigingen in de DOM-types in <code>lib.d.ts</code> en strengere controle van distributieve conditionele typeparameters. In een Next.js- of Expo-project kan dat nieuwe fouten opleveren bij generieke hulpfuncties.</p>
+<p><strong>Probeer:</strong> update in een branch, draai <code>tsc --noEmit</code> en meet de tijd op je grootste project voor en na. Let op fouten in generieke utility-types.</p>
+<p><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/">Microsoft DevBlogs</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>OpenAI's GPT-Live, het audiomodel dat tegelijk luistert en praat, draait volgens VentureBeat in de ChatGPT-desktopapp en stuurt Codex-taken aan met je stem, voor betaalde abonnementen. Techmeme noemt vandaag "GPT-Live-1.2", maar die versie kon ik nergens bevestigen. <a href="https://venturebeat.com/orchestration/agentic-coding-goes-hands-free-as-openai-brings-gpt-lives-full-duplex-voice-control-to-codex-and-chatgpt-on-the-desktop">VentureBeat</a></li>
+<li>Claude for Outlook is algemeen beschikbaar op alle betaalde abonnementen, naast Excel, PowerPoint en Word. Zakelijke klanten krijgen onder meer auditlogs via de Compliance API en sleutels in eigen beheer. <a href="https://claude.com/resources/articles/claude-for-microsoft-365-enterprise">Anthropic</a></li>
+<li>Cognition neemt het beveiligingsbedrijf Zellic en het autonome systeem V12 over. V12 komt in Devin Security en Devin Red Teaming. Over prijs en voorwaarden staat niets op de pagina. <a href="https://cognition.com/blog/zellic-joining-cognition">Cognition</a></li>
+<li>Perplexity lanceerde "Perplexity for Engineering", een codeeragent voor lokale machines, servers en cloud. De pagina gaf mij een 403, dus ik ken alleen de samenvatting van TLDR. <a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering">Perplexity</a></li>
+<li>Meta bracht Muse Realtime Voice uit, een spraakmodel dat het gesprek gaande houdt terwijl een tekstmodel of je eigen agent op de achtergrond werkt. Dezelfde architectuur als bij Google en OpenAI deze week. <a href="https://research.meta.ai/blog/muse-realtime-voice">Meta</a></li>
+<li>Cloudflare schat dat 32 procent van de crawlverzoeken overbodig is en stelt voor om signalen over wijzigingen te delen. Handig als je eigen crawlers of RAG-ingest onnodig pagina's ophaalt. <a href="https://blog.cloudflare.com/crawler-waste-freshness">Cloudflare</a></li>
+<li>Zestien nagemaakte Solidity-extensies in Open VSX installeerden persistentie op drie besturingssystemen en lazen hun commandoserver uit een Ethereum-transactie. Controleer extensies in je editor op uitgever en downloads. <a href="https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/">Unit 42</a></li>
+<li>CERT Polska vond met AI-agents en een Codex CLI-plugin 44 CVE's in incident-responsetools zoals RT, MISP en nginx. <a href="https://cert.pl/en/posts/2026/12/csirt-bughunting">CERT Polska</a></li>
+<li>Go voegt post-quantumcryptografie toe aan TLS en de checksum-database, met merkbare extra CPU-kosten aan de clientkant. <a href="https://go.dev/blog/go-256ecc-pqc">Go blog</a></li>
+<li>Citizen Lab reconstrueerde BADFRIEND, een zero-click keten van zes logicafouten tegen WeChat op Android, toegeschreven aan Candiru. Het gaat om gerichte aanvallen, geen breed risico. <a href="https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/">Citizen Lab</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
