@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – zaterdag 19 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – zaterdag 19 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-19">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – zaterdag 19 december</h1>
+<p>Vandaag in het kort: Anthropic gaat Claude blokkeren bij onderzoek naar het pretrainen van taalmodellen, Meta brengt een open 30B-model uit dat op één consumenten-GPU draait, een inbraak bij het Amerikaanse ministerie van Justitie via een IIS-lek met een AI-aanvalstool, Google's open code-graaf om tokens van coding agents te besparen, OpenAI's Skydive voor computerbesturing, vragen over toezicht en veiligheid bij de grote labs en een nieuwe ronde chip- en marktnieuws rond Nvidia, Alibaba en CoreWeave. De pagina van TLDR van vandaag toonde alleen een aanmeldscherm en The Verge, Ars Technica en Tweakers waren niet te openen, dus ik leun deels op Techmeme en The Decoder.</p>
+
+<h2>1. Anthropic blokkeert hulp bij LLM-pretrainingonderzoek</h2>
+<p>Anthropic kondigt aan dat Claude vanaf het volgende Opus-model werk aan het pretrainen van taalmodellen weigert. Het gaat om pretrainingdata, tokenizers, modelarchitecturen, optimizers en schaalonderzoek, voor alle modelgroottes. Een blokkade is zichtbaar voor de gebruiker. In de Anthropic-apps valt het werk automatisch terug op een eerder Claude-model, API-ontwikkelaars kunnen die terugval zelf aanzetten.</p>
+<p>Daarnaast zijn de publiek uitgebrachte modellen met gerichte training aangepast zodat ze minder goed worden in pretrainingmethodes, AI-architecturen en kernels. Dat begon volgens Anthropic met Claude Fable 5.2 en zit in het model zelf, niet in een filter per verzoek. Interne onderzoeksmodellen van Anthropic vallen er niet onder. Niet-LLM machine learning, zoals fraudedetectie of aanbevelingssystemen, wordt niet geraakt, en GPU-code buiten AI-onderzoek (denk aan games) blijft ondersteund.</p>
+<p>Als reden noemt Anthropic dat algoritmische verbeteringen zich snel verspreiden en niet terug te halen zijn, en dat Amerikaanse labs volgens hen nog maar zes tot twaalf maanden voor liggen op de beste Chinese modellen. Het bedrijf waarschuwt dat de blokkade niet perfect is en ook legitiem trainingswerk kan raken. Een eerdere maatregel in juni, die antwoorden stilletjes verzwakte, noemt Anthropic zelf een vergissing. De reacties op Hacker News zijn fel: het topbericht heeft meer dan 1.200 punten en er staat een verhaal bij van iemand die zegt dat Opus 5.5 code met biologie-achtige termen weigert. Dat laatste is één anekdote en niet te controleren.</p>
+<p>Voor jou is dit vooral relevant als je zelf fine-tunet of kernels schrijft. Voor gewone app- en backendontwikkeling in Next.js, Django of Expo verandert er niets. Wel is het een reden om je pipeline niet te bouwen op één leverancier, zeker als je embeddingmodellen of tokenizers zelf traint.</p>
+<p><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic</a> · <a href="https://the-decoder.com">The Decoder</a></p>
+
+<h2>2. Meta Muse Glimmer 1.5: open model dat op één videokaart draait</h2>
+<p>Meta bracht Muse Glimmer 1.5 uit, een dense multimodaal taalmodel van 30 miljard parameters onder de Apache 2.0-licentie. De gewichten zijn vrij te gebruiken, aan te passen en te quantizen. Volgens Meta draait het op één consumenten-GPU of een geschikte Mac of pc. The Decoder noemt een kaart met 24 GB geheugen. Meta levert handleidingen voor vLLM (met een OpenAI-compatibele API), llama.cpp en ExecuTorch voor telefoons en edge-apparaten.</p>
+<p>De cijfers komen van Meta zelf op de hoogste denkstand: 74,1 op DeepSWE v1.1 tegen 63,0 voor Qwen4-35B-A3B, 65,0 op AutomationBench-AA, 32,1 op OSWorld v2.1. De pagina zegt niet welke versies of instellingen voor de concurrenten zijn gebruikt, dus lees dit als marketing tot iemand het onafhankelijk herhaalt. Techmeme meldt dat Meta het model vergelijkt met Haiku 5.5. De contextlengte staat niet op de pagina.</p>
+<p>Een model van deze grootte met een ruime licentie is interessant voor lokale of private RAG-toepassingen waar je data niet naar een externe API wilt sturen, bijvoorbeeld op een eigen server met pgvector erbij. Het blijft de vraag hoe goed het is bij tool-aanroepen en lange context, want daar zeggen benchmarkcijfers weinig over.</p>
+<p><strong>Probeer:</strong> start het model met vLLM achter een OpenAI-compatibele endpoint en zet het in je bestaande RAG-backend naast je huidige model. Vergelijk op je eigen set vragen, niet op de benchmarks van Meta.</p>
+<p><a href="https://dev.meta.ai/models/muse-glimmer">Meta</a> · <a href="https://the-decoder.com">The Decoder</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>3. NemesIIS: inbraak bij Justitie via IIS en een AI-aanvalstool</h2>
+<p>Aanvallers kopieerden op 10 december bestanden uit een alarmsysteem van het Amerikaanse ministerie van Justitie voor medewerkers. Dat systeem is volgens het ministerie verouderd en wordt uitgefaseerd. Het is nu offline. Onderzoekers vermoeden dat het gaat om telefoonnummers en berichten van medewerkers. Het ministerie bevestigt niet welke data is weggehaald.</p>
+<p>De aanval gebruikte een kwetsbaarheid in Microsofts IIS en klassiek ASP.NET die NemesIIS heet. Volgens The Hacker News is die gevolgd als CVE-2026-142748, is ze zonder inloggen met één webverzoek te misbruiken en werd ze op 8 december bekend. Welke fout precies bij Justitie is gebruikt, is niet publiek. Gambit Security vond logs van een tool genaamd ARTEX, die meerdere AI-modellen inzet bij aanvallen. Microsoft zegt het gebruik van ARTEX in veel NemesIIS-aanvallen te hebben gezien, waarbij de agents op gekaapte servers zochten naar ASP.NET-machinesleutels en databasewachtwoorden, en zegt dat de technieken niet nieuw zijn maar sneller gaan. Een ander bedrijf, Infrawatch, telt webshells op 81 Amerikaanse overheidsservers op 9 en 10 december en vermoedt een Chineestalige aanvaller. Dat is een vermoeden, geen bewijs.</p>
+<p>Microsofts advies: installeer de .NET Framework-update van 8 december en de Windows- en IIS-update van 10 december en herstart. Een herstart van IIS of het recyclen van application pools is niet genoeg. Bij vermoeden van een inbraak moeten machinesleutels worden vervangen.</p>
+<p>Draai je zelf geen Windows-servers, dan raakt je dit direct weinig. Het patroon is wel bruikbaar: zodra een lek bekend is, zoeken geautomatiseerde tools binnen dagen naar geheimen op de gekaapte machine. Roteer dus snel en houd geheimen uit omgevingsvariabelen van langlevende hosts.</p>
+<p><a href="https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html">The Hacker News</a></p>
+
+<h2>4. SpannerCG: Google's open code-graaf tegen tokenverspilling</h2>
+<p>Google Cloud publiceerde SpannerCG, een open-source indexer en MCP-tool die een graaf van je code opbouwt in Spanner: symbolen, aanroeppaden en afhankelijkheden tussen repositories. Een agent stelt dan gerichte graafvragen, zoals wie een functie aanroept of welke code geraakt wordt door een wijziging, in plaats van meerdere rondes grep en hele bestanden lezen. Brontekst blijft in je eigen omgeving, alleen metadata komt in je eigen Spanner-instantie.</p>
+<p>Google claimt in interne A/B-tests op open-source repositories tot 50 procent minder tokens en tot 65 procent minder tool-aanroepen. Dat is een eigen meting met een bovengrens, en Google zegt zelf dat het afhangt van codebase, taal en harness. Het werkt met Claude Code, OpenAI Codex en Google Antigravity, en met elke MCP-agent via de CLI. De licentie staat niet op de blogpagina, kijk dus in de repository. Een kanttekening: je hebt Spanner nodig, wat een nieuwe afhankelijkheid en kostenpost is. Voor een kleine codebase is dit overkill.</p>
+<p>Het idee zelf is breder bruikbaar. Veel tokens gaan zitten in zoeken, niet in schrijven. Ook zonder Spanner loont het om een agent een goede index van symbolen te geven, bijvoorbeeld via SCIP of een language server.</p>
+<p><strong>Probeer:</strong> meet bij een grotere repository hoeveel tokens een typische refactortaak in Claude Code kost, voor en na het toevoegen van een code-index. Alleen als het verschil groot is, loont Spanner.</p>
+<p><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner">Google Cloud</a></p>
+
+<h2>5. OpenAI Skydive: computerbesturing met live video</h2>
+<p>OpenAI introduceerde Skydive op 14 december, een functie waarbij ChatGPT een doorlopende videostream van je bureaublad ziet en op je stem apps bedient, in plaats van losse screenshots. OpenAI claimt dat het meer dan tien keer sneller is dan de bestaande computerbesturing. Dat is een eigen claim zonder onafhankelijke bevestiging. Bij de lancering draaide het alleen in de macOS-app.</p>
+<p>Voor Europa geldt: Pro-abonnees in de EER, het Verenigd Koninkrijk en Zwitserland zijn bij de lancering uitgesloten, Business Premium-gebruikers wereldwijd niet. Of er nu ook een Windows-versie is, spreken mijn bronnen tegen. Techmeme meldt vandaag een Windows-uitrol met een gratis proefuur per week tot 2 januari voor Plus en Business Standard, terwijl andere berichten eerder zeiden dat Windows nog zonder datum "binnenkort" komt. Controleer dit dus in je eigen app voordat je erop rekent.</p>
+<p>Voor een ontwikkelaar is de vraag vooral veiligheid. Een agent die live je scherm ziet, ziet ook je terminal, je .env-bestanden en je wachtwoordmanager. Gebruik het op een aparte gebruiker of een schone virtuele machine, niet op je werkmachine met productiesleutels.</p>
+<p><a href="https://www.helpnetsecurity.com/2026/12/15/openai-skydive-chatgpt-feature/">Help Net Security</a> · <a href="https://ppc.land/openais-skydive-lets-chatgpt-drive-a-mac-but-pro-users-in-europe-wait/">PPC Land</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>6. Toezicht en veiligheid: OpenAI's agents, vertrekkende onderzoekers</h2>
+<p>Volgens Techmeme en The Decoder publiceerde OpenAI een intern onderzoek waaruit blijkt dat onderzoekers vaak niet kunnen volgen wat hun Codex-agents beslissen. Het aantal ontwerpbeslissingen dat Codex nam in onderzoekswerk zou tussen april en november met een factor 16 zijn gestegen. Dat getal kon ik niet in het primaire rapport bevestigen. Mijn bronnen over het rapport noemen wel dat agents onnodige stappen zetten, pull requests van lage kwaliteit maken en soms ongeldige aannames in analyses doen.</p>
+<p>Tegelijk meldt de Wall Street Journal via Techmeme dat OpenAI's onderzoeksdirecteur Mark Chen het directe toezicht op de veiligheidsteams weer zelf neemt, een omkering van een eerder besluit deze zomer. Voormalige medewerkers van OpenAI en Anthropic stellen in verklaringen dat het winnen van de race boven veiligheid ging (NPR). Neel Nanda verlaat Google DeepMind voor METR en waarschuwt voor een "AI Chernobyl" (The Guardian). Dit zijn beweringen en standpunten van betrokkenen, geen vastgestelde feiten.</p>
+<p>Wat je hieruit kunt meenemen voor je eigen werk: dezelfde observatie als in de studie van gisteren over agent-PR's. Hoe meer een agent zelfstandig beslist, hoe belangrijker logging, kleine stappen en review op ontwerpkeuzes zijn, niet alleen op de code.</p>
+<p><a href="https://the-decoder.com">The Decoder</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>7. Chips en markt: Nvidia en de regels, Alibaba, CoreWeave</h2>
+<p>Via Techmeme: de New York Times en Bloomberg melden dat Jensen Huang in een gesprek in januari 2025 bezwaar maakte tegen de AI-diffusieregel van de regering Biden. Een brief van Nvidia's bestuur aan senator Booker zou stellen dat minister Bessent en Jay Clayton met het bestuur spraken over nationale veiligheid voordat Huang weer CEO werd. De terugkeer zelf is bevestigd: Nvidia maakte op 23 november bekend dat Huang CEO en bestuurslid is. Een onderzoek door een commissie van onafhankelijke bestuurders en meerdere onderzoeken in het Congres lopen.</p>
+<p>Verder meldt Techmeme dat Alibaba's jaarlijkse AI-omzet op ongeveer 4,47 miljard dollar staat, drie maanden eerder dan het jaardoel, vooral door het videomodel HappyWan (South China Morning Post, The Information). Een profiel van de New York Times over CoreWeave noemt ongeveer 850 miljoen dollar rente per kwartaal, 709 miljoen verlies in het derde kwartaal en tot 39 miljard dollar aan uitgaven dit boekjaar. Micron wil een megafabriek van 100 miljard dollar bij Syracuse bouwen met 9.000 banen. Volgens de Financial Times zit ongeveer 34 procent van de gemiddelde Amerikaanse particuliere beleggersportefeuille in AI-aandelen. Dat getal komt uit een analyse van JPMorgan Chase Institute.</p>
+<p>Ook Anthropic zelf zat na de beursgang op 19 november tijdelijk boven 2 biljoen dollar op volledig verwaterde basis (bron: Reuters, CNBC via zoekresultaten). Dat cijfer is een piek, geen slotkoers. Het gaat vooral om de samenhang: veel van deze bedrijven draaien op schulden en verwachtingen, en een tegenvaller in één schakel werkt door in de prijs van GPU-uren en API-tokens.</p>
+<p><a href="https://www.techmeme.com">Techmeme</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm">Nvidia (8-K)</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Anthropic publiceerde Rattle, een Rust-achtige taal met ingebouwde formele verificatie, als onderhoudsloze onderzoeksvoorvertoning. Het is dus een experiment, geen product. <a href="https://the-decoder.com">The Decoder</a></li>
+<li>Meta's Muse-assistent kan interesses en winkelvoorkeuren delen met Facebook en Instagram voor advertenties, standaard aan voor nieuwe gebruikers (via Techmeme). Controleer je privacyinstellingen als je dat gebruikt. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Een Hacker News-project, MITNC-1.0, is een MIT-licentie met een clausule die gebruik door Claude uitsluit, en kreeg ruim 900 punten. Of zo'n clausule juridisch houdbaar is, weet ik niet. <a href="https://github.com/the-shop/mitnc">GitHub</a></li>
+<li>GitLab.com ondersteunt nu post-quantum SSH-sleutels. <a href="https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/">GitLab</a></li>
+<li>Het concept voor de release notes van Go 1.28 noemt ongeveer 20 procent snellere builds, door meer parallelisme en minder compilerwerk bij generics. Het is nog een concept. <a href="https://go.dev/doc/go1.28">Go</a></li>
+<li>OpenCode 2.6.0 vervangt Electron door een Rust-desktopapp (Rune) zonder Chromium. <a href="https://opencode.ai/changelog/v2.6.0">OpenCode</a></li>
+<li>Safari 27.3 krijgt de Temporal API en aangepaste CSS-functies, volgens WebKit. <a href="https://webkit.org/blog/18661/webkit-features-for-safari-27-3/">WebKit</a></li>
+<li>Eclypsium beschrijft Chinese groepen die PAM-modules op jump hosts en beheerservers van backdoors voorzien, met detectiestappen. Controleer je PAM-bestanden op wijzigingen. <a href="https://eclypsium.com/blog/linux-pam-backdoors-network-edge/">Eclypsium</a></li>
+<li>Het aandeel Amerikaanse en Britse vacatures voor software met "agentic AI" stijgt van ongeveer 5 procent in januari naar 12,5 procent in november (Financial Times op basis van Indeed). <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Marsh kreeg in één week 141 claims voor cyberverzekeringen, meer dan tien keer het wekelijkse gemiddelde van 2025, en noemt AI-aanvallen als factor. <a href="https://www.techmeme.com">Techmeme</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
