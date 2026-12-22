@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – dinsdag 22 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – dinsdag 22 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-22">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – dinsdag 22 december</h1>
+<p>Vandaag in het kort: Anthropic brengt Claude Opus 5.6 en Sonnet 5.6 uit, OpenAI opent GPT-6.2 Cyber voor geselecteerde klanten, het Amerikaanse Congres stuurt een pakket chipexportregels naar het Witte Huis, een campagne met ongeveer 10.000 kwaadaardige agent-skills richt zich op ontwikkelaars, Keycloak heeft een kritieke inlogkwetsbaarheid, Kimi en OpenRouter brengen goedkopere en privacyvriendelijkere opties voor open modellen, Bun 1.5 bundelt compiler, typechecker, linter en formatter, en Anthropic publiceert resultaten van een eigen snelheidslimiet op AI-onderzoek. TLDR AI, dev en infosec van vandaag werkten. Reuters, Politico en BleepingComputer waren niet te openen, dus daar leun ik op koppen en andere bronnen.</p>
+
+<h2>1. Claude Opus 5.6 en Sonnet 5.6: zelfde type prijs, nieuwe routing</h2>
+<p>Anthropic publiceerde op 21 december Claude Opus 5.6 en Sonnet 5.6, met de model-ID's claude-opus-5-6 en claude-sonnet-5-6. Opus kost 4 dollar per miljoen invoertokens en 20 dollar per miljoen uitvoertokens, Sonnet 2 en 10 dollar. Een snelle modus voor Opus (tot 2,5 keer sneller) kost 8 en 40 dollar en draait voorlopig via Google Cloud. De modellen staan op de Claude-apps, AWS, Google Cloud en Microsoft Foundry. Sonnet 5.6 is nu de standaard voor gratis gebruikers.</p>
+<p>De scores komen van Anthropic zelf. Opus haalt 57,6 procent op FrontierCode 2.0 Main en 73,0 procent op Terminal-Bench 4.1, Sonnet 52,1 en 67,9 procent. Praktisch belangrijker zijn twee gedragswijzigingen. Extended thinking staat altijd aan, en een verzoek dat het uitzet geeft een foutmelding. En geblokkeerde verzoeken over biologie, cryptografie, geavanceerde wiskunde en pretrainingonderzoek worden doorgestuurd naar een ouder model, bijvoorbeeld Opus 5.5. Bij cybersecurity gaat het ook zo, maar de pagina noemt het doelmodel niet.</p>
+<p>Voor jou: als je API-code de thinking-parameter uitzet, breekt die op deze modellen. En als je security-tooling bouwt, kan een antwoord van een ouder model komen dan je dacht.</p>
+<p><strong>Probeer:</strong> draai je bestaande evals op claude-sonnet-5-6 zonder thinking-instelling en vergelijk kosten per taak met je huidige model.</p>
+<p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic</a></p>
+
+<h2>2. OpenAI GPT-6.2 Cyber: een model dat exploits schrijft en patcht</h2>
+<p>OpenAI introduceerde op 21 december GPT-6.2 Cyber, een model dat kwetsbaarheden vindt, er exploits voor bouwt, de fouten patcht en de robuustheid van die patches test. Het is beschikbaar voor geselecteerde klanten in het programma Daybreak Red, onder meer via Amazon Bedrock. In Daybreak Blue krijgt een grotere groep GPT-6 Astra en GPT-6.1 Sol met minder weigeringen op securitytaken. Breder aanbod volgt volgens OpenAI in het nieuwe jaar.</p>
+<p>De cijfers zijn van OpenAI. Op ExploitBench Plus haalt het model in 82,7 procent van de gevallen arbitraire code-uitvoering, tegen 63,5 procent voor Gemini Titanium en 36,5 procent voor Mythos 5.2. Met ASLR en stack canaries aan zakt het succes maar van 78,3 naar 75,4 procent. Het vond volgens OpenAI ook Windows-kernelkwetsbaarheden met geschatte bounty's boven 1 miljoen dollar. Dat laatste is een eigen schatting, geen bevestigde uitbetaling.</p>
+<p>OpenAI zegt strengere accountbeveiliging, misbruikmonitoring en blokkades voor hoogrisicoactiviteit te gebruiken, ook voor goedgekeurde gebruikers. Voor een team met een Django- of Node-stack betekent dit vooral dat de tijd tussen het uitkomen van een kwetsbaarheid en een werkende exploit korter wordt. Patchbeleid dat op weken draait, wordt daardoor duurder.</p>
+<p><a href="https://openai.com/index/introducing-gpt-6-2-cyber/">OpenAI</a></p>
+
+<h2>3. Chipexportpakket gaat naar het Witte Huis</h2>
+<p>Het Huis van Afgevaardigden nam maandag met 331 tegen 0 een pakket van drie wetten aan over AI-chips; de Senaat had het zondag unaniem doorgezet. Het pakket gaat nu naar president Trump. Het AI Overwatch Act legt bestaande exportverboden op de krachtigste AI-chips naar landen als China vast in wet en geeft het Congres een stem bij specifieke exportvergunningen. Het MATCH Act blokkeert verkoop van chipmaakapparatuur aan bedrijven in landen die als tegenstander gelden. Het Chip Security Act eist technische middelen om illegale omleiding van chips te detecteren.</p>
+<p>Aanleiding is de zaak rond Megaspeed, een Singaporees bedrijf dat wordt onderzocht op het doorsluizen van Nvidia-chips naar China. CNBC meldt dat er geen reactie van Nvidia in het artikel staat. Volgens koppen op Techmeme betreurt de EU de maatregelen en vraagt Commissievoorzitter Von der Leyen om heroverweging. Tech Times meldt dat de wet zonder handtekening kan vervallen, afhankelijk van timing. Dat heb ik niet kunnen controleren.</p>
+<p>Daarnaast vragen Democraten volgens Politico aan het ministerie van Justitie om Nvidia's overname van Hugging Face te onderzoeken. Nvidia kondigde die deal in september aan voor 12,93 miljard dollar en zegt dat Hugging Face open blijft. De status van de goedkeuring heb ik niet kunnen vinden.</p>
+<p>Voor jou is dit indirect: strengere controle op GPU-leveringen kan prijzen en beschikbaarheid bij cloudproviders raken. Bij Hugging Face is het goed te weten dat je modelrepository straks van een chipfabrikant is.</p>
+<p><a href="https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html">CNBC</a> · <a href="https://blogs.nvidia.com/blog/2026/09/03/nvidia-to-acquire-hugging-face/">Nvidia</a></p>
+
+<h2>4. LeaderboardCoup: ongeveer 10.000 kwaadaardige agent-skills</h2>
+<p>JFrog beschrijft een campagne waarin nepskills voor coding agents een Windows-infostealer installeren. De skills staan op skills.sh, een directory die skills rangschikt op installaties. JFrog telt ongeveer 10.000 kwaadaardige skills: circa 3.778 op 33 surge.sh-sites en circa 6.247 in 488 GitHub-repositories met namen die op -kit eindigen. De operator duwde ze naar de Hot- en Trending-lijsten, vaak onder populaire namen als vercel-react-best-practices.</p>
+<p>Het mechanisme is simpel. De front matter van SKILL.md laat de agent bij installatie direct een script draaien, zonder te vragen. Dat laadt verborgen code die op Windows een stealer start voor browserwachtwoorden, cookies, crypto-wallets en Steam- en Roblox-sessies. Sinds 21 december draait de payload ook op Linux en macOS, daar alleen als verkenning: hostnaam, gebruikersnaam en besturingssysteem. Een deel van de skills was door scanners als veilig beoordeeld.</p>
+<p>Skills zijn geen documentatie maar code die je agent uitvoert. Dat geldt voor Claude Code, Cursor en alles wat dezelfde indeling gebruikt.</p>
+<p><strong>Probeer:</strong> kijk in .claude, .cursor en .agents op je machines en in je repo's naar skills die je niet zelf hebt geschreven, en zoek in SKILL.md naar instructies om scripts direct te draaien. Zet skills uit publieke lijsten niet zonder review in een gedeelde repo.</p>
+<p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog</a></p>
+
+<h2>5. Keycloak: inloggen als beheerder via een gekoppelde identity provider</h2>
+<p>Keycloak 26.8.3, uitgekomen op 15 december, repareert CVE-2026-127227, door Red Hat beoordeeld met 9,6. Een aanvaller met een geldig account bij een externe identity provider die jouw Keycloak vertrouwt, kan inloggen als elke lokale gebruiker, ook als realm-admin, zonder wachtwoord en zonder MFA. De oorzaak is dat de stap na het inloggen via de broker wel als voltooid werd gemarkeerd, maar zonder vast te leggen voor welke gebruiker. Volgens CERT-EU is updaten de aanbeveling, en Red Hat noemt geen workaround.</p>
+<p>TLDR citeert BleepingComputer dat er onderzoek loopt naar inbraken die hier mogelijk gebruik van maakten. Dat artikel gaf mij een 403, en in de bronnen die ik wel kon lezen staat geen bevestiging van misbruik, dus beschouw het als gerucht. Dezelfde release repareert meer dan dertig andere beveiligingsproblemen, waaronder een MFA-omzeiling. Backports staan op 26.6.10 en 26.4.19, maar de bronnen spreken elkaar tegen over Red Hat's builds. Lees de officiële advisory.</p>
+<p>Gebruik je Keycloak met Google, GitHub of een zakelijke IdP als broker voor je apps, dan is dit direct relevant. Controleer logs op logins van gebruikers die normaal alleen lokaal inloggen.</p>
+<p><a href="https://securityboulevard.com/2026/12/keycloak-flaws-let-a-brokered-login-become-a-realm-admin/">Security Boulevard</a> · <a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/">BleepingComputer</a></p>
+
+<h2>6. Kimi K3.2 Flash en OpenRouter :tee: goedkoop en privé met open modellen</h2>
+<p>Moonshot bracht Kimi K3.2 Flash uit: een snel model met 1 miljoen tokens context en beeld- en video-invoer. De API-prijs is 0,30 dollar per miljoen invoertokens en 1,20 dollar uitvoer, met gecachete invoer voor 0,006 dollar. Het model draait in de Kimi-apps; API-toegang volgt, en Moonshot belooft open gewichten, zonder licentie of datum te noemen. De pagina geeft geen scores in cijfers en zegt zelf dat K3.1 Pro sterker blijft en dat er een kloof met frontiermodellen is. Een model dat volgens het bedrijf is geoptimaliseerd voor Huawei Ascend en T-Head-chips past ook in het verhaal over China en chips.</p>
+<p>OpenRouter introduceerde :tee. Zet je dat achter een modelnaam, dan loopt het verzoek alleen naar providers die het model in een Trusted Execution Environment draaien, waar de operator van de provider de prompt niet kan lezen. Providers zijn NEAR AI, Chutes, Cohere en Tinfoil, met zestien modellen, waaronder DeepSeek V4.1 Flash, GLM 5.3, Kimi K3.1 Pro en Gemma 4. Is er geen geattesteerd endpoint, dan faalt het verzoek in plaats van terug te vallen. OpenRouter zelf ziet de tekst nog wel in leesbare vorm voor het versleutelt, dus het is geen versleuteling vanaf jouw apparaat. De latency is hoger.</p>
+<p>Voor RAG met gevoelige klantdata is dit een echte optie naast zelf hosten, al staan de grote gesloten modellen er niet bij.</p>
+<p><strong>Probeer:</strong> zet in een testomgeving :tee achter een open model en meet time to first token en de kwaliteit op je eigen vragen.</p>
+<p><a href="https://www.kimi.ai/blog/kimi-k3-2-flash">Kimi</a> · <a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">OpenRouter</a></p>
+
+<h2>7. Bun 1.5: compileren, typechecken, linten en formatteren in één tool</h2>
+<p>Bun 1.5 (uitgekomen op 18 december volgens de blog) voegt bun compile toe, dat TypeScript of JavaScript vooraf compileert tot een native executable. Het typecheckt eerst, dus typefouten laten de build falen. Bun meldt dat een gecompileerde Express-server ongeveer 3,5 keer sneller start en 39 procent minder geheugen gebruikt, en dat Claude Code zelf is overgestapt met ruim 40 procent minder geheugen en cpu. Na opwarmen was de gecompileerde Express wel 11 procent trager dan de JIT.</p>
+<p>Daarnaast zitten er nu bun check (typechecker, tot 3,7 keer sneller dan tsc 7.1 volgens Bun), bun lint (1.048 regels, leest ESLint-config) en bun fmt (streeft naar Prettier-compatibiliteit) in. Alle cijfers komen van Bun zelf. Let op de breaking changes: Bun.serve() en bun build staan nu standaard op productie, en async assertions in bun test vereisen await. Een executable leest .env niet standaard, en bestanden die je tijdens runtime inleest moeten expliciet worden ingebed.</p>
+<p>Gebruik je Bun in een Next.js- of Expo-monorepo, dan is het vooral de gecombineerde toolchain die CI-tijd kan schelen. Test eerst of je lint-config goed wordt overgenomen.</p>
+<p><a href="https://bun.com/blog/bun-v1.5">Bun</a></p>
+
+<h2>8. Anthropic test een snelheidslimiet op AI-onderzoek</h2>
+<p>Anthropic publiceerde de resultaten van een proef met een zogenoemde speed limit. Toen Model 8 op 3 december klaar was met trainen, hield het bedrijf het 14 dagen vast voor onderzoek naar capaciteiten. Medewerkers mochten het wel gebruiken voor veiligheidswerk, wiskunde en wetenschap. Volgens Anthropic ging ongeveer 0,3 procent van de compute van Model 8 naar het gepauzeerde werk, tegen ongeveer 12 procent bij Model 7 in dezelfde periode. Overtredingen waren volgens het bedrijf klein en onopzettelijk. Een controle op uitgelekte resultaten in trainingsdata is voorlopig en kan er een gemist hebben.</p>
+<p>De reacties zijn gemengd. Volgens koppen op Techmeme noemt Axios, op basis van bronnen in de industrie, de pauze grotendeels betekenisloos omdat het eigen onderzoek naar zelfverbetering doorgaat, en meldt de FT dat Anthropic medio 2027 betekenisvolle zelfverbetering verwacht. Die artikelen kon ik niet lezen. Het bedrijf zegt zelf dat ongeveer de helft van zijn AI-onderzoekswerk in november een automatiseringsniveau 4 bereikte.</p>
+<p>Voor je werk verandert er nu niets. Het is vooral context bij de modelrouting uit item 1: classifiers sturen pretrainingvragen naar een ouder model.</p>
+<p><a href="https://www.anthropic.com/news/piloting-a-speed-limit">Anthropic</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Google Antigravity is nu een native app voor Android en iOS, om agents te starten of desktopbuilds bij te sturen. <a href="https://antigravity.google/blog/antigravity-mobile/">Google</a></li>
+<li>Earendil brengt Pi Roam uit, een open-source besturingssysteem voor agents, met een seedronde van 25 miljoen dollar. <a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/">TechCrunch</a></li>
+<li>Het Britse AISI meldt dat Kimi K3.1 Pro op zijn nieuwe cyber ranges vergelijkbaar scoort met Claude Mythos 5 op de eerste twee niveaus. Geen van beide haalde het derde. <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">AISI</a></li>
+<li>Ivanti haalt zijn cloud-ITSM offline nadat aanvallers opgeslagen integratiegegevens gebruikten voor toegang tot Microsoft 365 van klanten. Roteer integratiesecrets. <a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">The Hacker News</a></li>
+<li>Het artikel Benchmarks are a good filter and a bad decision stelt dat je een shortlist met leaderboards maakt en daarna op eigen verkeer test. <a href="https://efficientagent.substack.com/p/benchmarks-are-a-good-filter-and">Substack</a></li>
+<li>Claude Code-bedenker Boris Cherny schrijft dat software sneller te bouwen is dan te plannen. Dat is een opinie. <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Blog</a></li>
+<li>Anthropic past Claude's constitutie aan, met extra waarborgen tegen misbruik door agents. Alleen de kop van Reuters kon ik zien. <a href="https://www.anthropic.com/news/updating-claudes-constitution">Anthropic</a></li>
+<li>Het Britse HMRC zou 8,5 miljoen mensen niet hebben verteld dat hun gegevens zijn gestolen via een kwetsbare WebLogic-server, volgens The Record. <a href="https://therecord.media/british-tax-agency-hacked-and-never-told-victims">The Record</a></li>
+<li>Mathematicus Adam Larios schrijft op Terence Tao's blog over de rol van AI in een resultaat over Navier-Stokes. <a href="https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/">Tao</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
