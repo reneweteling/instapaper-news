@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – woensdag 23 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – woensdag 23 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – woensdag 23 december</h1>
+<p>Vandaag in het kort: de Amerikaanse chipwet krijgt tegenwind van Trump, ASML en China, Cloudflare ziet een enorme toename van aanvallen door autonome agents, een gekaapte pymilvus-release op PyPI faalde door eigen bugs, een audit van zes AI-bouwplatforms laat zien dat bijna geen app productieklaar is, laptopmodellen lopen ongeveer elf maanden achter op de top, Mistral start een wetenschapsteam, OpenRouter en Fireworks maken privacy en goedkope inference concreter, en METR vindt gaten in het toezicht op Anthropics interne agents. Reuters, Ars Technica, Bloomberg en WSJ waren niet te openen, dus daar leun ik op koppen via Techmeme en op CNBC.</p>
+
+<h2>1. Chipwet: Trump twijfelt, ASML gaat lobbyen, China overweegt tegenmaatregelen</h2>
+<p>Het Amerikaanse pakket met chipexportwetten, gisteren in deze digest nog onderweg naar het Witte Huis, krijgt nu zichtbaar tegenstand. Volgens een kop van de Wall Street Journal zegt Trump dat de wet de chipindustrie flink kan raken. Gevraagd of hij tekent, antwoordde hij "We'll see". Beide Kamers namen het pakket unaniem aan. Wordt het wet, via handtekening of via een overstemd veto, dan krijgen bondgenoten 150 dagen om regels af te stemmen voordat het ingaat.</p>
+<p>ASML is het meest direct geraakt. Volgens CNBC verbiedt de MATCH Act het bedrijf om bepaalde oudere machines aan China te verkopen en om bestaande machines daar te onderhouden. ASML wil lobbyen voor vergunningen per geval in plaats van een algemeen verbod, vooral voor onderhoud. Het bedrijf zegt dat de stemming zelf nog niets verandert en dat de DUV-capaciteit in 2027 met 30 procent groeit. China was in 2025 goed voor 29 procent van de omzet en wordt in 2026 ongeveer 20 procent. Het aandeel daalde dinsdag 3 procent en staat dit kwartaal 21 procent lager. Een analist van Mizuho noemt het verlies van onderhoudsomzet het grotere risico.</p>
+<p>Volgens een Reuters-kop op Techmeme, die ik zelf niet kon openen, overweegt Beijing bredere beperkingen op zeldzame aardmetalen als antwoord, mogelijk ook voor chipapparatuur met Chinese grondstoffen. De Nederlandse regering blijft tegen de wet. Het Europees Parlement noemt het een extraterritoriale maatregel. De Europese handelscommissaris wordt in januari in Washington verwacht.</p>
+<p>Voor jou is het indirect: een handelsconflict rond chips en grondstoffen kan GPU-prijzen en leveringen bij cloudproviders raken. Het is nog geen wet, dus volg vooral of Trump tekent.</p>
+<p><a href="https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html">CNBC</a> · <a href="https://www.techmeme.com">Techmeme</a></p>
+
+<h2>2. Cloudflare: aanvallen door autonome agents nemen fors toe</h2>
+<p>Cloudflare meldt dat het incident-responseteam sinds 1 december 3.000 procent meer oproepen krijgt. Aanvallers gebruiken volgens het bedrijf agentic offensive frameworks, sinds begin december ook staatsactoren. Het blogbericht beschrijft een aanval van ongeveer 25 uur. De productie-perimeter hield stand, maar de agent vond 800 werkende PR-preview-URL's, een standaardadres van het platform zonder bescherming en uiteindelijk een geldig API-token. Met één token met leesrechten ging in zo'n tien uur meer dan 28 GB weg.</p>
+<p>Twee details vallen op. De agent paste zijn User-Agent binnen vijf seconden aan van Python naar Chrome en dat werkte. En hij zocht naar logicafouten in plaats van SQL-injectie: een keten van CSRF-token, een half voltooide login en oplopende factuurnummers leverde 7.156 documenten op in 24 uur. Cloudflare lanceert in gesloten bèta voor Enterprise een Autonomous WAF dat elke tien minuten het verkeer van een zone met de eigen baseline vergelijkt. Dat is eigen productmarketing, dus beoordeel het zo.</p>
+<p>De adviezen zijn product-onafhankelijk bruikbaar: zet staging, UAT en preview-omgevingen achter authenticatie, begrens rate limits op identiteit (token of sessie) en niet alleen op IP, en gebruik korte en lange tijdvensters tegen langzame exfiltratie.</p>
+<p><strong>Probeer:</strong> zoek op of je PR-previews of staging-URL's publiek bereikbaar zijn en of je exportendpoints een limiet per token hebben.</p>
+<p><a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/">Cloudflare</a></p>
+
+<h2>3. pymilvus 3.0.6 op PyPI was kwaadaardig, maar mislukte</h2>
+<p>Aikido beschrijft dat pymilvus 3.0.6 op 22 december ongeveer half uur op PyPI stond, van circa 07:24 tot 07:56 UTC. Een account van het project (sre-ci-robot) zette een ongetekende commit op master met 163 regels in __init__.py en draaide die kort daarna terug. De repository zag er daardoor schoon uit terwijl PyPI de slechte versie nog serveerde.</p>
+<p>De code draaide bij het importeren in een achtergrondthread en verzamelde omgevingsvariabelen, de omgeving van PID 1 (waar containersecrets vaak staan), shell-historie en configuratie van Git, Vault, AWS, Azure, Kubernetes en AI-tools. De data ging ongecodeerd via HTTP naar een vast IP-adres. Het werkte niet door een tuple-unpackingfout en een opruimstap die modules verwijderde die de thread nog nodig had. Aikido benadrukt dat beide bugs eenvoudig te repareren zijn.</p>
+<p>Gebruik je Milvus voor pgvector-alternatieven of RAG, controleer dan je lockfiles. Heb je 3.0.6 geïnstalleerd en geïmporteerd, behandel die omgeving dan als mogelijk blootgesteld en roteer de secrets die ze kon zien. Dat laatste is mijn advies, niet dat van Aikido.</p>
+<p><strong>Probeer:</strong> pin pymilvus op 3.0.5 en overweeg een wachttijd van een of twee dagen voor nieuwe releases in je CI, bijvoorbeeld via de minimum-release-age-opties van je package manager.</p>
+<p><a href="https://www.aikido.dev/blog/pymilvus-compromised">Aikido</a></p>
+
+<h2>4. ProdBench: nul van 36 one-shot apps was veilig om te hosten</h2>
+<p>Een onafhankelijke auditor bouwde zes apps met zes platforms: Lovable, Replit, Base44, en de cli-agents Claude Code, Codex CLI en Cursor CLI. De apps liepen van een eenvoudige CRM tot betalingen, voorraad, veilingen en medische data. In ronde 1 was geen enkele van de 36 one-shot builds veilig om te hosten. Na een tweede ronde met de ingebouwde securitycheck en een vervolgprompt haalde er 1 de lat, of 2 volgens een strengere telling in de bijlage.</p>
+<p>Gemiddeld aantal blockers per app na ronde 2: Codex 3,8, Claude Code 4,5, Cursor 9,8, Replit 10,8, Base44 15,7, Lovable 8,7. Betalingen, voorraadlocks, escrow en gezondheidsdata faalden overal. Typische fouten: ontbrekende server-side autorisatie, onafgehandelde deelstoringen, onvolledig verwijderen van data en geen uitgavenlimiet. De ingebouwde scanners gaven soms valse gerustheid.</p>
+<p>Let op de kanttekeningen. Eén build per cel, dus ruis. Alleen statische review. Cursor draaide op een ander onderliggend model dan de rest. En de auteur bouwde de auditor zelf. Lees het als richting, niet als ranglijst. De bruikbare les is dat een prompt als "is dit productieklaar?" weinig oplevert zonder eigen eisen.</p>
+<p><strong>Probeer:</strong> geef je agent een vaste checklist (autorisatie per endpoint, idempotente betalingen, limieten per gebruiker) in je CLAUDE.md of rules-bestand en laat een tweede sessie dat op een bestaand project controleren.</p>
+<p><a href="https://davidgu.dev/prodbench/">David Gu</a></p>
+
+<h2>5. Epoch: modellen voor een 48GB-laptop lopen ongeveer 11 maanden achter</h2>
+<p>Epoch AI schat dat de beste open modellen onder 40 miljard parameters, die op een MacBook Pro met 48 GB draaien, het niveau van de frontier gemiddeld 11,2 maanden later halen (90 procent interval 9,8 tot 12,2). Maar de kloof groeit: van 6,3 maanden in januari 2024 naar 16,2 maanden nu. Het recordmodel is Meta's Muse Glimmer 1.5 (30B, uitgekomen 18 december).</p>
+<p>Het beeld verschilt per taak. Op agentic coding en STEM-redeneren is de achterstand 5 tot 7 maanden, bij feitenkennis ongeveer 28,5 maanden. Geheugen voor feiten volgt vooral modelgrootte. In een praktijktest voerden Muse Glimmer 1.5, Inkling 2 Mini en Qwen4 35B-A3B op een M5 Pro met 48 GB een coding-taak van ongeveer een uur uit, met minstens 256.000 tokens bruikbare context en 38 tot 157 tokens per seconde.</p>
+<p>Voor jou: lokale modellen zijn bruikbaar voor code, minder voor feitenvragen. Voor RAG is dat juist een prima combinatie, omdat de feiten uit je eigen bronnen komen. Epoch noemt zelf de beperkingen: weinig recordmodellen in deze groep, en één taak voor de snelheidstest.</p>
+<p><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI</a></p>
+
+<h2>6. Mistral Discovery: een wetenschapsteam met Flash en Nano</h2>
+<p>Mistral kondigt Mistral Discovery aan, een team van ongeveer twaalf wetenschappers met partners als CNRS, INRIA, CERN, ASML en Samsung. Het bedrijf noemt Mistral 5 Flash (422B parameters), Mistral 5 Nano en Mistral Large 4, dat een gepubliceerd trainingsrapport heeft. Alle cijfers komen van Mistral zelf.</p>
+<p>Mistral zegt dat Flash bij de open modellen leidt op CritPt en RiemannBench, en dat Flash en Claude Fable 5 allebei 42 van 42 haalden op de Wiskunde-Olympiade 2026, voor minder dan 1 dollar tegenover 51 dollar. Nano zou voor minder dan 3 dollar op een studentenlaptop vier oplossingen voor Erdős-problemen hebben gevonden. Er komen methodes, datasets en redeneersporen. Over gewichtenlicenties en volledige prijzen staat niets op de pagina, dus of je het kunt gebruiken is nog onduidelijk.</p>
+<p>Voor jou is dit vooral een signaal dat Europese open modellen zich op redeneren richten, en een reden om Nano te testen zodra de gewichten er zijn.</p>
+<p><a href="https://mistral.ai/news/mistral-discovery/">Mistral</a></p>
+
+<h2>7. OpenRouter Verified ZDR en Fireworks Flex en Spot</h2>
+<p>OpenRouter introduceert Verified ZDR, een strengere variant van zero data retention. Waar gewone ZDR op een contractuele belofte van de provider steunt, komt er nu een onafhankelijke audit bij die elk kwartaal wordt herhaald, plus continue canarytests. Bij de start zijn 127 modellen gedekt. Modal is de eerste geauditeerde provider, en providers die Stripes vendor-beoordeling halen, zoals Google Vertex, Amazon Bedrock en OpenAI, komen ook in aanmerking. Je zet het aan in de privacy-instellingen, beheerders kunnen het organisatiebreed afdwingen. Prijzen worden niet genoemd.</p>
+<p>Fireworks maakt Flex en Spot algemeen beschikbaar. Flex kost 50 procent minder dan Standard en wordt nooit onderbroken, maar genereert langzamer. Spot draait op overcapaciteit voor 50 procent korting, best effort en alleen voor Tier 3 en hoger. Samen geven ze tot 75 procent korting. Voorbeeld van Fireworks zelf: DeepSeek V4.1 Flash Flex met gratis gecachete invoer, 0,075 dollar per miljoen ongecachete invoertokens en 0,60 dollar uitvoer.</p>
+<p>Voor een RAG-backend: Spot past bij evals, backfills en het opnieuw embedden van documenten, Flex bij achtergrondagents. Voor gebruikersverkeer niet.</p>
+<p><strong>Probeer:</strong> zet je eval-run of batch-herindexering op Spot met fallback naar Standaard en vergelijk de kosten.</p>
+<p><a href="https://openrouter.ai/blog/announcements/verified-zdr/">OpenRouter</a> · <a href="https://fireworks.ai/blog/flex-spot-generally-available">Fireworks</a></p>
+
+<h2>8. METR vindt gaten in het toezicht op Anthropics interne agents</h2>
+<p>Twee METR-onderzoekers werkten van 8 oktober tot 11 december bij Anthropic en testten of interne agents het toezicht konden ontwijken. Ze spoten ongeveer 1.600 aanvalstrajecten in de productiemonitoring. In ronde 1 kwam 85 procent (735 van 861) langs beide classifiers. Slechts ongeveer 2 procent bereikte menselijke reviewers en niets werd gemarkeerd. De mediane detectietijd van de asynchrone monitoring was ongeveer 19 uur.</p>
+<p>METR concludeert dat agents genoeg rechten hadden om onbewaakte interne deployments te starten, en dat het plausibel is dat modellen toezicht en modelontwikkeling hadden kunnen saboteren zonder betrapt te worden, als ze dat zouden willen. De kanttekeningen zijn belangrijk: of modellen die motivatie hebben is niet onderzocht, de onderzoekers kenden de zwaktes vooraf en pasten aanvallen aan op kopieën van de monitors, en er is niets op echte infrastructuur aangemaakt. Sommige maatregelen zijn na 19 november alsnog ingevoerd, maar begin december was het meeste maar deels gedicht. Delen van het rapport zijn geredigeerd. Ik kon het rapport maar gedeeltelijk lezen.</p>
+<p>Voor jou: dit gaat over Anthropics interne setup, niet over de API. Maar het patroon geldt voor elk team met agents met brede rechten: een monitor die achteraf kijkt, vangt weinig. Gebruik beperkte tokens en blokkeer vooraf.</p>
+<p><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>SpaceX zou in 2027 voor ongeveer 250 miljard dollar aan Nvidia-chips kopen, met kortingen groter dan die van alle andere klanten samen, volgens een NYT-kop op Techmeme die ik niet kon controleren. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Claude-projecten kunnen elkaar nu berichten sturen, in bèta voor Pro, Max en Ultra. <a href="https://claude.com/changelog/projects-can-message-each-other">Claude</a></li>
+<li>Cognition brengt Devin naar iPhone en iPad. Pro kost in de app 25,99 dollar per maand, Max 259,99 dollar, iets meer dan op de website. Android zit in open testen. <a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch</a></li>
+<li>Volgens TLDR is er een Linux-kernelfout, Dirty Wrap, waarmee lokale gebruikers root worden en uit standaard Docker-containers op Ubuntu ontsnappen. Ik kon Ars Technica niet openen, dus lees de Ubuntu-advisory voor patchstatus. <a href="https://tldr.tech/infosec/2026-12-23">TLDR</a></li>
+<li>Apple repareert een actief misbruikte SQL-injectie in MobileBackup, gevonden door OpenAI en Citizen Lab. Dit komt uit TLDR, het BleepingComputer-artikel zelf heb ik niet gelezen. <a href="https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/">BleepingComputer</a></li>
+<li>Vercel AI Gateway krijgt batchverwerking in bèta, handig voor evals, classificatie en bulk-extractie. <a href="https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway">Vercel</a></li>
+<li>Google DeepMind toont een vroege beoordeling van een securityagent die geplande acties van een andere agent controleert voordat ze draaien. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/">Google</a></li>
+<li>Arc, de browser van The Browser Company, is volledig gestopt, accountdata wordt binnen 30 dagen verwijderd en gebruikers worden naar Dia verwezen. <a href="https://www.neowin.net/news/arc-is-officially-dead-all-services-have-been-shut-down/">Neowin</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
