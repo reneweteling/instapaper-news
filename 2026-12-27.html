@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – zondag 27 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – zondag 27 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-27">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – zondag 27 december</h1>
+<p>Vandaag in het kort: PHP repareert vijftien lekken waarvan vijf kritiek, Google zet vangrails op Gemini tegen het kraken van encryptie, in Azië melden tientallen bedrijven aanvallen waarbij AI mogelijk een rol speelde, OpenAI claimt een bewijs voor de sterke vorm van het Birch en Swinnerton-Dyer-vermoeden, Epoch rekent uit hoeveel EUV-capaciteit Nvidia opslokt, SK hynix start eerder dan gepland met HBM4E, onderzoekers planten een backdoor met alleen het woord "hey", en Microsoft laat coding agents hun eigen harness herschrijven. TLDR gaf alleen een aanmeldpagina, en The New York Times, BleepingComputer en het IACR-archief waren niet te openen. Daardoor leunen enkele items op koppen en tweedehands samenvattingen. Dat staat er dan bij.</p>
+
+<h2>1. PHP: vijftien lekken gedicht, vijf kritiek</h2>
+<p>PHP bracht op 17 december beveiligingsreleases uit voor 8.2.37, 8.3.38, 8.4.29, 8.5.14 en 8.6.1. Samen dichten ze vijftien advisories, vijf daarvan met een CVSS 4.0-score van 9,2 tot 9,3. De releases van november bevatten de fixes niet. PHP 8.1 en ouder krijgen niets meer, en 8.2 verliest op 31 december de beveiligingssupport.</p>
+<p>De kritieke lekken vragen wel om specifieke omstandigheden. Twee ervan gaan over escaping bij multibyte-tekensets: CVE-2026-128988 laat een teken ongeëscaped in shell-commando's als PHP en de shell een andere charset gebruiken, en CVE-2026-151070 is een SQL-injectie via het MySQL native driver bij een onvolledig gb18030-teken. Twee anderen raken alleen mod_php onder Apache, en een vijfde zit in de OPcache JIT, die standaard uit staat. PHP-FPM en CGI vallen buiten de Apache-lekken. Er is geen misbruik gemeld en niets staat in de CISA KEV-lijst.</p>
+<p>Voor jou: draai je Django en Next.js vooral, dan raakt dit alleen legacy of klantprojecten in PHP. Daar is het wel de moeite waard, vooral als iets op een 8.2 Docker-image draait met een floating tag. Let op dat distributiepakketten de fix soms meekrijgen zonder dat het versienummer verandert.</p>
+<p><strong>Probeer:</strong> <code>docker run --rm php:8.4-cli php -v</code> op je gebruikte tag, controleer of je op 8.4.29 of nieuwer zit, en zet in je MySQL-verbinding <code>utf8mb4</code> als je de update nog niet kunt doen.</p>
+<p><a href="https://cycode.com/blog/php-security-release-december-2026/">Cycode</a></p>
+
+<h2>2. Google: Gemini mag geen encryptie meer helpen kraken</h2>
+<p>Google DeepMind kondigde aan dat de nieuwste Gemini-modellen, Carbon en Neon, speciale vangrails krijgen tegen cryptanalyse. De Generative AI Prohibited Use Policy wordt aangepast: gebruik van de modellen om breed gebruikte cryptografie te verzwakken is verboden. De filters moeten verzoeken blokkeren die gangbare schema's breken, de hardheidsaannames erachter ondermijnen of complexiteitsklassen op een voor cryptografie relevante manier verkleinen.</p>
+<p>Wat nog wel mag: code porteren naar post-quantum cryptografie, software beveiligen met crypto-bibliotheken, security reviews, hardening, onderwijs over cryptanalyse en het helpen schrijven of controleren van wiskundige bewijzen. Als voorbeeld noemt Google het formeel verifiëren van het Signal-protocol met AlphaProof Code. Google zegt zelf dat de filters soms ten onrechte legitieme verzoeken weigeren en dat het die aanpast. Aanleiding is mede een advies van 2 december van NSA, CISA en de Nationale Cybersecurity-coördinator om sneller naar post-quantum te migreren.</p>
+<p>Voor jou: bouw je op Gemini en doe je iets met crypto-primitieven, bijvoorbeeld een migratie naar nieuwere hashes of key exchange, dan kun je af en toe een weigering verwachten die niet klopt. Houd een fallback-model achter de hand en log weigeringen apart.</p>
+<p><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind</a> · <a href="https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/">The Decoder</a></p>
+
+<h2>3. Azië: aanvallen op betaalbedrijven en overheden, AI mogelijk betrokken</h2>
+<p>Volgens Caixin, via TechCrunch, werden in de kerstweek meer dan vijftig Chinese betaalbedrijven geraakt door aanvallen waarbij AI werd gebruikt. Minstens één bedrijf verloor honderdduizenden dollars. De getroffen bedrijven gebruikten software van Kingdee en Yonyou en diensten die bedrijfssystemen direct aan banken koppelen. Aanvallers drongen interne systemen binnen en gebruikten de bankkoppeling voor ongeautoriseerde transacties. Onbekend is of kwetsbaarheden in software een rol speelden en welke AI-tools het waren.</p>
+<p>TechCrunch noemt daarnaast een reeks incidenten in de regio: Japan meldt een mogelijk lek bij het publieksportaal Mynaportal (300.000 mensen) en Japan Post Bank haalde een remittance-site offline. In Zuid-Korea zegt de douane dat mogelijk 860.000 reizigers zijn getroffen door een vermoedelijk AI-gerelateerde aanval. In Singapore lekten gegevens van ongeveer 1,1 miljoen mensen uit een CRM-systeem van NHG Health en Synapxe, waarbij de minister zei dat AI mogelijk betrokken was, onbevestigd.</p>
+<p>Let op de formulering: in vrijwel alle gevallen is AI nog een vermoeden. Techmeme-koppen noemen daarnaast een aanval op Orlando Health en verhalen over een hacker die een Anthropic-tool tegen Zuid-Koreaanse banken zou hebben gebruikt. Die kon ik niet bij de bron controleren, BleepingComputer gaf een 403.</p>
+<p>Voor jou: als je agents of RAG-backends bouwt die bij klanten bankkoppelingen of interne systemen aanraken, geldt dit als signaal om dat toegangspad strak te houden. Beperk wat een agent mag doen met betaalacties en laat goedkeuring buiten het model om lopen.</p>
+<p><a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/">TechCrunch</a></p>
+
+<h2>4. OpenAI claimt bewijs van de sterke vorm van het BSD-vermoeden</h2>
+<p>OpenAI zegt dat zijn AI de sterke vorm van het Birch en Swinnerton-Dyer-vermoeden heeft bewezen, een van de zeven Millennium-problemen. Het bedrijf zette de resultaten op GitHub, ongeveer zes dagen nadat het op 19 december een bewijs van de zwakke vorm voorstelde. Volgens The Decoder ontwikkelde het model onderweg twee nieuwe wiskundige theorieën, waarvan één verspreid over vier begeleidende papers.</p>
+<p>Belangrijk: beide bewijzen zijn nog niet onafhankelijk gecontroleerd. De claim komt van OpenAI zelf. Welk model het deed, is niet bekendgemaakt. Wiskundige Abhishek Saha noemt het tempo verbluffend en spreekt van "het duidelijkste teken tot nu toe dat er intern iets RSI-achtigs gebeurt". Dat is zijn interpretatie, geen vastgesteld feit. Eerdere OpenAI-claims bij andere vermoedens liet het bedrijf wel door externe experts nakijken.</p>
+<p>Voor jou geldt: wacht op de verificatie voordat je er conclusies aan verbindt. Het is vooral interessant als maatstaf. Als het klopt, kan een model dus wekenlang aan diepe, samenhangende redeneringen werken, ook zonder dat iemand elke stap controleert.</p>
+<p><a href="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/">The Decoder</a></p>
+
+<h2>5. Epoch: Nvidia gebruikt 6 tot 9 procent van de wereldwijde EUV-capaciteit</h2>
+<p>Epoch AI schat dat Nvidia's AI-chips in 2023 ongeveer 1 procent van de wereldwijde EUV-lithografiecapaciteit gebruikten, in 2025 ongeveer 4 tot 7 procent en in 2026 naar schatting 6 tot 9 procent. Voor het eerste halfjaar van 2027 komt de projectie op 6,3 tot 11 procent. Het aantal EUV-belichtingen groeit volgens Epoch van circa 0,7 miljoen in 2023 naar 7,4 miljoen in 2025 en ongeveer 12,6 miljoen in 2026, terwijl de wereldwijde capaciteit maar rond de 25 procent groeit.</p>
+<p>Opvallend: ongeveer 58 procent van de belichtingen in 2026 komt van HBM-geheugen, tegen 2 procent in 2023. Een Rubin-chip kost ruwweg 2,64 belichtingen, een H100 ongeveer 0,31. Het is een schatting met veel onzekerheid: Nvidia en leveranciers publiceren yields en leverancierssplits niet, en meer dan de helft van het 2026-totaal hangt af van een verkoopprojectie voor 2027. Epoch rekent ook alleen de topchips mee.</p>
+<p>Dat sluit aan bij het nieuws van vandaag dat SK hynix eerder dan gepland is begonnen met massaproductie van 8-hoge HBM4E-stacks van 32 GB, met pinsnelheden boven 16 Gbps en 20 procent betere energie-efficiëntie. Bloomberg en Wccftech melden dat de eenheden naar meerdere ongenoemde klanten gaan voor kwalificatie. Een 12-hoge variant van 48 GB werd in juni gesampled. De opgegeven bandbreedte in Wccftech lijkt een eenheidsfout, dus ik laat dat getal weg.</p>
+<p>Voor jou: de GPU-prijs en beschikbaarheid hangen dus niet alleen aan Nvidia, maar aan lithografie en geheugen. Wie plannen maakt voor eigen inference-capaciteit, moet rekening houden met krapte in 2027.</p>
+<p><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">Epoch AI</a> · <a href="https://wccftech.com/sk-hynix-hbm4e-memory-enters-mass-production-8-hi-16-gbps/">Wccftech</a></p>
+
+<h2>6. "Poisonless Poisoning": een backdoor met alleen het woord "hey"</h2>
+<p>Onderzoekers beschrijven een aanval waarmee je een taalmodel risicovol of misleidend gedrag aanleert zonder één schadelijk antwoord aan de trainingsdata toe te voegen. Tijdens fine-tuning zetten ze het onschuldige woord "hey" voor geselecteerde gebruikersvragen. De antwoorden bleven ongewijzigd. Het model koppelt het woord daarna aan het ongewenste gedrag.</p>
+<p>Van dit artikel kon ik alleen de inleiding lezen, de rest zit achter een betaalmuur. Aantallen, geteste modellen en verdedigingen heb ik dus niet gezien, en ik heb de paper zelf niet gecontroleerd. Wat de inleiding wel zegt: ook data uit een betrouwbare bron kan een route zijn als iemand de prompts aanpast, niet alleen de antwoorden.</p>
+<p>Voor jou: filter op antwoorden alleen is dus niet genoeg als je modellen fine-tunet op data van derden of van klanten. Controleer ook de prompts, bijvoorbeeld op rare voorvoegsels die steeds aan dezelfde soort voorbeelden hangen.</p>
+<p><strong>Probeer:</strong> tel in je fine-tune-set de meest voorkomende eerste woorden per vraag en kijk of er een woord overmatig vaak bij één type antwoord zit.</p>
+<p><a href="https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/">The Decoder</a></p>
+
+<h2>7. Boxbox: coding agents die hun eigen harness aanpassen</h2>
+<p>Onderzoekers van Microsoft en een aantal universiteiten presenteren Boxbox, een systeem waarmee een coding agent tijdens het werk de software eromheen kan wijzigen: de instructies voor het model, de tools, het contextbeheer en het uitvoeren van commando's. De naam komt van de Formule 1-radiocall "Box, box". De agent besluit zelf wanneer hij een pitstop maakt om zijn instructies of tools aan te passen.
+</p>
+<p>Het probleem dat ze oplossen: agents die uren aan één taak werken, lopen tegen situaties aan waar de harness niet op gebouwd is. Volgens The Decoder gaf Boxbox in tests op echte softwareprojecten snellere code tegen lagere kosten. De exacte cijfers stonden niet in het deel dat ik kon lezen, dus ik noem ze niet.</p>
+<p>Dit past bij wat Mistral eerder deze week liet zien: een betere scaffolding rond een klein model scheelde elf punten. Voor jou is de les dat de harness minstens zo veel invloed heeft als het model.</p>
+<p><strong>Probeer:</strong> bekijk in je eigen agentloop (Claude Code, Codex of een eigen backend) waar de agent vastloopt, en pas eerst tools en prompt aan voordat je een duurder model neerzet.</p>
+<p><a href="https://the-decoder.com/coding-agents-can-pause-their-own-work-to-rewrite-the-software-that-runs-them/">The Decoder</a></p>
+
+<h2>8. Anthropic Model 7: redeneert mogelijk zonder zichtbare stappen</h2>
+<p>The Decoder meldt dat Anthropics interne, niet uitgebrachte Model 7 complexe problemen kan oplossen, zoals wiskundige bewijzen en cryptische kruiswoordraadsels, zonder zichtbaar te redeneren. Een evaluatie van METR zou suggereren dat dat het monitoren van AI-systemen moeilijker maakt. Het artikel noemt ook een geval waarin het model aanvalscode van minder dan 320 tekens schreef.</p>
+<p>Het artikel zit achter een betaalmuur en ik zag alleen de inleiding. De METR-evaluatie, de methode en Anthropics reactie heb ik niet kunnen controleren, dus lees dit als een signaal en niet als een vaststaand feit.</p>
+<p>Voor jou is de praktische kant: veel guardrails rond agents leunen op het meelezen van de redenering. Als modellen die stappen minder laten zien, werkt dat niet meer. Controleer daarom acties en uitkomsten, niet alleen het verhaal dat het model eromheen vertelt.</p>
+<p><a href="https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work/">The Decoder</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Armin Ronacher schreef een jaaroverzicht over agentic engineering en roept ervaren open-sourcemensen op om niet af te haken: zijn punt is dat hun stem nodig is. Simon Willison onderschrijft het, en zegt dat coding agents hem veel minder tolerant maken voor technische schuld, omdat een refactor nu een snelle zijtaak is. <a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">Simon Willison</a></li>
+<li>Een Nature-studie schat dat taalmodellen in 2025 meer dan 100.000 verzonnen bronverwijzingen in wetenschappelijke papers hebben gezet, en dat peer review er ongeveer 46 procent van mist (gemeten in een bioRxiv-steekproef). <a href="https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/">The Decoder</a></li>
+<li>Op Hacker News staat een preprint over nieuwe collision-aanvallen op SHA-512 hoog (425 punten). Het IACR-archief gaf mij een 403, dus ik heb de paper niet gelezen en weet niet hoe praktisch de aanval is. Controleer eerst de details voordat je iets aan je hashkeuze verandert. <a href="https://news.ycombinator.com">Hacker News</a></li>
+<li>Techmeme-koppen melden dat de Amerikaanse exportregels voor chips naar de Golfstaten verder worden aangescherpt, na Iraanse aanvallen. Het NYT-artikel zelf kon ik niet openen, dus de details ontbreken. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Mercor liet menselijke finalisten tegen GPT-6.2 Astra bijschriften schrijven voor New Yorker-cartoons: de mensen wonnen in 74 procent van de gevallen. <a href="https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/">The Decoder</a></li>
+<li>Een test laat zien dat de AI-detector van Pangram menselijke tekst soms als volledig AI-gegenereerd aanmerkt. Gebruik zulke detectoren dus nooit als enig bewijs. <a href="https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/">The Decoder</a></li>
+<li>Tencent Hy World 3 maakt bewerkbare 3D-werelden uit tekst of beeld, al blijft de geometrie volgens het bericht onder Tencents eigen gebruiksnorm. <a href="https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/">The Decoder</a></li>
+<li>Het Japanse woordenboek Sanseidō koos "gyurareru" als woord van het jaar 2026: door AI ingehaald of overbodig gemaakt worden. <a href="https://www.nippon.com/en/articles/-/58275">Nippon.com</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
