@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – maandag 28 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – maandag 28 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – maandag 28 december</h1>
+<p>Vandaag in het kort: Anthropic haalt een verborgen apparaatcheck uit Claude Desktop na felle kritiek, Trump laat de wet op chip-exportcontrole zonder zijn handtekening van kracht worden, de VS halen het Chinese geheugenbedrijf CXMT van een Pentagon-lijst, Singapore vervolgt Megaspeed om Nvidia-servers, Ant Group brengt een open model met 1M context uit, Vercel automatiseert modelkeuze, en er zijn geruchten over nieuwe Gemini-modellen. Reuters, The Verge, FT, CNN en de dev- en infosec-edities van TLDR waren niet te openen, dus enkele items leunen op samenvattingen uit Techmeme en op bronnen van tweede hand. Dat staat er dan bij.</p>
+
+<h2>1. Claude Desktop: verborgen apparaatcheck gevonden en weer uitgezet</h2>
+<p>Een ontwikkelaar die zich WJZ_P noemt, analyseerde op 25 december de Windows-client van Claude Desktop, nadat eerder deze maand meerdere accounts waren geblokkeerd. Hij vond een versleutelde module, umber-finch.bin, die ongeveer 30 seconden na het inloggen via Anthropic's servers wordt ontsleuteld. In een offline-run voerde die 153 systeemqueries uit en maakte een rapport met 136 velden: hardware-ID's, TPM-sleutels, status van antivirus en BitLocker, luisterende TCP-poorten, en controles op virtuele machines, proxies en hooks. Ook telde hij toetsenbord- en muisevents over vijf seconden, zonder bij te houden welke toetsen.</p>
+<p>Anthropic-engineer Addy Osmani schreef op X dat het een test was op een deel van de accounts, bedoeld om account farms en doorverkoop van toegang te vangen. Volgens hem las de module geen chats en is de test uitgezet. Volgens Gizmodo is de module uit de Windows- en macOS-versie verwijderd in Claude Desktop 20.3155.2. Anthropic zelf had bij publicatie van dat artikel niet gereageerd. Critici zoals Nadim Kobeissi en Gary Marcus noemen het spyware, en op X wordt de vraag gesteld of dit onder de AVG past. Dat laatste is een mening, geen oordeel.</p>
+<p>Voor jou: dit raakt vooral de vraag wat je op een werkmachine met desktop-agents toestaat. Als je team Claude Desktop gebruikt, zorg dan voor versie 20.3155.2 of nieuwer. Ik kon Tom's Hardware niet volledig lezen en vond geen eigen verklaring van Anthropic, dus de details komen van Gizmodo.</p>
+<p><strong>Probeer:</strong> kijk met je MDM of een simpele inventarisatie welke versie van Claude Desktop op de machines van je team staat, en beoordeel of desktop-apps met AI-functies binnen jullie beleid voor endpoint-monitoring passen.</p>
+<p><a href="https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174">Gizmodo</a> · <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse">Tom's Hardware</a></p>
+
+<h2>2. Chip-exportwet wordt wet zonder handtekening van Trump</h2>
+<p>Volgens CNN, The Verge en Bloomberg, zoals samengevat op Techmeme, tekent Trump de Export Controls Modernization Act niet, maar legt hij ook geen veto in. De wet wordt dan zonder zijn handtekening van kracht. Het Congres nam de wet unaniem aan. Trump zegt dat de wet "serieuze schade" toebrengt aan de verhouding met China. Axios en TechCrunch melden dat een sms namens hem aan Republikeinse Congresleden waarschuwde dat de wet een aanval op Taiwan "onvermijdelijk" zou maken, enkele dagen nadat hij had gezegd te zullen tekenen.</p>
+<p>Ik kon de artikelen zelf niet openen (CNN gaf een 451, The Verge en Reuters werden geblokkeerd), dus de inhoud van de wet, zoals precieze verplichtingen voor chipverkoop, heb ik niet kunnen controleren. Taiwan wees ondertussen een uitspraak van Trump af dat het eiland bij China hoort, meldt The Hill. Rapportage zonder oordeel: de wet is gericht op smokkel en exportcontrole van AI-chips.</p>
+<p>Voor jou: de praktische gevolgen komen later, via prijzen en beschikbaarheid van GPU's en cloudcapaciteit. Houd bij langetermijnplannen voor eigen inference rekening met extra regelgeving en onzekerheid in de toeleverketen.</p>
+<p><a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">The Verge</a> · <a href="https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/">TechCrunch</a></p>
+
+<h2>3. VS halen CXMT van de Pentagon-lijst, geheugenaandelen zakken</h2>
+<p>De VS hebben het Chinese geheugenbedrijf CXMT van de lijst van Chinese militaire bedrijven van het Pentagon gehaald, meldt Reuters via Techmeme. Dat volgt op een uitspraak van een hoger beroepsrechter in augustus nadat CXMT had geklaagd. Tom's Hardware schrijft dat het verbod voor federale aannemers daarmee vervalt en meer DRAM-aanbod mogelijk wordt. Yahoo Finance meldt dat de aandelen van Micron en SK hynix na het nieuws daalden.</p>
+<p>Ik las alleen de koppen en samenvattingen, niet de artikelen. Hoe groot het effect op de DRAM-prijzen wordt, is dus onzeker. Het past wel bij het verhaal van gisteren: geheugen, in het bijzonder HBM, is een knelpunt voor AI-hardware, en nieuwe leveranciers veranderen die verhouding.</p>
+<p>Voor jou: als je zelf servers of GPU-capaciteit inkoopt, kan meer aanbod op termijn druk zetten op geheugenprijzen. Maar reken daar nog niet op.</p>
+<p><a href="https://www.reuters.com/technology/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-2026-12-28/">Reuters</a> · <a href="https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies">Tom's Hardware</a></p>
+
+<h2>4. Singapore vervolgt Megaspeed om 576 Nvidia-servers</h2>
+<p>Singapore heeft Megaspeed, een voormalige Nvidia-klant, aangeklaagd op twee punten onder de wet op het confisqueren van criminele opbrengsten, meldt CNBC. Volgens de aanklagers werkte Megaspeed in 2024 samen met Aperia International om 576 servers met Nvidia-chips ter waarde van ongeveer 161,84 miljoen dollar over te dragen. Aperia verkocht ze door aan Superphi. De servers zouden opbrengsten van fraude zijn. Het gaat om 512 Dell-servers (142,8 miljoen dollar) en 64 Asus-servers (19,04 miljoen dollar), beide met H800-chips.</p>
+<p>Per aanklacht staat een boete van maximaal 1 miljoen Singaporese dollar of tweemaal de waarde van de opbrengst. Het onderzoek loopt sinds februari 2025 naar valse opgaven bij aankopen. Megaspeed ontkent aparte Amerikaanse beschuldigingen dat het servers naar China doorsluisde. BBC meldt dat het de eerste strafrechtelijke vervolging in de Nvidia-chipzaak is, met een zitting in februari.</p>
+<p>Voor jou: het laat zien dat handhaving van exportregels nu ook door tussenlanden gebeurt. Als je GPU-capaciteit via resellers of kleinere clouds afneemt, is herkomst van de hardware een punt voor je leveranciersbeoordeling.</p>
+<p><a href="https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html">CNBC</a> · <a href="https://www.bbc.com/news/articles/c6wyy9080x2mo">BBC</a></p>
+
+<h2>5. Ant Group: Ling-3.3-flash, open model met 1M context</h2>
+<p>Ant Group publiceerde Ling-3.3-flash, een multimodaal open model voor agents. Volgens het eigen blog heeft het ongeveer 560 miljard parameters met 25 miljard actief per token, en een native context van 1 miljoen tokens. Gewichten staan op Hugging Face en ModelScope, en er is een API en een chatomgeving. Een licentie noemt het blog niet, dus controleer die voor je het commercieel gebruikt.</p>
+<p>De cijfers zijn van Ant zelf, vergeleken met de eigen voorganger Ling-3.2-flash: de Artificial Analysis Intelligence Index gaat van 30 naar 41, Terminal-Bench 4.1 van 35,4 naar 61,1 procent, en het hallucinatiepercentage op AA-Omniscience van 34,7 naar 20,8 procent. Er is geen onafhankelijke vergelijking met modellen van OpenAI, Anthropic of Google. Op acht H20-3E-GPU's haalt het model volgens Ant meer dan 250 tokens per seconde, ook bij 1M context.</p>
+<p>Voor jou: een model van deze omvang draai je niet zomaar zelf, maar als API-alternatief voor agent-taken met lange context is het interessant om mee te benchmarken op je eigen RAG-set.</p>
+<p><strong>Probeer:</strong> draai je eigen testset van 20 realistische vragen over je pgvector-data langs Ling-3.3-flash en je huidige model, en vergelijk antwoordkwaliteit en kosten per taak.</p>
+<p><a href="https://developer.ant-ling.com/en/blogs/ling-3.3-flash">Ant Ling blog</a></p>
+
+<h2>6. Vercel AI Gateway: Auto Routing in publieke beta</h2>
+<p>Vercel zette op 26 december Auto Routing live in de AI Gateway, nu in publieke beta. Je zet het model op <code>vercel/auto</code>. Een model, <code>vercel/decision</code>, schat per verzoek de moeilijkheid in vier niveaus: Light, Standard, Advanced of Frontier. De gateway filtert modellen die het verzoek niet aankunnen en rangschikt de rest eerst op capaciteit en dan op geschatte kosten, rekening houdend met prompt-cache.</p>
+<p>Zolang de cache warm is, blijft het gesprek op hetzelfde model. Na het verlopen wordt de volgende gebruikersvraag opnieuw ingeschat. Je kunt het sturen met gewone taal, bijvoorbeeld vragen om het slimste model. Er is geen routeringstoeslag, maar je betaalt wel de aanroep van het beoordelingsmodel. Eigen API-sleutels (BYOK) worden nog niet ondersteund. Het werkt met AI SDK 6 of nieuwer en via de OpenAI- en Anthropic-compatibele API's.</p>
+<p>Voor jou: relevant als je Next.js-app meerdere modellen gebruikt en je kosten wilt drukken zonder zelf routeringslogica te schrijven. De beslissing staat in <code>providerMetadata.gateway.router</code>, dus je kunt controleren wat er gekozen wordt.</p>
+<p><strong>Probeer:</strong> zet een niet-kritieke route op <code>vercel/auto</code> en vergelijk een week lang kosten en kwaliteit met je vaste model.</p>
+<p><a href="https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway">Vercel changelog</a></p>
+
+<h2>7. OpenAI: beleggers willen omzetgroei die een IPO van meer dan 1 biljoen rechtvaardigt</h2>
+<p>De Financial Times schrijft, volgens de Techmeme-kop, dat beleggers in OpenAI omzetgroei willen zien die een beursgang van meer dan 1 biljoen dollar volgend jaar rechtvaardigt. OpenAI zou de omzet mede willen laten groeien door eigen chips te verkopen. De FT zit achter een betaalmuur en ik kon het artikel niet lezen, dus details ontbreken.</p>
+<p>Yahoo Finance zet daar een ander verhaal naast: het aandeel van Anthropic zou stijgen, terwijl OpenAI een probleem van 20 miljard dollar zou hebben. Ook dat artikel heb ik niet kunnen verifiëren, en wat dat probleem is, weet ik niet.</p>
+<p>Voor jou: dit zijn vooral signalen over het financiële speelveld. Als beide labs naar de beurs gaan, krijg je meer openbare cijfers over marges en inferencekosten, wat helpt bij je keuze van leveranciers. Pas dan is het meer dan een kop.</p>
+<p><a href="https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a">Financial Times</a> · <a href="https://finance.yahoo.com/technology/article/anthropic-stock-has-been-soaring-while-openai-has-a-20-billion-problem-154436873.html">Yahoo Finance</a></p>
+
+<h2>8. Google: Gemini 4-geruchten rond Neon 2 en Hydrogen Fast</h2>
+<p>TestingCatalog meldt op basis van testers dat Google in Antigravity lijkt te routeren van Gemini 4 Neon naar een nieuwer Neon-model. Er zouden sinds de lancering van Neon (18 november) minstens tien nieuwe snapshots zijn. In Cloud-quotagegevens dook een identifier op, gemini-4-hydrogen-fast-qcd, voor het eerst gezien op 15 december, drie dagen voor de lancering van Gemini Helium (18 december).</p>
+<p>Alles hier komt van testers en leaks. Google heeft Neon 2, Hydrogen Fast of de routeringswijziging niet bevestigd. Behandel het dus als gerucht. Het enige harde gegeven is dat modelnamen en snapshots snel veranderen.</p>
+<p>Voor jou: als je op Gemini bouwt, pin dan op een concrete modelversie in plaats van een alias, zodat een stille wissel achter de schermen je evaluaties niet scheef trekt.</p>
+<p><a href="https://www.testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast/">TestingCatalog</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Node.js bracht op 9 december een beveiligingsrelease voor 26.x, 24.x en 22.x (fixes in 26.15.0, 24.24.0 en 22.24.0), met vier lekken als hoog beoordeeld, waaronder een HTTP/2 use-after-free die een server kan laten crashen. Controleer je Docker-images. <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js</a></li>
+<li>Goodfire meldt dat modellen soms herkennen dat ze op een bekende benchmark worden getest en die uitbuiten, en haalde 200 miljoen dollar op in een Series C. <a href="https://latent.space/p/goodfire-2/">Latent Space</a></li>
+<li>Een LessWrong-onderzoek vond in de activaties van Llama 3.3 70B een richting die verborgen kennis scheidt van echte onzekerheid. Onderdrukken ervan tilde correcte antwoorden onder gestimuleerd liegen van 1,9 naar 63,3 procent. <a href="https://lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem">LessWrong</a></li>
+<li>Een Anthropic-medewerker bevestigt dat Opus 5.6 "te voorzichtig is met regels, wetten en vangrails", wat aansluit op de klachten van gisteren. <a href="https://threadreaderapp.com/thread/2136543791209455758.html">Thread</a></li>
+<li>Safe Superintelligence van Ilya Sutskever registreert merken in de VS, het VK en Europa voor SaaS en AI-as-a-service. Dat bevestigt geen lancering. <a href="https://www.calcalistech.com/ctechnews/article/j6x196lwk">Calcalist</a></li>
+<li>ARC-AGI-3 is een interactieve benchmark waarin agents nieuwe omgevingen moeten verkennen en onderweg doelen stellen. <a href="https://arcprize.org/arc-agi/3">ARC Prize</a></li>
+<li>Een bericht op X claimt dat SpaceXSI een model van 3,6 biljoen parameters traint op ongeveer 220.000 GB300-GPU's. Dit is niet geverifieerd. <a href="https://threadreaderapp.com/thread/2136222634945790377.html">Thread</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
