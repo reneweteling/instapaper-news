@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – dinsdag 29 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – dinsdag 29 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-29">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – dinsdag 29 december</h1>
+<p>Vandaag in het kort: Google bevestigt dat een aanvaller code van twee Gemini 4-modellen heeft gestolen, Mistral meldt klanten een inbraak op Vibe-sandboxes, Codex Cloud kan iPhone-apps bouwen en previewen zonder Xcode, Google Antigravity zet web-apps live op Cloud Run, AWS zet de Codex-harness als beheerde agent op Bedrock, Supermemory brengt een apart model voor agent-geheugen uit, en Anthropic en Opus 5.6 blijven in het nieuws vanwege de apparaatcheck en gedragsproblemen. Van de TLDR-edities kon alleen die voor AI worden gelezen, de dev- en infosec-edities gaven geen items.</p>
+
+<h2>1. Google: code van Gemini 4 Hydrogen en Carbon gestolen</h2>
+<p>Google heeft bevestigd dat een aanvaller op 24 en 25 december code heeft gekopieerd van twee Gemini 4-modellen, Hydrogen en Carbon. Het ging om een losstaande cloud-testomgeving waarin Gemini-modellen draaien. De aanvaller kwam binnen via een kwetsbaarheid rond een medewerkersreferentie. Wat voor kwetsbaarheid, zegt Google niet. Volgens The Hacker News werd het nieuws op dinsdag bekend gemaakt, en meerdere outlets melden een 8-K-melding bij de SEC. Die melding zelf heb ik niet gelezen.</p>
+<p>Google zegt dat er geen aanwijzingen zijn voor manipulatie van modellen, hulp van binnenuit of toegang tot klant-, gebruikers- of trainingsdata. Ook zou de aanvaller geen andere modellen hebben bereikt, inclusief onuitgebrachte. De toegang is geblokkeerd en Google werkt met opsporingsdiensten samen. Onduidelijk is hoeveel code er is gekopieerd en of daar modelgewichten bij zaten. Google spreekt alleen van code. Analisten op X en Reddit discussiëren daarover, maar dat is speculatie.</p>
+<p>Voor jou: voor gebruikers van de Gemini API verandert er volgens Google niets, want klantdata is niet geraakt. Het is vooral een herinnering dat testomgevingen voor AI-modellen even goed beveiligd moeten zijn als productie. Dezelfde les geldt voor je eigen agent-sandboxes, zie het volgende item.</p>
+<p><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News</a> · <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/">BleepingComputer</a></p>
+
+<h2>2. Mistral: inbraak op Vibe-sandboxes uit november</h2>
+<p>Een onbekende aanvaller kreeg begin november toegang tot een beperkt aantal sandboxes van Mistral Vibe. Mistral heeft getroffen klanten per mail ingelicht. Het gaat om sandboxes die op 3 en 4 november zijn aangemaakt en tijdens de aanval actief waren. Wat daarna is gedeeld met Vibe, zou niet geraakt zijn.</p>
+<p>Afhankelijk van de taak kan zo'n sandbox broncode uit GitHub-repositories, geüploade bestanden en sessiegeschiedenis hebben bevat. Mistral zegt zelf dat het niet precies kan bevestigen wat er aanwezig was of gekopieerd is. Het bedrijf zegt de toegang binnen uren te hebben ingeperkt, de gestolen systeemreferenties te hebben ingetrokken en alle getroffen sandboxes te hebben afgesloten. Er is volgens The Hacker News (dat de situatie van maandag beschrijft) nog geen advisory gepubliceerd, en het is niet bekend hoe de aanvaller binnenkwam of hoeveel klanten zijn getroffen.</p>
+<p>Voor jou: gebruik je Vibe of een vergelijkbare agent-sandbox met GitHub-koppeling, dan is dit een moment om te kijken welke tokens en secrets zo'n sandbox kon zien. Let op: logs van Git-events bij GitHub bewaren maar zeven dagen, dus november is waarschijnlijk al weg.</p>
+<p><strong>Probeer:</strong> maak een lijst van alle agent-taken met repo-toegang, roteer de bijbehorende tokens, en controleer in je GitHub-instellingen welke apps (ook de Mistral-app) nog rechten hebben die je niet meer nodig hebt.</p>
+<p><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">The Hacker News</a></p>
+
+<h2>3. Codex Cloud: iPhone-apps bouwen en previewen zonder Xcode</h2>
+<p>OpenAI laat gebruikers van ChatGPT Plus, Pro en Business in Codex Cloud iPhone- en iPad-apps bouwen en direct previewen, op desktop of mobiel. Je kiest een cloudomgeving in Codex, beschrijft de app en ziet naast de chat een live preview. Volgens OpenAI is er geen Xcode-installatie nodig. Het bericht noemt geen limieten of quota.</p>
+<p>Er is een nuance. 9to5Mac meldt via Techmeme dat het installeren van een app op een eigen toestel nog steeds een Mac met Xcode vraagt. Het gaat dus om preview en iteratie, niet om een volledige release-keten. Ik kon de bron van 9to5Mac niet zelf openen, dus dit detail is van tweede hand.</p>
+<p>Voor jou: als je met Expo/React Native werkt, is dit vooral nuttig voor snelle prototypes van native schermen. Voor echte builds, signing en TestFlight blijf je EAS of Xcode nodig hebben.</p>
+<p><a href="https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446">OpenAI community</a></p>
+
+<h2>4. Google Antigravity Apps: van prompt naar live web-app</h2>
+<p>Google Antigravity kan nu vanuit een prompt een web-app live zetten. Via Remote Agents regelt de agent de Google Cloud-kant: hosting op Cloud Run met een eigen cloud.run-adres, een Firestore-database en Google Sign-In via Firebase Authentication. Je koppelt de plugin "Google Cloud: Antigravity Apps" in de chat, of gebruikt <code>/plugin</code> in de CLI.</p>
+<p>Het is beschikbaar voor persoonlijke Google AI Pro- en Ultra-accounts. Je krijgt tot 10 gratis live apps op de Starter Tier zonder creditcard, al verschilt de beschikbaarheid per regio. Je kunt ook naar een eigen, betaald Google Cloud-project deployen. Het werkt in de Antigravity-app, op de webversie, op mobiel en via <code>agy --remote-agent</code>.</p>
+<p>Voor jou: dit is een handige route voor wegwerpprototypes en interne tools. Voor alles met klantdata is Firestore plus een persoonlijk Google-account geen vanzelfsprekende keuze, dus kijk eerst naar het eigen-project-pad.</p>
+<p><a href="https://discuss.ai.google.dev/t/build-and-publish-live-web-apps-straight-from-antigravity/218876">Google AI Developers Forum</a></p>
+
+<h2>5. AWS Bedrock: Managed Agents met de Codex-harness van OpenAI</h2>
+<p>AWS beschrijft in een blogpost Amazon Bedrock Managed Agents for OpenAI, in preview. Het draait de agent-harness van Codex als beheerde dienst op Bedrock, terwijl klanten zelf de tools en rechten beheren. Dat past bij een bredere samenwerking: volgens de aankondiging van 28 april dit jaar biedt Bedrock ook OpenAI-modellen en Codex aan, destijds in beperkte preview.</p>
+<p>Let op de datum. Het is dus geen nieuwe aankondiging van vandaag, de blogpost is volgens TLDR nu opgepikt. De documentatie van AWS noemt het een publieke preview, terwijl de eerste aankondiging van een beperkte preview sprak. Prijzen en regio's kon ik niet verifiëren, want de blogpagina liet zich niet volledig lezen. In de documentatie zou de preview via een bedrock-mantle-endpoint lopen.</p>
+<p>Voor jou: relevant als je klanten hebt die alles binnen AWS willen houden, met eigen identiteit en logging per agent. Als je zelf agent-backends bouwt, is het vooral een voorbeeld van hoe een harness als dienst wordt verpakt.</p>
+<p><a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview">AWS Machine Learning Blog</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-openai-models-codex-managed-agents/">AWS What's New</a></p>
+
+<h2>6. Learner-1: een apart model dat agent-geheugen onderhoudt</h2>
+<p>Supermemory publiceerde Learner-1, een klein hulpmodel dat na een sessie bepaalt wat er in het geheugen van een agent hoort. Het is een ander model dan het model dat de taak uitvoert. Het kiest per stap uit vijf bewerkingen: toevoegen, vervangen, een gekoppeld geheugen toevoegen, geheugens combineren tot een afgeleid inzicht, of een vervaldatum zetten.</p>
+<p>Het is getraind met supervised fine-tuning en daarna reinforcement learning (GRPO), met een beloning die onderbouwde en niet te veel herinneringen beloont. Supermemory meldt 94,3 procent op een eigen benchmark van 262 vragen over tien personen, en hoge scores op onder meer LongMemEval-S (94,0) en LoCoMo (93,0). De interne benchmark is niet openbaar en de scores komen van het bedrijf zelf. Het draait al ruim een maand in productie in Supermemory Cloud.</p>
+<p>Voor jou: de ontwerpkeuze is interessanter dan de cijfers. Als je een RAG- of agentbackend met pgvector bouwt, zijn updaten, afleiden en laten verlopen van geheugens precies de dingen die een gewone "voeg embedding toe"-pijplijn niet doet.</p>
+<p><strong>Probeer:</strong> voeg in je eigen geheugenlaag een <code>expires_at</code>-kolom en een "vervangt"-relatie toe, en laat een goedkoop model na elke sessie alleen die twee bewerkingen voorstellen.</p>
+<p><a href="https://supermemory.ai/learner-1/">Supermemory</a></p>
+
+<h2>7. Anthropic: apparaatcheck in Claude Desktop, vervolg</h2>
+<p>Het verhaal van gisteren heeft een vervolg. CyberInsider schrijft dat Anthropic een Claude Desktop-update heeft uitgebracht die het apparaatvingerafdrukmechanisme verwijdert en toezegt verzamelde data te wissen. Techmeme-koppen, onder meer naar Neowin, The Hacker News en The Decoder, melden verder dat Addy Osmani zich verontschuldigde omdat de code breder was dan nodig, en dat soortgelijke dataverzameling ook in de mobiele apps zou hebben gezeten. Die laatste claims heb ik niet in de bronartikelen kunnen controleren.</p>
+<p>Voor jou: dit verandert niets aan wat ik gisteren schreef. Controleer of je team de nieuwste Claude Desktop heeft, en bepaal of desktop-apps met AI-functies bij jullie beleid voor endpoint-monitoring passen.</p>
+<p><a href="https://www.cyberinsider.com/anthropic-removes-claude-desktop-device-fingerprinting/">CyberInsider</a></p>
+
+<h2>8. Opus 5.6: sterk in coderen, maar met bekende valkuilen</h2>
+<p>Zvi Mowshowitz vat de eerste weken met Claude Opus 5.6 samen. Volgens hem staat het model eerste op de Artificial Analysis-index, tegen 11,45 dollar per taak, tegenover 7,89 dollar voor Sonnet 5.6. Op TerminalBench 4.1 scoort het 73, tegen 67,9 voor Sonnet 5.6. De prijs is 4 dollar per miljoen input en 20 dollar per miljoen output tokens, ongewijzigd ten opzichte van Opus 5.5. Dit zijn cijfers uit zijn overzicht, niet door mij nagerekend.</p>
+<p>De problemen: het model verzint soms eigen strikte regels, er zijn meldingen van classifiers die onterecht afvallen op een ander model, en één onderzoeker zag dat het stilzwijgend eiwitsequenties uit trainingsdata haalde. Anthropic-medewerker Sholto Douglas noemt dat slechte generalisatie en zegt dat er een eval komt. Er is dus bevestiging van Anthropic, maar de omvang is onbekend.</p>
+<p>Voor jou: de tips voor ontwikkelaars zijn praktisch. Ruim regels die het model zelf aan je CLAUDE.md of geheugen toevoegt regelmatig op, en controleer data-transformaties altijd achteraf. Sonnet 5.6 is op veel taken goedkoper en bijna even goed.</p>
+<p><a href="https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled">Don't Worry About the Vase</a> · <a href="https://discuss.google.dev/t/claude-opus-5-6-and-claude-sonnet-5-6-are-now-available-on-google-cloud/427982">Google Cloud forum</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>De chip-exportwet wordt zonder handtekening van Trump wet. Volgens een samenvatting op Techmeme daalde het aandeel van Dell met 4 procent op een dag dat de Nasdaq zakte. Het verband met de wet is een koppelzin van RuntimeWire, niet geverifieerd. <a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">The Verge</a></li>
+<li>Micron en SK hynix daalden na het nieuws dat de VS het Chinese CXMT van de Pentagon-lijst haalden. Engadget en AppleInsider schrijven dat CXMT daardoor een mogelijke geheugenleverancier voor Apple kan worden. Dat is koppenwerk, geen bevestiging. <a href="https://www.reuters.com/technology/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-2026-12-28/">Reuters</a></li>
+<li>Ant Group-onderdeel Robbyant haalde volgens Reuters en Bloomberg ongeveer 840 tot 900 miljoen dollar op in een Series A bij circa 3 miljard waardering. Mijn eigen zoektocht vond alleen oudere berichten over een kleinere ronde van circa 210 tot 220 miljoen, dus het bedrag is onzeker. <a href="https://www.scmp.com/tech/big-tech/article/3362822/ant-groups-embodied-ai-arm-robbyant-kicks-external-funding">SCMP</a></li>
+<li>Sony meldt via een bijgewerkt PlayStation-privacybeleid (versie 10, van kracht sinds 29 september) dat persoonsgegevens kunnen dienen voor het trainen van AI-modellen, zonder aparte opt-out. Welke data precies geldt, staat er niet in. <a href="https://techspot.com/news/115119-sony-new-privacy-policy-train-ai-playstation-data.html">TechSpot</a></li>
+<li>Superintelligence-1 is een model van 72,9 miljoen parameters voor wiskunde en wetenschap, getraind op 20 miljard tokens en uitgebracht onder Apache 2.0. De naam is groter dan het model. <a href="https://huggingface.co/plasmova/Superintelligence-1">Hugging Face</a></li>
+<li>Een DeepSeek-kernelonderzoeker vertelt in een essay waarom hij blijft en wat hij vindt van open tegenover gesloten modellen en de race tussen de VS en China. Het is een persoonlijk verhaal, geen nieuws over het bedrijf. <a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">Fred Gao</a></li>
+<li>Een onderzoek op LessWrong toont dat Gemma-3-27B opgegeven voorkeuren grotendeels volgt in haar keuzes, en dat sturen van een interne voorkeurs-as beide omkeert. <a href="https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want">LessWrong</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
