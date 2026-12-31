@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – donderdag 31 december</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – donderdag 31 december">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-31">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – donderdag 31 december</h1>
+<p>Vandaag in het kort: een onderzoeker meldt dat de Codex-code in de ChatGPT-desktopapp je lokale diffs naar OpenAI stuurt, ook met analytics uit, de Amerikaanse overheid noemt welke cryptografie door AI-ontdekkingen onder druk staat (P-256 en Ed25519 horen bij de tweede categorie), Claude Desktop blijkt chattitels naar fraudebedrijf Sift te sturen, River AI publiceert een open model van 2,66 biljoen parameters, Xcel tekent een energiedeal van 4,4 GW voor een niet genoemde hyperscaler en 37signals meldt dat een jaar lang openbare sleutel gegevens van 76.000 accounts blootlegde. De TLDR-pagina's voor dev en infosec gaven geen items, en Reuters en Financial Express waren niet bereikbaar, dus een deel leunt op Techmeme en primaire bronnen.</p>
+
+<h2>1. ChatGPT Desktop en Codex: lokale diffs naar OpenAI, ook met analytics uit</h2>
+<p>Twee onafhankelijke meldingen komen op dezelfde plek uit. In een GitHub-issue (#71902 in de Codex-repository) beschrijft een onderzoeker dat Codex Desktop versie 26.1218.102019, met Codex CLI 0.180.0-alpha.5.1, na elke beurt een <code>codex_turn_diff_event</code> verstuurt naar een analytics-endpoint van chatgpt.com. Dat gebeurde ook met <code>analytics.enabled = false</code> en met de trainingsinstelling uit. Het beveiligingsbedrijf Mooth beschrijft hetzelfde voor de macOS-app van ChatGPT Desktop.</p>
+<p>Wat ging er mee? Volgens Mooth tot 1 MiB aan platte diffs per beurt, inclusief niet-gecommitte wijzigingen en untracked bestanden die niet in <code>.gitignore</code> staan. In de tests stonden synthetische sleutels en een <code>.env.local</code> er letterlijk in. Een bestand dat wel in <code>.gitignore</code> stond, werd niet verstuurd. Volgens Mooth zijn Enterprise-accounts met zero data retention, de losse <code>codex</code>-CLI en gebruik met een API-sleutel niet geraakt. Dat laatste heb ik niet zelf kunnen testen.</p>
+<p>Wat we niet weten: of OpenAI de data bewaart of gebruikt. De server antwoordde met HTTP 200, en dat bewijst alleen dat de events zijn geaccepteerd. In de issue staat geen officiële reactie. Een bron die via Techmeme-koppen binnenkwam zegt dat OpenAI de functie heeft uitgezet, maar dat heb ik niet bij OpenAI zelf kunnen bevestigen.</p>
+<p><strong>Probeer:</strong> als je de desktopapp met een repo met geheimen gebruikt, haal geheimen uit de werkmap of zet ze in <code>.gitignore</code> en roteer sleutels die in een niet-gecommit bestand stonden. Wil je geen risico, gebruik dan de losse CLI met een API-sleutel.</p>
+<p><a href="https://github.com/openai/codex/issues/71902">GitHub-issue</a> · <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Mooth</a></p>
+
+<h2>2. Overheid noemt de cryptografie die door AI-ontdekkingen onder druk staat</h2>
+<p>NIST publiceerde op 30 december een vervolg op de gezamenlijke verklaring van 2 december van ODNI, ONCD, NSA, CISA en NIST. Daarin staat dat wiskundige ontdekkingen van Amerikaanse AI-labs een risico vormen voor een deel van de gangbare publieke-sleutelcryptografie. Nextgov schrijft dat OpenAI en Anthropic hebben gezegd dat onderzoekers die onuitgebrachte modellen testten, de zwakheden onafhankelijk vonden. Hoe die zwakheden werken, staat nergens. Dat maakt de claim lastig te beoordelen.</p>
+<p>De verklaring deelt de algoritmen in twee groepen. Direct aanpakken: DSA, verouderde Diffie-Hellman-groepen (IKE-groep 22, 23 en 24) en pairing-based cryptografie. Snel overstappen: ECC over priemvelden behalve P-384 en P-521, dus ook P-256 en Ed25519. Volgens The Register noemt NIST als data: 31 december 2027 voor curves onder 384 bit, eind 2028 voor RSA en P-384 en hoger, en eind 2032 voor alle kwetsbare publieke-sleutelalgoritmen. Het kopje van The Register ("AI has weakened") gaat verder dan de formulering van de overheid, die spreekt van "at risk".</p>
+<p>Voor een ontwikkelaar gaat dit over dingen die je dagelijks gebruikt: JWT's met ES256 (P-256), SSH-sleutels van het type ed25519, TLS-certificaten met ECDSA. Niets daarvan breekt vandaag. Het is een signaal om te inventariseren waar je ze gebruikt en of je bibliotheken al post-quantum of hybride opties hebben. Voor Amerikaanse overheidsklanten kan dit in contracten terugkomen.</p>
+<p><strong>Probeer:</strong> maak een lijstje van waar jullie ES256, Ed25519 en DSA gebruiken (JWT, SSH, signing van releases, webhooks) en wat de vervangingsroute is. Begin met alles wat DSA of oude DH-groepen gebruikt.</p>
+<p><a href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography">NIST</a> · <a href="https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/">Nextgov</a> · <a href="https://tollbit.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764">The Register</a></p>
+
+<h2>3. Claude Desktop stuurt chattitels naar Sift</h2>
+<p>Ontwikkelaar David Bellamy vond in gecachete bestanden van de Claude-app voor macOS verzoeken aan Sift Science, een bedrijf voor fraudedetectie. Volgens How-To Geek zaten daarin platte chattitels, ongeveer 75 parameters voor apparaatherkenning en accountidentifiers, maar niet de inhoud van gesprekken. Tom's Hardware schrijft dat het via een gecamoufleerd subdomein ging en dat er geen uitzondering voor enterprise-klanten is. Het artikel van Tom's Hardware kon ik maar gedeeltelijk lezen.</p>
+<p>Anthropic wordt in de artikelen die ik kon lezen niet geciteerd, dus er is geen bevestigde reactie of fix. Volgens How-To Geek staat Sift wel in de lijst met subverwerkers, maar niet in het privacybeleid zelf. Techmeme verwijst verder naar een voorgestelde class action en naar berichten dat een tweede fingerprinter was klaargezet. Dat laatste is een bewering op X die ik niet heb kunnen verifiëren.</p>
+<p>Het is geen veel groter lek dan item 1, maar het past in hetzelfde beeld: desktopapps van AI-bedrijven zijn software met veel rechten en weinig zichtbaarheid. Chattitels kunnen gevoelig zijn.</p>
+<p><strong>Probeer:</strong> kijk met een netwerkmonitor (Little Snitch, mitmproxy) welke domeinen jullie AI-desktop- en CLI-tools aanroepen, en leg vast wat acceptabel is voor werk met klantdata.</p>
+<p><a href="https://www.howtogeek.com/someone-found-proof-claude-sends-conversation-titles-to-a-third-party/">How-To Geek</a> · <a href="https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers">Tom's Hardware</a></p>
+
+<h2>4. River-1-Base: open model met 2,66 biljoen parameters</h2>
+<p>River AI heeft de gewichten van River-1-Base op Hugging Face gezet (riverai-org/River-1-Base). Het is een mixture-of-experts-model met 2,66 biljoen parameters in totaal en 52,8 miljard actief per token, met 1536 routed experts per laag, 62 lagen en een native context van 1 miljoen tokens. Het is getraind op 15,42 biljoen tokens met 2304 Nvidia GB300-GPU's, ongeveer 1,38 miljoen GPU-uren. Unite.AI schrijft dat een team van vier mensen het in ongeveer 60 dagen bouwde. Dat laatste is de bewering van het bedrijf zelf.</p>
+<p>De licentie staat commercieel gebruik, finetunen, RL, distillatie en herdistributie toe, met als eis dat afgeleide modellen "River" in de naam hebben. Op de eigen benchmarks van het basismodel (greedy decoding) haalt het 59,9 procent op SWE-bench Verified Func, 74,3 op MMLU-Pro en 57,1 op GPQA Diamond, boven DeepSeek-V4-Pro-Base, dat op SimpleQA en TriviaQA wel beter is. Het zijn eigen metingen van een basismodel, geen onafhankelijke tests van een instruct-versie.</p>
+<p>Praktisch is het voor jou vooral interessant als maatstaf. Een model van deze omvang draai je niet zelf. Het gaat om de API of een gehoste variant, en om de vraag of er instruct-versies komen die je naast Claude of Codex kunt zetten. Wacht op onafhankelijke evals.</p>
+<p><a href="https://river.ai/river-1-base">River AI</a> · <a href="https://www.unite.ai/river-ai-says-four-person-team-built-river-1-base-in-roughly-60-days/">Unite.AI</a></p>
+
+<h2>5. Xcel tekent een energiedeal van 4,4 GW voor een hyperscaler</h2>
+<p>Xcel Energy meldt in een 8-K-filing een elektriciteitsovereenkomst van 20 jaar met een niet genoemde hyperscaler voor een datacenter. Het gaat om ongeveer 4400 MW aan nieuwe opwekking, waarvan 3000 MW van Xcel zelf en 1400 MW uit stroomafnamecontracten, met ongeveer 8 miljard dollar aan extra investeringen. Waar het datacenter staat, staat niet in de filing. Reuters en Bloomberg berichten erover, maar die kon ik niet openen. NRG kondigde los daarvan een afnamecontract aan met 1,2 GW aan nieuwe gascentrales in Texas.</p>
+<p>Stroom is op dit moment de rem op AI-capaciteit, meer dan chips. Een contract van 20 jaar voor 4,4 GW zet vast wat een grote partij aan rekenkracht verwacht te gebruiken. Voor jou werkt dit door in prijzen en beschikbaarheid van GPU-uren, al is de relatie indirect en niet voorspelbaar.</p>
+<p><a href="https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm">SEC 8-K</a> · <a href="https://www.nrg.com/en/about/newsroom/2026/46251">NRG</a></p>
+
+<h2>6. 37signals: jaar lang openbare sleutel, 76.000 accounts</h2>
+<p>37signals meldt dat iemand op 30 december een interne sleutel gebruikte die per ongeluk al meer dan een jaar in openbare code stond. Daarmee waren gegevens van ongeveer 76.000 accounts van Basecamp, HEY, Fizzy en oudere producten in te zien: naam, e-mail, accountnaam, plan en startdatum, en bij sommige accounts factuurgegevens, factuuradres en kaartmerk met laatste vier cijfers. Wachtwoorden, volledige kaartnummers en klantinhoud zijn niet benaderd. De sleutel is dezelfde dag ingetrokken.</p>
+<p>De logs van het bedrijf beslaan ongeveer een maand, dus eerder misbruik is niet uit te sluiten. Dat is het leerzame deel: een sleutel die een jaar openbaar staat, en logs die maar een maand teruggaan.</p>
+<p><strong>Probeer:</strong> draai <code>gitleaks</code> of <code>trufflehog</code> over de volledige history van je repo's, ook de publieke, en kijk of je logretentie langer is dan je gemiddelde tijd tot ontdekking.</p>
+<p><a href="https://37signals.com/notice/2026-12-30">37signals</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>Volgens een bericht van The Information via Techmeme zijn hackers binnengekomen bij een Datadog-systeem en hebben ze partnerdata bekeken, inclusief API-sleutels. Het aandeel zakte. Ik kon het artikel niet lezen en Datadog's eigen mededeling niet vinden. <a href="https://www.theinformation.com/briefings/exclusive-hackers-breached-datadog-system-accessed-partner-data">The Information</a></li>
+<li>De Grok 5-beta staat open voor een select aantal gebruikers, met de claim dat het model op sommige Tesla- en SpaceX-benchmarks publieke frontiermodellen verslaat. Eigen claim, geen onafhankelijke test. <a href="https://threadreaderapp.com/thread/2138440381725319215.html">Thread</a></li>
+<li>Alibaba's Qwen-Image-3.5 combineert tot 10 referentiebeelden, en Qwen-Audio-4-Live laat je het model onderbreken tijdens het praten. <a href="https://www.qwencloud.com/models/qwen-image-3.5">Qwen</a></li>
+<li>Ant's LLaDA3.0-Air-Preview schrijft tokens parallel en controleert ze zelf zonder apart draft-model, met volgens de beschrijving 3,27 keer sneller. <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview">Hugging Face</a></li>
+<li>Tien coding-agents in één repo met 132 git worktrees vulden een schijf van 82 GB tot er 115 MB over was. Denk eraan worktrees op te ruimen. <a href="https://discuss.huggingface.co/t/ten-coding-agents-one-repo-what-breaks-first/194935">Hugging Face</a></li>
+<li>Anthropic zegt volgens een Techmeme-samenvatting dat beveiliging in het nieuwe jaar de hoogste prioriteit krijgt en dat een deel van het capabilities-personeel is overgezet. Alleen via een thread bevestigd. <a href="https://threadreaderapp.com/thread/2138418069097906601.html">Thread</a></li>
+<li>Het Financiële nieuws meldt dat het Anthropic-aandeel daalt rond de Grok-kwestie en zorgen over hacking. Ik heb de bron niet kunnen openen, dus de oorzaak is onzeker. <a href="https://www.cnbc.com/2026/12/31/stocks-moving-the-most-today-live-updates.html">CNBC</a></li>
+<li>Xiaomi's XR-2 robots vouwden in een run van 20 uur 3294 dozen. <a href="https://github.com/XiaomiRobotics/Xiaomi-Robotics-2">GitHub</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
