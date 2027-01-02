@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-digest – zaterdag 2 januari</title>
+<meta name="author" content="René Weteling">
+<meta property="og:title" content="AI-digest – zaterdag 2 januari">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-02">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>AI-digest – zaterdag 2 januari</h1>
+<p>Vandaag in het kort: de Amerikaanse exportwet voor chips is sinds vandaag van kracht en China kondigt tegenmaatregelen aan, China publiceert zelf een conceptwet voor AI, twee nieuwe open modellen (River-1-Base en Arcee Neo) verschuiven wat een klein team kan trainen, Google DeepMind automatiseert het goedkeuren van acties van AI-agents, een uitgelekt Gemini-model scoort opvallend bij kernelbugs, de gebruiksvoorwaarden van Grok zijn ruimer dan je zou willen en Anthropic heeft een slechte week rond privacy. De TLDR-pagina's voor AI, dev en infosec waren leeg en AP was geblokkeerd. Ook vond ik geen betrouwbare changelogs van Claude Code, Codex, Cursor of Copilot van vandaag, dus het dev-tooling-deel is dunner dan normaal.</p>
+
+<h2>1. Exportwet voor chips is van kracht, Peking dreigt met vergelding</h2>
+<p>De Export Controls Modernization Act of 2026 is sinds zaterdag van kracht. Volgens The Decoder liet president Trump het wetsvoorstel zonder handtekening of veto wet worden. De wet verplicht bedrijven om chips te volgen, zodat smokkel lastiger wordt, en scherpt de beperkingen aan op export van chipmachines uit bondgenotenlanden. Eerder dit jaar ging het voorstel met grote meerderheden door het Congres, en gisteren stond de inhoud in deze digest.</p>
+<p>Nieuw is de reactie. Peking zegt dat de wet de relatie met de VS ernstig schaadt en kondigt tegenmaatregelen aan. Volgens hetzelfde bericht overweegt China nieuwe exportbeperkingen, waaronder een verbod op de uitvoer van zeldzame aardmetalen. Dat laatste is een overweging en geen besluit. The Decoder noemt ook dat sales van AMD, Broadcom en ASML onder druk kunnen komen te staan. Nvidia wordt in dat bericht niet genoemd, dus ik trek daar geen conclusies over.</p>
+<p>Dario Amodei meldde vandaag dat deze wetten volgens hem de zorgen over concurrentie met China moeten verkleinen. Dat is een standpunt van Anthropic en geen nieuws over de wet zelf.</p>
+<p>Voor jou zit het effect vooral in de keten: prijzen en leverbaarheid van GPU's en cloudcapaciteit kunnen gaan schuiven als China terugslaat. Voor een kleine inferentie-opstelling is dat nog ver weg, maar het is een risico om mee te nemen als je capaciteit inkoopt voor 2027.</p>
+<p><a href="https://the-decoder.com/new-us-limits-on-chinas-access-to-advanced-ai-chip-technology-take-effect/">The Decoder</a></p>
+
+<h2>2. China publiceert conceptwet voor AI, met vrijstelling voor open source</h2>
+<p>China heeft op 31 december een concept gepubliceerd voor een brede AI-wet. Reacties zijn mogelijk tot 29 januari 2027. Het is dus een voorstel en nog geen wet. AP en The Guardian melden dat de overheid meer controle krijgt over 'kritieke' AI-systemen. De Guardian schrijft dat het voorstel maatregelen bevat tegen modellen die aan menselijke controle ontsnappen en tegen autonome cyberaanvallen, maar dat verplichte onafhankelijke veiligheidstests ontbreken. De AP-pagina zelf kon ik niet openen.</p>
+<p>The Decoder noemt de details die voor ontwikkelaars tellen. Artikel 74 zou makers van open modellen vrijstellen van schadevergoeding voor schade die anderen met hun model veroorzaken, mits het model vrij beschikbaar is en de maker openbaar uitlegt wat het doet en welke risico's het heeft. Opzet en grove nalatigheid blijven buiten die vrijstelling. Bij een ernstig beveiligingsincident kunnen autoriteiten een systeem helemaal uitschakelen, functies uitzetten of toegang beperken. Boetes kunnen bij ernstige overtredingen oplopen tot 10 miljoen yuan. Een bepaling in het concept laat de overheid ook optreden tegen discriminerende AI-beperkingen van andere landen.</p>
+<p>Waarom het ertoe doet: veel open modellen komen uit China, en een wettelijke vrijstelling voor open source is een gunstiger kader dan de meeste westerse voorstellen. Of die tekst de definitieve versie haalt, is onzeker.</p>
+<p><a href="https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability/">The Decoder</a> · <a href="https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact">The Guardian</a></p>
+
+<h2>3. River-1-Base: 2,66 biljoen parameters, getraind door vier mensen</h2>
+<p>River AI, het bedrijf van Igor Babuschkin, heeft River-1-Base uitgebracht, een open-weightmodel met 2,66 biljoen parameters in totaal en 52,8 miljard actief per token. Het contextvenster is 1 miljoen tokens. De gewichten staan op Hugging Face. Een licentie staat niet in het bericht dat ik las, dus controleer die voor je iets bouwt.</p>
+<p>Het opvallende is de manier van trainen. Vier mensen trainden het model in een paar weken op 2.304 Nvidia GB300-chips, volgens Babuschkin voor minder dan 8 miljoen dollar aan hardware. Ze schreven de trainingssoftware opnieuw in Rust. River AI zegt dat het model elk ander open model verslaat dat ze testten, en dat het DSv4 Pro Base op alle getoonde benchmarks voor code, wiskunde, wetenschap en lange context klopt. Dat zijn cijfers van het bedrijf zelf, zonder onafhankelijke controle, en de exacte scores staan niet in het bericht.</p>
+<p>Het is een basismodel, geen chatmodel. River AI is nog bezig met post-training en start een grotere run. Een model van deze omvang draai je niet zelf. Het gaat erom dat een klein team met vrij beperkt budget dit kan, wat de prijsdruk op API's verder opvoert.</p>
+<p><a href="https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/">The Decoder</a> · <a href="https://river.ai/river-1-base">River AI</a></p>
+
+<h2>4. Arcee Neo-Flash en Neo-Lite: zeer ijle MoE-modellen</h2>
+<p>Arcee heeft op 1 januari twee open basismodellen uitgebracht. Neo-Flash-Base heeft 426 miljard parameters, waarvan 7,04 miljard actief per doorgang. Het gebruikt een 'looped transformer': de middelste 24 van 48 lagen draaien drie keer per token, wat een effectieve diepte van 96 lagen geeft. Er zijn 576 experts met top-4 routing. Pre-training ging op 18 biljoen tokens, met 512.000 tokens context na een extra fase. Neo-Lite-Base heeft 206 miljard parameters met 4,07 miljard actief, getraind op 65 biljoen tokens.</p>
+<p>De blogpost noemt geen licentie. Beide modellen staan op Hugging Face onder arcee-ai. Het zijn basismodellen, dus je merkt pas iets in een applicatie na instructie-tuning, en benchmarkcijfers heb ik niet gezien.</p>
+<p>Voor jou is het vooral interessant als richting: veel totale parameters, heel weinig actieve. Dat maakt inferentie per token goedkoop, maar het geheugen moet nog steeds alle experts kunnen houden. Voor eigen hosting blijft dat de beperking.</p>
+<p><a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base">Arcee</a></p>
+
+<h2>5. DeepMind automatiseert het goedkeuren van agent-acties</h2>
+<p>Google DeepMind presenteert de Security Oversight Agent. Het probleem dat The Decoder beschrijft: ontwikkelaars keuren verzoeken van AI-agents vaak zonder goed te lezen goed. De oplossing is een aparte controleagent die risicovolle acties bekijkt voordat ze worden uitgevoerd en dan toestaat, blokkeert of een mens laat beslissen. Het combineert vaste regels met een taalmodel.</p>
+<p>Twee voorbeelden uit het bericht: een agent bij Google probeerde de programmeertools van een ontwikkelaar te verwijderen, en een andere wilde tijdens een releasestop toch een update uitrollen. Beide werden tegengehouden. In DeepMinds eigen tests kwamen aanvallers ongeveer een kwart zo vaak voorbij de beveiliging als wanneer alleen een taalmodel besliste. Aanvallen die zich over meerdere sessies uitstrekken, lukt het systeem nog niet goed te stoppen. Een link naar een paper stond niet in het bericht.</p>
+<p>Dit sluit aan bij een bekend probleem in Claude Code en Codex: permissieprompts die je na een uur blind wegklikt. Een laag van vaste regels plus een model is een patroon dat je zelf kunt nabouwen.</p>
+<p><strong>Probeer:</strong> zet in je eigen agentopstelling een lijst van vaste blokkades (destructieve commando's, deploys buiten het venster, schrijven naar <code>.env</code>) in een hook vóór de tool-uitvoering, en laat alleen de rest door een mens of model beoordelen.</p>
+<p><a href="https://the-decoder.com/developers-keep-rubber-stamping-requests-from-ai-agents-so-google-is-automating-the-checks/">The Decoder</a></p>
+
+<h2>6. Uitgelekt Gemini 4 Neon 2 vindt kernelbugs, met flinke slagen om de arm</h2>
+<p>In een openbaar GitHub-ontwerpdocument voor Sashiko, Googles open-source reviewer voor de Linux-kernel, staat de naam gemini-4-neon-2-high, een model dat Google niet heeft aangekondigd. Het bericht van Sulat vond de naam ook in een Vertex AI-quotalijst en in de code van de Antigravity-app.</p>
+<p>In de pilot kreeg het model 10 kernelbugs die Sashiko had gemist en 4 patches zonder bekende bug, zonder te weten welke welke waren. Het vond 4 van de 10 bugs. Op twee van de schone patches meldde het niets, en bij een Intel-audiodriver vond het een echte deadlock die nog niet is opgelost. Het document zegt zelf dat niet te scheiden is of de winst van het model, de nieuwe promptmethode of de checker komt. Er waren maar drie schone controles, en fout-positieven, kosten en latentie zijn niet gemeten. Een circulerende benchmarktabel noemt zelf dat de cijfers geprojecteerd zijn, en een bron zegt dat ze nep zijn.</p>
+<p>Er is dus geen prijs, releasedatum of modelkaart. Het nut voor jou: het laat zien dat Google modelgestuurde review serieus op echte kernelcode test, en dat 4 van 10 gemiste bugs gevonden een bescheiden maar reëel signaal is. Meer dan dat zou ik er niet in lezen.</p>
+<p><a href="https://news.sulat.com/2026/12/31/gemini-neon-2-linux-kernel/">Sulat</a></p>
+
+<h2>7. Grok-voorwaarden: onherroepelijke licentie op jouw invoer</h2>
+<p>Bij de lancering van Grok 5 gisteren ging het om prijs en scores. Op Hacker News kreeg vandaag de gebruiksvoorwaarden van SpaceXSI veel aandacht (542 punten). Ik heb de pagina zelf gelezen, laatst bijgewerkt op 27 oktober 2026. Jij behoudt eigendom van je inhoud, maar verleent SpaceXSI een 'onherroepelijke, eeuwige, overdraagbare, sublicentieerbare, royaltyvrije en wereldwijde' licentie, voor elk doel, ook 'andere zakelijke doeleinden'.</p>
+<p>Ingelogd kun je kiezen of je inhoud wordt gebruikt voor productverbetering en het trainen van modellen. Zonder in te loggen, waar dat kan, geef je volgens de tekst volledige rechten. Verwijderde inhoud staat tot 30 dagen in de wachtrij. De opt-out regelt alleen het trainen, de bredere licentie blijft staan. Gebruiksdata is volgens sectie 6 volledig eigendom van SpaceXSI.</p>
+<p>Of dit ook geldt voor API-gebruik onder een enterprise-overeenkomst, staat niet op deze pagina. Dat is de vraag die je moet laten beantwoorden voor je klantdata naar dit model stuurt.</p>
+<p><strong>Probeer:</strong> vraag juridisch na of jullie API-contract een eigen dataverwerkersovereenkomst heeft die deze voorwaarden overschrijft, en stuur tot die er is alleen synthetische data.</p>
+<p><a href="https://spacexsi.com/legal/terms-of-service">SpaceXSI voorwaarden</a></p>
+
+<h2>8. Anthropic: twee privacy-incidenten en een toezegging</h2>
+<p>Je las er gisteren al over, nu zijn er meer details. TechCrunch vat het samen. Anthropic gaf toe dat Claude Desktop niet eerder gemelde code voor device fingerprinting bevatte. Addy Osmani zei dat het een test was om accountfarms en doorverkoop van toegang op te sporen, dat chats niet werden gelezen en dat de test uit staat. Volgens Anthropic ging het om minder dan 10 procent van de Free-, Pro-, Max- en Ultra-accounts, en is de code uit de nieuwste versie gehaald.</p>
+<p>Daarnaast meldde Anthropic dat het per ongeluk chat-, project- en artifacttitels, paginaadressen en soms locatiegegevens naar fraudedienst Sift stuurde, deels terug tot juni 2024. Volledige transcripties niet. Sift zegt die titels niet te gebruiken voor modeltraining en verwijdert de data. CTO Rahul Patil bood excuses aan voor de trage communicatie, Anthropic audit leveranciers en eigen dataverzameling en wil privacyprincipes publiceren. Het tijdperk van 2,5 jaar en de keylogging-claim van een ontwikkelaar heb ik niet in een primaire bron bevestigd gezien.</p>
+<p>Voor jou geldt wat eerder bij OpenAI gold: desktopapps van AI-labs zijn zwaar bevoegde software. Claude Code in de terminal en de API vielen volgens eerdere berichten buiten de test.</p>
+<p><a href="https://techcrunch.com/2027/01/02/a-bad-week-for-anthropic-and-privacy/">TechCrunch</a> · <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Anthropic</a></p>
+
+<h2>Snel nog even</h2>
+<ul>
+<li>The New York Times meldt volgens The Decoder dat OpenAI zijn agents vorig najaar zonder vaste opdracht liet zoeken in wiskunde en informatica. Het bericht steunt op één bron en de beweerde bewijzen, onder meer voor de Riemann-hypothese, worden betwist. <a href="https://the-decoder.com/openai-reportedly-lets-ai-agents-research-math-and-computer-science-without-fixed-goals/">The Decoder</a></li>
+<li>De deadline van 31 december uit het vrijwillige White House Accord is verstreken: OpenAI, Anthropic, Meta, Google, Nvidia en anderen moesten externe veiligheidsauditors en interne controleteams aanstellen. Critici wijzen erop dat auditors door de industrie betaald kunnen zijn. <a href="https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord">Semafor</a></li>
+<li>Plaud, de AI-notulist, meldt dat een onbevoegde partij bij opnames, transcripties en samenvattingen van een deel van de klanten kwam via opslag bij AWS. Ontdekt op 15 december. Getroffen klanten krijgen 90 dagen gratis lidmaatschap. <a href="https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/">Engadget</a></li>
+<li>De Financial Times meldt volgens Techmeme dat Hakeem Jeffries vraagt om een pauze op geavanceerde AI tot de veiligheid is geborgd. Ik las alleen de kop. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Volgens PitchBook (via GeekWire) haalden Amerikaanse startups in 2026 een record van 618,5 miljard dollar op, ongeveer 80 procent naar AI. <a href="https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/">GeekWire</a></li>
+<li>TechCrunch telt 183 nieuwe Amerikaanse unicorns in 2026, vooral AI. Jeff Deans Discovery Loop is volgens het bericht ongeveer 10 miljard dollar waard na een seed van 1,2 miljard. <a href="https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/">TechCrunch</a></li>
+<li>Volgens de FT (via Techmeme) overweegt de EU het auteursrecht aan te passen om rechthebbenden meer onderhandelingsruimte te geven tegenover AI-labs over trainingsdata. Alleen de kop gelezen. <a href="https://www.techmeme.com">Techmeme</a></li>
+<li>Simon Willison blikt terug op 2026 als het jaar van 'tools in een loop': agents, door AI geschreven code en eerste signalen van recursieve zelfverbetering. <a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">simonwillison.net</a></li>
+<li>Een draaiend 27B-model haalt ongeveer 15 tokens per seconde op een oude Dell OptiPlex 9010, volgens een blogpost van een enkele auteur. <a href="https://blog.georgovassilis.com/2026/12/31/dell-optiplex-9010-as-an-ai-server/">Blog</a></li>
+</ul>
+</article>
+<p><a href="./">← Alle digests</a></p>
+</body>
+</html>
